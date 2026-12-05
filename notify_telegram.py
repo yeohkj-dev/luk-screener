@@ -33,6 +33,17 @@ def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def tv(t):
+    """Ticker as a TradingView chart link (handles .KL / .HK / .SI / .T suffixes)."""
+    sym = str(t)
+    for suf, ex in ((".KL", "MYX"), (".HK", "HKEX"), (".SI", "SGX"), (".T", "TSE")):
+        if sym.endswith(suf):
+            code = sym[: -len(suf)]
+            sym = f"{ex}:{code.lstrip('0') if ex == 'HKEX' else code}"
+            break
+    return f"<a href='https://www.tradingview.com/chart/?symbol={urllib.parse.quote(sym)}'><b>{esc(t)}</b></a>"
+
+
 def close_message(url):
     csv = latest("screen_*.csv")
     df = pd.read_csv(csv)
@@ -47,15 +58,32 @@ def close_message(url):
     if not df.empty and "Status" in df:
         st = df[df["Status"].astype(str).str.startswith("SETUP")]
         if not st.empty:
-            lines.append("\n<b>Setups</b> (buy-stop / stop / shares)")
+            risk_amt = s["account"] * s["risk"] / 100
+            lines.append(f"\n<b>Setups</b> <i>(sized to risk {s['risk']}% = ${risk_amt:,.0f} "
+                         f"of ${s['account']:,.0f} account)</i>")
             for _, r in st.iterrows():
-                wide = " ⚠️stop wide" if "wide" in r["Status"] else ""
-                lines.append(f"• <b>{esc(r['Ticker'])}</b> ({esc(r.get('Sector', ''))}) {esc(r['Setup'])}\n"
-                             f"   {r['Buy-stop']} / {r['Stop']} ({r['Stop %']}%) / {r['Shares']} sh{wide}")
+                wide = "\n   ⚠️ stop wider than 8% — skip or wait for a tighter entry" if "wide" in r["Status"] else ""
+                cost = r["Shares"] * r["Buy-stop"]
+                lines.append(f"\n• {tv(r['Ticker'])} ({esc(r.get('Sector', ''))}) — {esc(r['Setup'])}\n"
+                             f"   Buy above: {r['Buy-stop']}\n"
+                             f"   Stop loss: {r['Stop']} (−{r['Stop %']}%)\n"
+                             f"   Quantity: {r['Shares']} {'share' if r['Shares'] == 1 else 'shares'} ≈ ${cost:,.0f} ({r['Position %']}% of account){wide}")
         else:
             lines.append("\nNo setups today.")
-        sec = df.groupby("Sector").size().sort_values(ascending=False).head(4)
+        sec = df.groupby("Sector").size().sort_values(ascending=False)
         lines.append("\n<b>Leading sectors:</b> " + ", ".join(f"{esc(k)} {v}" for k, v in sec.items()))
+        w = df[df["Status"].isin(["WATCH", "EXTENDED"])]
+        if not w.empty:
+            lines.append(f"\n<b>📋 Watchlist ({len(w)})</b>\n<i>price · RS vs QQQ % · % above daily 21 EMA</i>")
+            for sector in sec.index:
+                g = w[w["Sector"] == sector].sort_values("Score", ascending=False)
+                if g.empty:
+                    continue
+                lines.append(f"\n<u>{esc(sector)}</u>")
+                for _, r in g.iterrows():
+                    tag = " 🔺extended" if r["Status"] == "EXTENDED" else ""
+                    lines.append(f"{tv(r['Ticker'])} {r['Close']} · RS {r['RS vs QQQ %']:+} · "
+                                 f"{r['Ext. from D21 %']:+}%{tag}")
     if s["regime"] == "RED":
         lines.append("\n<i>Market filter is RED — setups are for reference only.</i>")
     if url:
@@ -80,7 +108,7 @@ def premarket_message(url):
         emoji = {"GAP ABOVE": "⏫", "TRIGGER": "✅", "NEAR": "🔵", "WAITING": "⏸", "INVALID": "❌"}
         lines.append("")
         for _, r in pm.iterrows():
-            lines.append(f"{emoji.get(r['Action'], '')} <b>{esc(r['Ticker'])}</b> {r['Action']} — pre {r['Pre-market']} "
+            lines.append(f"{emoji.get(r['Action'], '')} {tv(r['Ticker'])} {r['Action']} — pre {r['Pre-market']} "
                          f"({r['Gap %']:+}%), buy-stop {r['Buy-stop']} ({r['vs Buy-stop %']:+}%), stop {r['Stop']}")
         lines.append("\n<i>⏫ don't chase · ✅ fills at open · ❌ cancel order</i>")
     if url:
@@ -88,14 +116,28 @@ def premarket_message(url):
     return "\n".join(lines)
 
 
+def chunks(text, limit=3800):
+    """Split on line breaks so each Telegram message stays under the 4096-char limit."""
+    out, cur = [], ""
+    for line in text.split("\n"):
+        if cur and len(cur) + len(line) + 1 > limit:
+            out.append(cur)
+            cur = ""
+        cur += line + "\n"
+    if cur.strip():
+        out.append(cur)
+    return out
+
+
 def send(text):
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         sys.exit("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set.")
-    data = urllib.parse.urlencode({"chat_id": chat, "text": text[:4000], "parse_mode": "HTML",
-                                   "disable_web_page_preview": "true"}).encode()
-    with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=30) as r:
-        print("Telegram:", json.load(r).get("ok"))
+    for part in chunks(text):
+        data = urllib.parse.urlencode({"chat_id": chat, "text": part, "parse_mode": "HTML",
+                                       "disable_web_page_preview": "true"}).encode()
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=30) as r:
+            print("Telegram:", json.load(r).get("ok"))
 
 
 def main():
