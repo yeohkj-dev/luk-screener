@@ -22,7 +22,7 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 | `luk_screener.py` | Main close screen: market regime, trend/strength filters, setup detection, trade plan. Writes `output/screen_<date>.{html,csv,json}` |
 | `premarket.py` | Reads the latest screen CSV, gets pre-market prices for setups, classifies each as GAP ABOVE / TRIGGER / NEAR / WAITING / INVALID. Writes `output/premarket_<date>.*` |
 | `publish.py` | Copies reports to `docs/` (GitHub Pages): `index.html` = latest close, `premarket.html`, `archive.html`, `reports/` |
-| `notify_telegram.py` | Telegram summary (`close` or `premarket`, `--dry-run` prints instead). Setups with labelled buy/stop/quantity, full watchlist by sector, TradingView link on each ticker. Splits messages over 3,800 chars |
+| `notify_telegram.py` | Telegram alerts (`close` / `premarket`, `--dry-run` prints). Close run = msg 1 (market + checks, numbered setup cards with aligned `<pre>` buy/stop/qty/cost, sector bars) + msg 2 (watchlist: one collapsible `<blockquote expandable>` per sector, grouped by industry). Pre-market groups setups by action. `pack()` splits by whole blocks so HTML tags never break |
 | `universe.txt` | Tickers to scan, one per line. Yahoo symbols; `.KL` / `.HK` work |
 | `sector_cache.json` | Ticker → `{sector, industry}` cache from Yahoo `info` (old string-only entries are refetched). Edit by hand to override |
 | `theme.py` | Shared page look (CSS, nav bar, light/dark mode, TradingView URL helper) used by all report pages |
@@ -71,6 +71,7 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   Added this CLAUDE.md, README.md and STRATEGY.md so another Claude account can continue the work.
 - 2026-12-07: Redesigned the pages (regime hero, KPI tiles, setup cards, sector bars, watchlist tables with a filter box) and added the
   **industry** sub-category (e.g. Technology · Software - Infrastructure) to the pages and Telegram.
+- 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)
 

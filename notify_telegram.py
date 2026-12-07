@@ -3,13 +3,17 @@ Send a Telegram summary of the latest run.
 
   python notify_telegram.py close       # after the close screen
   python notify_telegram.py premarket   # after the pre-market check
-  add --dry-run to print the message instead of sending
+  add --dry-run to print the messages instead of sending
 
 Needs environment variables (GitHub Actions secrets):
   TELEGRAM_BOT_TOKEN   from @BotFather
   TELEGRAM_CHAT_ID     your chat id
   PAGES_URL            optional, e.g. https://<user>.github.io/<repo>/
+
+Layout (Telegram HTML): close run = message 1 (market, setups, sector leaders) + message 2 (watchlist,
+one collapsible block per sector, grouped by industry). Numbers sit in <pre> blocks so they line up.
 """
+import datetime as dt
 import glob
 import json
 import os
@@ -22,6 +26,11 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "output")
 ICON = {"GREEN": "🟢", "YELLOW": "🟡", "RED": "🔴"}
+ADVICE = {"GREEN": "Uptrend — normal size, up to 4-6 positions",
+          "YELLOW": "Mixed — half size, A+ setups only",
+          "RED": "Downtrend — stay in cash"}
+LINE = "━━━━━━━━━━━━━━━━━━"
+LIMIT = 3900
 
 
 def latest(pattern):
@@ -31,6 +40,14 @@ def latest(pattern):
 
 def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def nice_date(iso):
+    try:
+        d = dt.date.fromisoformat(iso)
+        return f"{d:%a} {d.day} {d:%b %Y}"
+    except ValueError:
+        return iso
 
 
 def tv(t):
@@ -44,97 +61,152 @@ def tv(t):
     return f"<a href='https://www.tradingview.com/chart/?symbol={urllib.parse.quote(sym)}'><b>{esc(t)}</b></a>"
 
 
-def close_message(url):
+def links(url, *pages):
+    if not url:
+        return ""
+    base = url.rstrip("/")
+    names = {"index.html": "📄 Full report", "premarket.html": "🌅 Pre-market", "archive.html": "🗂 Archive"}
+    return "\n" + "  ·  ".join(f"<a href='{base}/{p}'>{names[p]}</a>" for p in pages)
+
+
+def short_check(k):
+    return (k.replace("QQQ close > daily 21 EMA", "QQQ above 21 EMA")
+             .replace("Daily 21 EMA rising (5d)", "21 EMA rising")
+             .replace("Daily 21 EMA > 50 EMA", "21 EMA above 50")
+             .replace("Weekly close > weekly 21 EMA", "Weekly above W21"))
+
+
+# ---------------------------------------------------------------- close
+def close_messages(url):
     csv = latest("screen_*.csv")
-    df = pd.read_csv(csv)
+    try:
+        df = pd.read_csv(csv)
+    except pd.errors.EmptyDataError:
+        df = pd.DataFrame()
     with open(csv.replace(".csv", ".json"), encoding="utf-8") as f:
         s = json.load(f)
-    advice = {"GREEN": "Normal size, up to 4-6 positions.",
-              "YELLOW": "Half size, A+ setups only.",
-              "RED": "Stay in cash."}[s["regime"]]
-    lines = [f"<b>📊 Luk screener — close {s['asof']}</b>",
-             f"Market: {ICON[s['regime']]} <b>{s['regime']}</b> — {advice}",
-             f"{s['in_trend']} stocks in trend"]
-    if not df.empty and "Status" in df:
-        st = df[df["Status"].astype(str).str.startswith("SETUP")]
-        if not st.empty:
-            risk_amt = s["account"] * s["risk"] / 100
-            lines.append(f"\n<b>Setups</b> <i>(sized to risk {s['risk']}% = ${risk_amt:,.0f} "
-                         f"of ${s['account']:,.0f} account)</i>")
-            for _, r in st.iterrows():
-                wide = "\n   ⚠️ stop wider than 8% — skip or wait for a tighter entry" if "wide" in r["Status"] else ""
-                cost = r["Shares"] * r["Buy-stop"]
-                lines.append(f"\n• {tv(r['Ticker'])} ({esc(r.get('Sector', ''))} · {esc(r.get('Industry', ''))}) — {esc(r['Setup'])}\n"
-                             f"   Buy above: {r['Buy-stop']}\n"
-                             f"   Stop loss: {r['Stop']} (−{r['Stop %']}%)\n"
-                             f"   Quantity: {r['Shares']} {'share' if r['Shares'] == 1 else 'shares'} ≈ ${cost:,.0f} ({r['Position %']}% of account){wide}")
-        else:
-            lines.append("\nNo setups today.")
+    reg = s["regime"]
+    has = not df.empty and "Status" in df
+    st = df[df["Status"].astype(str).str.startswith("SETUP")] if has else df
+    w = df[df["Status"].isin(["WATCH", "EXTENDED"])] if has else df
+
+    checks = s.get("checks", {})
+    check_lines = "\n".join(f"{'✅' if ok else '❌'} {short_check(k)}" for k, ok in checks.items())
+
+    # ---- message 1: market + setups + sectors
+    m1 = [f"📊 <b>LUK SCREENER</b>  ·  {nice_date(s['asof'])} close",
+          LINE,
+          f"{ICON[reg]} <b>MARKET: {reg}</b>\n<i>{ADVICE[reg]}</i>",
+          f"<blockquote>{check_lines}</blockquote>" if check_lines else "",
+          f"📈 <b>{s['in_trend']}</b> in trend   🎯 <b>{len(st)}</b> setups   👀 <b>{len(w)}</b> watching"]
+
+    risk_amt = s["account"] * s["risk"] / 100
+    m1.append(f"\n🎯 <b>SETUPS</b>  <i>risk {s['risk']}% = ${risk_amt:,.0f} each</i>\n{LINE}")
+    if reg == "RED" and len(st):
+        m1.append("⚠️ <i>Market is RED — reference only, don't place orders.</i>")
+    if not len(st):
+        m1.append("<i>No setups today. Patience is a position.</i>")
+    for i, (_, r) in enumerate(st.iterrows(), 1):
+        wide = "wide" in str(r["Status"])
+        cost = r["Shares"] * r["Buy-stop"]
+        qty = f"{r['Shares']} share{'s' if r['Shares'] != 1 else ''}"
+        m1.append(
+            f"\n<b>{i}.</b> {tv(r['Ticker'])}  <i>{esc(r.get('Industry', ''))}</i>\n"
+            f"🏷 {esc(r['Setup'])}  ·  RS {r['RS vs QQQ %']:+.0f}\n"
+            f"<pre>Buy above  {r['Buy-stop']:>10,.2f}\n"
+            f"Stop loss  {r['Stop']:>10,.2f}  -{r['Stop %']:.1f}%\n"
+            f"Quantity   {qty:>10}\n"
+            f"Cost       {'$' + format(cost, ',.0f'):>10}  {r['Position %']:.0f}%</pre>"
+            + ("⚠️ <i>Stop too wide — skip or wait</i>" if wide else ""))
+
+    if has:
         sec = df.groupby("Sector").size().sort_values(ascending=False)
-        lines.append("\n<b>Leading sectors:</b> " + ", ".join(f"{esc(k)} {v}" for k, v in sec.items()))
-        w = df[df["Status"].isin(["WATCH", "EXTENDED"])]
-        if not w.empty:
-            lines.append(f"\n<b>📋 Watchlist ({len(w)})</b>\n<i>industry · price · RS vs QQQ % · % above daily 21 EMA</i>")
-            for sector in sec.index:
-                g = w[w["Sector"] == sector].sort_values(["Industry", "Score"], ascending=[True, False])
-                if g.empty:
-                    continue
-                lines.append(f"\n<u>{esc(sector)}</u>")
-                for _, r in g.iterrows():
-                    tag = " 🔺extended" if r["Status"] == "EXTENDED" else ""
-                    lines.append(f"{tv(r['Ticker'])} <i>{esc(r.get('Industry', ''))}</i> · {r['Close']} · RS {r['RS vs QQQ %']:+} · "
-                                 f"{r['Ext. from D21 %']:+}%{tag}")
-    if s["regime"] == "RED":
-        lines.append("\n<i>Market filter is RED — setups are for reference only.</i>")
-    if url:
-        lines.append(f"\n<a href='{url}'>Full report</a>")
-    return "\n".join(lines)
+        mx = sec.max()
+        width = max(len(k) for k in sec.index[:8])
+        bars = "\n".join(f"{k:<{width}} {'▰' * max(1, round(v / mx * 8)):<8} {v}" for k, v in sec.head(8).items())
+        m1.append(f"\n🏆 <b>SECTOR LEADERS</b>\n<pre>{esc(bars)}</pre>")
+    m1.append(links(url, "index.html", "archive.html"))
+
+    # ---- message 2: watchlist, one collapsible block per sector, grouped by industry
+    blocks = []
+    if len(w):
+        blocks.append(f"👀 <b>WATCHLIST</b>  ·  {len(w)} stocks\n{LINE}\n"
+                      "<i>price · RS vs QQQ · vs 21 EMA</i>\n🔺 = extended, wait for pullback")
+        for sector in df.groupby("Sector").size().sort_values(ascending=False).index:
+            g = w[w["Sector"] == sector]
+            if g.empty:
+                continue
+            inner = []
+            for ind, gi in g.sort_values("Score", ascending=False).groupby("Industry", sort=False):
+                inner.append(f"<i>{esc(ind)}</i>")
+                for _, r in gi.iterrows():
+                    tag = " 🔺" if r["Status"] == "EXTENDED" else ""
+                    inner.append(f"  {tv(r['Ticker'])}  {r['Close']:,.2f}  ·  RS {r['RS vs QQQ %']:+.0f}  ·  "
+                                 f"{r['Ext. from D21 %']:+.1f}%{tag}")
+            blocks.append(f"\n<b>{esc(sector)}</b>  ({len(g)})\n<blockquote expandable>" + "\n".join(inner) + "</blockquote>")
+        blocks.append(links(url, "index.html"))
+
+    return pack(["\n".join(x for x in m1 if x)]) + pack(blocks)
 
 
-def premarket_message(url):
+# ---------------------------------------------------------------- premarket
+def premarket_messages(url):
     csv = latest("premarket_*.csv")
     with open(csv.replace(".csv", ".json"), encoding="utf-8") as f:
         s = json.load(f)
-    gap = "n/a" if s["qqq_gap"] is None else f"{s['qqq_gap']:+.2f}%"
-    lines = [f"<b>🌅 Pre-market check</b> ({s['run_utc']})",
-             f"Setups from {s['screen_asof']} close · market {ICON[s['regime']]} {s['regime']} · QQQ pre-mkt {gap}"]
     try:
         pm = pd.read_csv(csv)
     except pd.errors.EmptyDataError:
         pm = pd.DataFrame()
+    reg = s["regime"]
+    gap = "n/a" if s["qqq_gap"] is None else f"{s['qqq_gap']:+.2f}%"
+    qqq_icon = "📈" if (s["qqq_gap"] or 0) >= 0 else "📉"
+    out = [f"🌅 <b>PRE-MARKET CHECK</b>  ·  {s['run_utc']}",
+           LINE,
+           f"{ICON[reg]} Market <b>{reg}</b>   {qqq_icon} QQQ <b>{gap}</b>",
+           f"<i>Setups from {nice_date(s['screen_asof'])} close</i>"]
+    order = ["TRIGGER", "NEAR", "GAP ABOVE", "WAITING", "INVALID"]
+    label = {"TRIGGER": "✅ <b>WILL FILL AT OPEN</b>", "NEAR": "🔵 <b>NEAR BUY-STOP</b> (within 1%)",
+             "GAP ABOVE": "⏫ <b>GAPPING ABOVE</b> — don't chase", "WAITING": "⏸ <b>WAITING</b> — order stays",
+             "INVALID": "❌ <b>BELOW STOP</b> — cancel order"}
     if pm.empty:
-        lines.append("\nNo setups to check.")
-    else:
-        emoji = {"GAP ABOVE": "⏫", "TRIGGER": "✅", "NEAR": "🔵", "WAITING": "⏸", "INVALID": "❌"}
-        lines.append("")
-        for _, r in pm.iterrows():
-            lines.append(f"{emoji.get(r['Action'], '')} {tv(r['Ticker'])} {r['Action']} — pre {r['Pre-market']} "
-                         f"({r['Gap %']:+}%), buy-stop {r['Buy-stop']} ({r['vs Buy-stop %']:+}%), stop {r['Stop']}")
-        lines.append("\n<i>⏫ don't chase · ✅ fills at open · ❌ cancel order</i>")
-    if url:
-        lines.append(f"\n<a href='{url.rstrip('/')}/premarket.html'>Pre-market report</a>")
-    return "\n".join(lines)
+        out.append("\n<i>No setups to check.</i>")
+    for act in order:
+        g = pm[pm["Action"] == act] if not pm.empty else pm
+        if g.empty:
+            continue
+        out.append(f"\n{label[act]}")
+        for _, r in g.iterrows():
+            out.append(f"{tv(r['Ticker'])}  <i>{esc(r.get('Industry', ''))}</i>\n"
+                       f"<pre>Pre-market {r['Pre-market']:>10,.2f}  {r['Gap %']:+.1f}%\n"
+                       f"Buy above  {r['Buy-stop']:>10,.2f}  {r['vs Buy-stop %']:+.1f}%\n"
+                       f"Stop loss  {r['Stop']:>10,.2f}</pre>")
+    if reg == "RED" and not pm.empty:
+        out.append("⚠️ <i>Market is RED — reference only.</i>")
+    out.append(links(url, "premarket.html", "index.html"))
+    return pack(["\n".join(x for x in out if x)])
 
 
-def chunks(text, limit=3800):
-    """Split on line breaks so each Telegram message stays under the 4096-char limit."""
-    out, cur = [], ""
-    for line in text.split("\n"):
-        if cur and len(cur) + len(line) + 1 > limit:
-            out.append(cur)
+# ---------------------------------------------------------------- sending
+def pack(blocks):
+    """Join blocks into messages under Telegram's limit without cutting a block (keeps HTML tags intact)."""
+    msgs, cur = [], ""
+    for b in blocks:
+        if cur and len(cur) + len(b) + 1 > LIMIT:
+            msgs.append(cur)
             cur = ""
-        cur += line + "\n"
+        cur += ("\n" if cur else "") + b
     if cur.strip():
-        out.append(cur)
-    return out
+        msgs.append(cur)
+    return msgs
 
 
-def send(text):
+def send(messages):
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         sys.exit("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set.")
-    for part in chunks(text):
-        data = urllib.parse.urlencode({"chat_id": chat, "text": part, "parse_mode": "HTML",
+    for m in messages:
+        data = urllib.parse.urlencode({"chat_id": chat, "text": m, "parse_mode": "HTML",
                                        "disable_web_page_preview": "true"}).encode()
         with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=30) as r:
             print("Telegram:", json.load(r).get("ok"))
@@ -143,11 +215,12 @@ def send(text):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "close"
     url = os.environ.get("PAGES_URL", "")
-    text = close_message(url) if mode == "close" else premarket_message(url)
+    msgs = close_messages(url) if mode == "close" else premarket_messages(url)
     if "--dry-run" in sys.argv:
-        print(text)
+        for i, m in enumerate(msgs, 1):
+            print(f"===== message {i} ({len(m)} chars) =====\n{m}\n")
     else:
-        send(text)
+        send(msgs)
 
 
 if __name__ == "__main__":
