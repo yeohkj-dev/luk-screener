@@ -76,7 +76,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 - 2026-12-07: Started a **paper-trading test** (two $2,000 books, 7-31 Dec 2026) to check whether the screening and the strategy work.
   The market was RED at the start, so the strict book may stay in cash; the setups-only book tests the setups themselves.
   Rule tests on synthetic bars all passed (fills, gap cancel, expiry, same-day stop, gap stop, partial, fast-3R hold, trail exit, end-of-test close).
-  After 31 Dec: review both books (win rate, avg R, drawdown) and decide whether to change the rules.
+- 2026-12-07: Owner extended the paper test to **2027-03-31** (repo variable `PAPER_END_DATE`) for a bigger sample.
+  After 31 Mar 2027: review both books (win rate, avg R, drawdown) and decide whether to change the rules.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)
