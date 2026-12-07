@@ -1,0 +1,85 @@
+# CLAUDE.md: project hand-off for any Claude session
+
+Read this first. It describes what the project is, how it works, what was decided and why, and what could come next.
+Repo: https://github.com/yeohkj-dev/luk-screener (public) · Pages: https://yeohkj-dev.github.io/luk-screener/
+
+## 1. What this project is
+
+The owner is a part-time swing trader based in Malaysia (MYT, UTC+8). They studied **Martin Luk's** trading method from
+114 of his YouTube streams; the notes are in `research/`. Their goals:
+
+- **Lower frequency** than Luk: no intraday screen time; about 3-6 trades a month.
+- **Target: 50-100% a year.** They accept that this is elite and needs a trending market.
+- **Long only.** They don't short. In a downtrend they go to cash.
+
+So this repo holds a **daily/weekly-timeframe adaptation** of Luk's method, plus an **automated screener**. It runs on GitHub
+Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapted rules are in `STRATEGY.md`.
+
+## 2. Files
+
+| File | Role |
+|---|---|
+| `luk_screener.py` | Main close screen: market regime, trend/strength filters, setup detection, trade plan. Writes `output/screen_<date>.{html,csv,json}` |
+| `premarket.py` | Reads the latest screen CSV, gets pre-market prices for setups, classifies each as GAP ABOVE / TRIGGER / NEAR / WAITING / INVALID. Writes `output/premarket_<date>.*` |
+| `publish.py` | Copies reports to `docs/` (GitHub Pages): `index.html` = latest close, `premarket.html`, `archive.html`, `reports/` |
+| `notify_telegram.py` | Telegram summary (`close` or `premarket`, `--dry-run` prints instead). Setups with labelled buy/stop/quantity, full watchlist by sector, TradingView link on each ticker. Splits messages over 3,800 chars |
+| `universe.txt` | Tickers to scan, one per line. Yahoo symbols; `.KL` / `.HK` work |
+| `sector_cache.json` | Ticker → sector cache from Yahoo `info`. Edit by hand to override |
+| `.github/workflows/screener.yml` | Schedule plus manual dispatch (`mode=close|premarket`) |
+| `output/` | Raw run results, committed by the bot (premarket reads the last screen from here) |
+| `docs/` | GitHub Pages site, committed by the bot |
+| `STRATEGY.md` | The adapted trading rules (what the screener encodes, plus the manual exit rules) |
+| `research/` | Luk method research: `notes/*.md` (per-batch notes with `videoId@h:mm:ss` citations), `streams.txt` (video list), `Martin_Luk_Trading_Method_Complete.html` (full write-up) |
+
+## 3. Screener logic (luk_screener.py)
+
+- **Market regime (QQQ):** close > daily 21 EMA, 21 EMA rising over 5 days, 21 > 50 EMA, weekly close > weekly 21 EMA.
+  4/4 = GREEN, 2-3 = YELLOW, 0-1 = RED.
+- **Hard filters:** price ≥ $10; 20-day average dollar volume ≥ $20M; weekly close > weekly 21 EMA; weekly 9 > 21;
+  daily 21 > 50 > 150; 21 rising; close > 50 EMA; close within 25% of the 52-week high.
+- **RS** = 0.6×(3-month return − QQQ) + 0.4×(6-month return − QQQ).
+- **Supports** (touched if today's low is within 1.5% and the close is not below): D21, D50, W9, W21, AVWAP from the 60-day swing high, AVWAP from the 60-day swing low.
+- **Setups:**
+  - PULLBACK: ≥3% off the 10-day high, ≥2 lower highs in the last 5 bars, touched a support.
+  - UNDERCUT&RECLAIM: low below the 21 (or 50) EMA in the last 3 bars, close back above it, up day.
+  - INSIDE DAY: inside bar near the 21 EMA or a support.
+- **Status:** SETUP / SETUP (stop too wide, > `--max-stop` 8%) / WATCH / EXTENDED (> 8% above the 21 EMA).
+- **Plan:** buy-stop = today's high × 1.001; stop = min(today's low, yesterday's low) × 0.998;
+  shares = account × risk% ÷ (entry − stop), capped at `--max-pos` 25% of the account.
+- **Score** ranks rows: RS + 4 per support touched + setup bonus + nearness to high − over-extension penalty.
+
+## 4. Automation
+
+- **Schedule (UTC, Mon-Fri):** close screen `30 21 * * *` (05:30 MYT); pre-market `0 13 * * *` (21:00 MYT).
+  GitHub cron can run 5-30 minutes late.
+- **Repo secrets:** `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Both are already set. **The owner enters tokens
+  themselves. Claude must not type or set bot tokens or other credentials**; give the owner the `gh secret set` command instead.
+- **Repo variables:** `ACCOUNT` (default 10000), `RISK` (1.0), `PAGES_URL` (Pages link, used in Telegram).
+- **Run by hand:** `gh workflow run screener.yml -f mode=close` (or `premarket`) from inside the repo folder.
+- The bot commits `output/`, `docs/` and `sector_cache.json` after each run, so **`git pull` before editing**.
+- Git identity in this repo: `yeohkj-dev <yeohkj-dev@users.noreply.github.com>`. Don't use the owner's real email.
+
+## 5. Decisions and history
+
+- 2026-12-05: The research phase produced `research/` from 114 Luk streams (transcripts were kept locally, not in the repo).
+- 2026-12-05: Adapted the method to daily/weekly entries with 4-8% stops, 1% risk and the 21-EMA trail (reasons in `STRATEGY.md`).
+- 2026-12-05: Built the screener, sector grouping, pre-market check, Telegram alerts and the Actions schedule. The first runs succeeded.
+- 2026-12-05: Telegram message labels sizing clearly ("Quantity: 29 shares ≈ $1,502"), not "29 sh", because the owner found "sh" unclear.
+  It lists the full watchlist by sector with TradingView links.
+- 2026-12-07: Made the repo **public** so GitHub Pages works on the free plan. The owner chose this knowing setups and share counts are visible.
+  Added this CLAUDE.md, README.md and STRATEGY.md so another Claude account can continue the work.
+
+## 6. Ideas not built yet (ask the owner before starting)
+
+- Backtest the daily-version rules on the universe to measure the real win rate, average R and drawdown.
+- Expand the universe automatically (e.g. Nasdaq/NYSE stocks with $200M+ dollar volume; Luk's tier-1 liquidity bar).
+- Track open positions: a manual `positions.csv` and alerts on a close below the 21 EMA or a stop hit.
+- Sector ETF check: confirm the stock's sector ETF is also at support (Luk's "index sync").
+- Update `actions/checkout` and `actions/setup-python` when Node 24 versions are required (Actions shows a deprecation warning).
+
+## 7. Conventions
+
+- Keep dependencies minimal: `yfinance`, `pandas`, `numpy`. Telegram uses the standard-library `urllib`.
+- Test locally first: `python luk_screener.py`, `python premarket.py`, `python publish.py`,
+  `python notify_telegram.py close --dry-run`. On Windows Git Bash, set `PYTHONIOENCODING=utf-8` for emoji output.
+- This is not investment advice. Reports are filters, and the owner reviews every chart.
