@@ -4,23 +4,28 @@ Copy reports into docs/ for GitHub Pages:
   docs/premarket.html   latest pre-market check
   docs/archive.html     list of every past report
   docs/reports/...      all reports
+Pages are built with theme.py, so they already carry the nav bar; copies in reports/ get "../" links.
 """
 import glob
 import os
+import re
 import shutil
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from theme import nav, page  # noqa: E402
+
 OUT = os.path.join(HERE, "output")
 DOCS = os.path.join(HERE, "docs")
-NAV = ("<div style='font-family:system-ui,Arial;font-size:14px;padding:10px 24px;background:#f6f8fa;"
-       "border-bottom:1px solid #d0d7de'><a href='{root}index.html'>Latest close screen</a> · "
-       "<a href='{root}premarket.html'>Latest pre-market</a> · <a href='{root}archive.html'>Archive</a></div>")
+NAV_RE = re.compile(r"<div class='nav'>.*?</div>", re.S)
 
 
-def with_nav(src, dst, root):
+def copy(src, dst, root, active):
     with open(src, encoding="utf-8") as f:
         html = f.read()
-    html = html.replace("<body>", "<body style='margin:0'>" + NAV.format(root=root), 1)
+    if NAV_RE.search(html):
+        html = NAV_RE.sub(lambda _: nav(root, active), html, count=1)
     with open(dst, "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -28,24 +33,32 @@ def with_nav(src, dst, root):
 def main():
     os.makedirs(os.path.join(DOCS, "reports"), exist_ok=True)
     for f in glob.glob(os.path.join(OUT, "*.html")):
-        with_nav(f, os.path.join(DOCS, "reports", os.path.basename(f)), "../")
+        copy(f, os.path.join(DOCS, "reports", os.path.basename(f)), "../", "archive.html")
 
     screens = sorted(glob.glob(os.path.join(OUT, "screen_*.html")))
     pms = sorted(glob.glob(os.path.join(OUT, "premarket_*.html")))
     if screens:
-        with_nav(screens[-1], os.path.join(DOCS, "index.html"), "")
+        copy(screens[-1], os.path.join(DOCS, "index.html"), "", "index.html")
     if pms:
-        with_nav(pms[-1], os.path.join(DOCS, "premarket.html"), "")
+        copy(pms[-1], os.path.join(DOCS, "premarket.html"), "", "premarket.html")
     else:
         with open(os.path.join(DOCS, "premarket.html"), "w", encoding="utf-8") as f:
-            f.write("<!DOCTYPE html><html><body>" + NAV.format(root="") + "<p style='margin:24px'>No pre-market run yet.</p></body></html>")
+            f.write(page("Pre-market", "<div class='card empty'>No pre-market run yet.</div>", "", "premarket.html"))
 
     reports = sorted((os.path.basename(f) for f in glob.glob(os.path.join(DOCS, "reports", "*.html"))), reverse=True)
-    items = "".join(f"<li><a href='reports/{r}'>{r[:-5].replace('_', ' ')}</a></li>" for r in reports)
+    by_date = {}
+    for r in reports:
+        kind, date = r[:-5].split("_", 1)
+        by_date.setdefault(date, []).append((kind, r))
+    rows = "".join(
+        f"<tr><td><b>{d}</b></td><td>" + " ".join(
+            f"<a class='pill {'info' if k == 'screen' else ''}' href='reports/{r}'>"
+            f"{'📊 Close screen' if k == 'screen' else '🌅 Pre-market'}</a>" for k, r in sorted(items, reverse=True))
+        + "</td></tr>" for d, items in sorted(by_date.items(), reverse=True))
+    body = (f"<h1>Archive</h1><div class='sub'>{len(reports)} reports</div><h2>All runs</h2>"
+            f"<div class='card'><table><thead><tr><th>Date</th><th>Reports</th></tr></thead><tbody>{rows}</tbody></table></div>")
     with open(os.path.join(DOCS, "archive.html"), "w", encoding="utf-8") as f:
-        f.write("<!DOCTYPE html><html><head><meta charset='utf-8'><title>Archive</title></head>"
-                "<body style='margin:0;font-family:system-ui,Arial'>" + NAV.format(root="") +
-                f"<div style='margin:24px'><h1>Archive</h1><ul>{items}</ul></div></body></html>")
+        f.write(page("Archive", body, "", "archive.html"))
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
     print(f"Published {len(reports)} reports to {DOCS}")
 

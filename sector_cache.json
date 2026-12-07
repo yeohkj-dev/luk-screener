@@ -1,31 +1,118 @@
 {
- "ABNB": "Consumer Cyclical",
- "AMGN": "Healthcare",
- "CMG": "Consumer Cyclical",
- "COST": "Consumer Defensive",
- "CRWD": "Technology",
- "CVX": "Energy",
- "DUOL": "Technology",
- "ELF": "Consumer Defensive",
- "LLY": "Healthcare",
- "LMT": "Industrials",
- "MA": "Financial Services",
- "MRNA": "Healthcare",
- "NET": "Technology",
- "OKTA": "Technology",
- "PANW": "Technology",
- "PYPL": "Financial Services",
- "REGN": "Healthcare",
- "RTX": "Industrials",
- "S": "Technology",
- "SPOT": "Communication Services",
- "TGT": "Consumer Defensive",
- "TLN": "Utilities",
- "TOST": "Technology",
- "TSLA": "Consumer Cyclical",
- "U": "Technology",
- "URI": "Industrials",
- "V": "Financial Services",
- "WMT": "Consumer Defensive",
- "ZS": "Technology"
+ "ABNB": {
+  "sector": "Consumer Cyclical",
+  "industry": "Travel Services"
+ },
+ "AMGN": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - General"
+ },
+ "CMG": {
+  "sector": "Consumer Cyclical",
+  "industry": "Restaurants"
+ },
+ "COST": {
+  "sector": "Consumer Defensive",
+  "industry": "Discount Stores"
+ },
+ "CRWD": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ },
+ "CVX": {
+  "sector": "Energy",
+  "industry": "Oil & Gas Integrated"
+ },
+ "DUOL": {
+  "sector": "Technology",
+  "industry": "Software - Application"
+ },
+ "ELF": {
+  "sector": "Consumer Defensive",
+  "industry": "Household & Personal Products"
+ },
+ "LLY": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - General"
+ },
+ "LMT": {
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense"
+ },
+ "MA": {
+  "sector": "Financial Services",
+  "industry": "Credit Services"
+ },
+ "MRNA": {
+  "sector": "Healthcare",
+  "industry": "Biotechnology"
+ },
+ "NET": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ },
+ "OKTA": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ },
+ "PANW": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ },
+ "PYPL": {
+  "sector": "Financial Services",
+  "industry": "Credit Services"
+ },
+ "REGN": {
+  "sector": "Healthcare",
+  "industry": "Biotechnology"
+ },
+ "RTX": {
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense"
+ },
+ "S": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ },
+ "SPOT": {
+  "sector": "Communication Services",
+  "industry": "Internet Content & Information"
+ },
+ "TGT": {
+  "sector": "Consumer Defensive",
+  "industry": "Discount Stores"
+ },
+ "TLN": {
+  "sector": "Utilities",
+  "industry": "Utilities - Independent Power Producers"
+ },
+ "TOST": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ },
+ "TSLA": {
+  "sector": "Consumer Cyclical",
+  "industry": "Auto Manufacturers"
+ },
+ "U": {
+  "sector": "Technology",
+  "industry": "Software - Application"
+ },
+ "URI": {
+  "sector": "Industrials",
+  "industry": "Rental & Leasing Services"
+ },
+ "V": {
+  "sector": "Financial Services",
+  "industry": "Credit Services"
+ },
+ "WMT": {
+  "sector": "Consumer Defensive",
+  "industry": "Discount Stores"
+ },
+ "ZS": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ }
 }

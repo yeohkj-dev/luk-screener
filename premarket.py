@@ -24,6 +24,7 @@ import yfinance as yf
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 OUT = os.path.join(HERE, "output")
 
 
@@ -75,7 +76,7 @@ def main():
         if pre is None:
             continue
         rows.append({
-            "Ticker": r["Ticker"], "Sector": r.get("Sector", ""), "Setup": r["Setup"],
+            "Ticker": r["Ticker"], "Sector": r.get("Sector", ""), "Industry": r.get("Industry", ""), "Setup": r["Setup"],
             "Prev close": round(close, 2), "Pre-market": round(pre, 2),
             "Gap %": round((pre / close - 1) * 100, 2),
             "Buy-stop": r["Buy-stop"], "Stop": r["Stop"],
@@ -95,29 +96,45 @@ def main():
     with open(base + ".json", "w", encoding="utf-8") as f:
         json.dump(info, f, indent=1)
 
-    colours = {"GAP ABOVE": "#b08800", "TRIGGER": "#1a7f37", "NEAR": "#0969da",
-               "WAITING": "#656d76", "INVALID": "#cf222e"}
-    if pm.empty:
-        body = "<p>No setups from the last close to check.</p>"
-    else:
-        head = "".join(f"<th>{c}</th>" for c in pm.columns)
-        trs = []
-        for _, r in pm.iterrows():
-            tds = "".join(
-                f"<td style='color:{colours[r[c]]};font-weight:700'>{r[c]}</td>" if c == "Action"
-                else f"<td>{r[c]}</td>" for c in pm.columns)
-            trs.append(f"<tr>{tds}</tr>")
-        body = f"<table><thead><tr>{head}</tr></thead><tbody>{''.join(trs)}</tbody></table>"
+    from html import escape as E
+    from theme import page, tv_url, signed
+    meaning = {"GAP ABOVE": ("warn", "⏫ Gap above — don't chase; wait for an intraday pullback"),
+               "TRIGGER": ("ok", "✅ Fills near the open"),
+               "NEAR": ("info", "🔵 Within 1% — likely triggers early"),
+               "WAITING": ("", "⏸ Below buy-stop — order stays"),
+               "INVALID": ("no", "❌ Below stop — cancel the order")}
     gap_txt = "n/a" if qqq_gap is None else f"{qqq_gap:+.2f}%"
-    html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Pre-market {stamp}</title>
-<style>body{{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:24px;color:#1f2328}}
-table{{border-collapse:collapse;font-size:13px}} th,td{{border-bottom:1px solid #d0d7de;padding:5px 8px;text-align:right}}
-th{{background:#f6f8fa}} td:nth-child(-n+3){{text-align:left}} .muted{{color:#656d76;font-size:13px}}</style></head><body>
-<h1>Pre-market check</h1><div class="muted">Run {info['run_utc']} · setups from {summary['asof']} close ·
-market regime {summary['regime']} · QQQ pre-market {gap_txt}</div>
-<h2>Setups</h2>{body}
-<p class="muted">GAP ABOVE: don't chase, wait for an intraday pullback or 5-min high break. TRIGGER: fills near open.
-NEAR: likely triggers early. WAITING: order stays. INVALID: below stop, cancel.</p></body></html>"""
+    reg = summary["regime"]
+    parts = [f"""<h1>Pre-market check</h1>
+<div class='sub'>Run {info['run_utc']} · setups from the {summary['asof']} close</div>
+<div class='kpis'>
+ <div class='card kpi'><div class='l'>Market regime</div><div class='v'><span class='pill {'ok' if reg == 'GREEN' else 'warn' if reg == 'YELLOW' else 'no'}' style='font-size:16px'>{reg}</span></div></div>
+ <div class='card kpi'><div class='l'>QQQ pre-market</div><div class='v'>{signed(qqq_gap) if qqq_gap is not None else 'n/a'}</div></div>
+ <div class='card kpi'><div class='l'>Setups checked</div><div class='v'>{len(pm)}</div></div>
+</div><h2>🌅 Setups vs buy-stop</h2>"""]
+    if pm.empty:
+        parts.append("<div class='card empty'>No setups from the last close to check.</div>")
+    else:
+        cards = []
+        for _, r in pm.iterrows():
+            cls, txt = meaning[r["Action"]]
+            cards.append(f"""<div class='card setup'>
+  <div class='top'><div><a class='tk' href='{tv_url(r['Ticker'])}' target='_blank'>{E(str(r['Ticker']))}</a>
+    <div class='ind'>{E(str(r['Sector']))} · {E(str(r['Industry']))}</div></div>
+    <span class='pill {cls}'>{r['Action']}</span></div>
+  <div class='ind'>{E(str(r['Setup']))}</div>
+  <div class='plan'>
+    <div><div class='l'>Pre-market</div><div class='v'>{r['Pre-market']} <span style='font-size:12px'>{signed(r['Gap %'])}</span></div></div>
+    <div><div class='l'>Prev close</div><div class='v'>{r['Prev close']}</div></div>
+    <div><div class='l'>Buy above</div><div class='v'>{r['Buy-stop']} <span style='font-size:12px'>{signed(r['vs Buy-stop %'])}</span></div></div>
+    <div><div class='l'>Stop loss</div><div class='v'>{r['Stop']}</div></div>
+  </div>
+  <div style='font-weight:600'>{txt}</div>
+</div>""")
+        parts.append(f"<div class='grid'>{''.join(cards)}</div>")
+    parts.append("<div class='card foot'>Prices include extended-hours trades from Yahoo and can be thin before 8am ET. "
+                 "Not investment advice.</div>")
+    html = page(f"Pre-market {stamp}", "".join(parts), root="", active="premarket.html")
     with open(base + ".html", "w", encoding="utf-8") as f:
         f.write(html)
     print(f"QQQ pre-market: {gap_txt}")

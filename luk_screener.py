@@ -32,6 +32,7 @@ import yfinance as yf
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 
 
 # ---------------------------------------------------------------- helpers
@@ -67,28 +68,29 @@ SECTOR_CACHE = os.path.join(HERE, "sector_cache.json")
 
 
 def get_sectors(tickers):
-    """Sector per ticker from Yahoo, cached in sector_cache.json (edit that file to override)."""
+    """{ticker: (sector, industry)} from Yahoo, cached in sector_cache.json (edit that file to override)."""
     import json
     cache = {}
     if os.path.exists(SECTOR_CACHE):
         with open(SECTOR_CACHE, encoding="utf-8") as f:
             cache = json.load(f)
-    missing = [t for t in tickers if t not in cache]
+    # old cache format stored only the sector string: refetch those to get the industry
+    missing = [t for t in tickers if not isinstance(cache.get(t), dict)]
     if missing:
-        print(f"Looking up sectors for {len(missing)} new tickers (cached afterwards) ...")
+        print(f"Looking up sector/industry for {len(missing)} tickers (cached afterwards) ...")
     for t in missing:
         try:
             info = yf.Ticker(t).info
             if info.get("quoteType") in ("ETF", "MUTUALFUND"):
-                cache[t] = "ETF / Commodity"
+                cache[t] = {"sector": "ETF / Commodity", "industry": info.get("category") or "ETF"}
             else:
-                cache[t] = info.get("sector") or "Other"
+                cache[t] = {"sector": info.get("sector") or "Other", "industry": info.get("industry") or "Other"}
         except Exception:
-            cache[t] = "Other"
+            cache[t] = {"sector": "Other", "industry": "Other"}
     if missing:
         with open(SECTOR_CACHE, "w", encoding="utf-8") as f:
             json.dump(dict(sorted(cache.items())), f, indent=1)
-    return {t: cache.get(t, "Other") for t in tickers}
+    return {t: (cache[t]["sector"], cache[t]["industry"]) for t in tickers}
 
 
 def download(tickers):
@@ -250,91 +252,135 @@ def analyse(t, df, qqq_ret63, qqq_ret126, args):
 
 # ---------------------------------------------------------------- report
 def write_html(path, df, regime, checks, args, asof, skipped):
-    colour = {"GREEN": "#1a7f37", "YELLOW": "#b08800", "RED": "#cf222e"}[regime]
+    from html import escape as E
+    from theme import page, tv_url, signed
+
     advice = {
-        "GREEN": "Market in uptrend: normal size, up to 4-6 positions.",
-        "YELLOW": "Mixed market: half size, 1-3 positions, only A+ setups.",
-        "RED": "Market downtrend: stay in cash (his shorts need intraday management).",
+        "GREEN": "Market in uptrend — normal size, up to 4-6 positions.",
+        "YELLOW": "Mixed market — half size, 1-3 positions, A+ setups only.",
+        "RED": "Market in downtrend — stay in cash. Setups below are for reference only.",
     }[regime]
-    chk = "".join(f"<li>{'✅' if ok else '❌'} {k}</li>" for k, ok in checks.items())
+    pills = "".join(f"<span class='pill {'ok' if ok else 'no'}'>{'✓' if ok else '✕'} {E(k)}</span>"
+                    for k, ok in checks.items())
 
-    def table(sub, title, note):
-        if sub.empty:
-            return f"<h2>{title}</h2><p class='muted'>None today.</p>"
-        rows = []
-        for _, r in sub.iterrows():
-            link = f"https://www.tradingview.com/chart/?symbol={r['Ticker']}"
-            cells = "".join(
-                f"<td>{('<a href=' + link + ' target=_blank>' + str(r[c]) + '</a>') if c == 'Ticker' else r[c]}</td>"
-                for c in sub.columns
-            )
-            rows.append(f"<tr>{cells}</tr>")
-        head = "".join(f"<th>{c}</th>" for c in sub.columns)
-        return (f"<h2>{title} <span class='muted'>({len(sub)})</span></h2><p class='muted'>{note}</p>"
-                f"<div class='wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+    has = not df.empty
+    setups = df[df["Status"].str.startswith("SETUP")] if has else df
+    watch = df[df["Status"].isin(["WATCH", "EXTENDED"])] if has else df
+    sec_stats = (df.groupby("Sector").agg(n=("Ticker", "size"), rs=("RS vs QQQ %", "mean"),
+                                          s=("Status", lambda x: x.str.startswith("SETUP").sum()))
+                 .sort_values(["n", "rs"], ascending=False)) if has else None
+    top_sector = sec_stats.index[0] if has and len(sec_stats) else "–"
 
-    def sector_summary(d):
-        if d.empty:
-            return ""
-        g = (d.groupby("Sector")
-             .agg(n=("Ticker", "size"), rs=("RS vs QQQ %", "mean"),
-                  setups=("Status", lambda s: s.str.startswith("SETUP").sum()))
-             .sort_values(["n", "rs"], ascending=False))
-        rows = "".join(
-            f"<tr><td>{s}</td><td>{int(r.n)}</td><td>{int(r.setups)}</td><td>{r.rs:.1f}</td></tr>"
-            for s, r in g.iterrows())
-        return ("<h2>Sector leadership</h2><p class='muted'>Where the strong stocks are clustering. "
-                "He prefers names from leading groups, and the sector ETF at support too.</p>"
-                "<table><thead><tr><th>Sector</th><th>Stocks in trend</th><th>Setups</th>"
-                f"<th>Avg RS vs QQQ %</th></tr></thead><tbody>{rows}</tbody></table>")
+    # ---------- header + regime
+    body = [f"""
+<h1>Swing setups — {asof} close</h1>
+<div class='sub'>Martin Luk-style daily/weekly screen · account ${args.account:,.0f} · risk {args.risk}% per trade
+ (${args.account * args.risk / 100:,.0f}) · max stop {args.max_stop}% · max position {args.max_pos}%</div>
+<div class='card hero'>
+  <div class='badge-xl {regime}'>{regime}</div>
+  <div><div style='font-weight:700;font-size:15px'>{E(advice)}</div><div class='checks'>{pills}</div></div>
+</div>
+<div class='kpis'>
+  <div class='card kpi'><div class='l'>Stocks in trend</div><div class='v'>{len(df)}</div></div>
+  <div class='card kpi'><div class='l'>Actionable setups</div><div class='v'>{len(setups)}</div></div>
+  <div class='card kpi'><div class='l'>On watchlist</div><div class='v'>{len(watch)}</div></div>
+  <div class='card kpi'><div class='l'>Leading sector</div><div class='v' style='font-size:17px'>{E(top_sector)}</div></div>
+</div>"""]
 
-    def grouped_watch(sub, cols):
-        if sub.empty:
-            return "<h2>Watchlist by sector</h2><p class='muted'>None today.</p>"
-        order = sub.groupby("Sector")["Score"].agg(["size", "mean"]).sort_values(
-            ["size", "mean"], ascending=False).index
-        parts = [f"<h2>Watchlist by sector <span class='muted'>({len(sub)})</span></h2>"
-                 "<p class='muted'>Strong trend, no entry yet. EXTENDED = more than 8% above daily 21 EMA, "
-                 "wait for a pullback. WATCH = in trend, not at support yet.</p>"]
-        for sec in order:
-            g = sub[sub["Sector"] == sec][cols]
-            parts.append(table(g, f"<span class='sec'>{sec}</span>", "").replace("<h2>", "<h3>").replace("</h2>", "</h3>"))
-        return "".join(parts)
+    # ---------- setups as cards
+    body.append("<h2>🎯 Actionable setups</h2>")
+    if regime == "RED" and len(setups):
+        body.append("<div class='banner RED'>Market filter is RED — don't place these orders; watch how they behave.</div>")
+    if not len(setups):
+        body.append("<div class='card empty'>No setups today. Patience is a position.</div>")
+    else:
+        cards = []
+        for _, r in setups.iterrows():
+            wide = "wide" in r["Status"]
+            tags = "".join(f"<span class='pill info'>{E(s.strip())}</span>" for s in str(r["Setup"]).split(","))
+            sup = "".join(f"<span class='pill'>{E(s.strip())}</span>"
+                          for s in str(r["Supports touched"]).split(",") if s.strip() and s != "nan")
+            cost = r["Shares"] * r["Buy-stop"]
+            warn = ("<div class='banner YELLOW' style='margin:0;font-size:12px'>⚠ Stop wider than "
+                    f"{args.max_stop}% — skip or wait for a tighter entry</div>") if wide else ""
+            cards.append(f"""
+<div class='card setup'>
+  <div class='top'>
+    <div><a class='tk' href='{tv_url(r['Ticker'])}' target='_blank'>{E(r['Ticker'])}</a>
+      <div class='ind'>{E(r['Sector'])} · {E(r['Industry'])}</div></div>
+    <div style='text-align:right'><div style='font-weight:700'>{r['Close']}</div><div class='ind'>RS {signed(r['RS vs QQQ %'])}</div></div>
+  </div>
+  <div class='row'>{tags}</div>
+  <div class='plan'>
+    <div><div class='l'>Buy above</div><div class='v'>{r['Buy-stop']}</div></div>
+    <div><div class='l'>Stop loss</div><div class='v'>{r['Stop']} <span class='neg' style='font-size:12px'>−{r['Stop %']}%</span></div></div>
+    <div><div class='l'>Quantity</div><div class='v'>{r['Shares']} {'share' if r['Shares'] == 1 else 'shares'}</div></div>
+    <div><div class='l'>Cost</div><div class='v'>${cost:,.0f} <span class='ind'>({r['Position %']}%)</span></div></div>
+  </div>
+  {('<div class="row"><span class="ind">Support at:</span>' + sup + '</div>') if sup else ''}
+  <div class='ind'>{r['Off 52w high %']}% from 52w high · {r['Ext. from D21 %']:+}% vs 21 EMA · pullback {r['Pullback %']}%</div>
+  {warn}
+</div>""")
+        body.append(f"<div class='grid'>{''.join(cards)}</div>")
 
-    setup_cols = ["Ticker", "Sector", "Status", "Setup", "Supports touched", "Score", "Close", "Buy-stop", "Stop",
-                  "Stop %", "Shares", "Position %", "Size capped", "RS vs QQQ %", "Off 52w high %",
-                  "Ext. from D21 %", "Pullback %", "$Vol 20d (M)"]
-    watch_cols = ["Ticker", "Status", "Score", "Close", "RS vs QQQ %", "3M %", "Off 52w high %",
-                  "Ext. from D21 %", "D21", "D50", "W9", "$Vol 20d (M)"]
+    # ---------- sector leadership bars
+    body.append("<h2>🏆 Sector leadership</h2>")
+    if has:
+        mx = sec_stats["n"].max()
+        bars = "".join(
+            f"<div class='bar'><div><b>{E(s)}</b></div><div class='track'><div class='fill' style='width:{r.n / mx * 100:.0f}%'></div></div>"
+            f"<div class='n'>{int(r.n)} stocks · RS {r.rs:+.0f}</div></div>" for s, r in sec_stats.iterrows())
+        body.append(f"<div class='card bars'>{bars}</div>")
 
-    setups = df[df["Status"].str.startswith("SETUP")][setup_cols] if not df.empty else df
-    watch = df[df["Status"].isin(["WATCH", "EXTENDED"])] if not df.empty else df
+    # ---------- watchlist grouped by sector, industry shown per row
+    body.append("<h2>📋 Watchlist by sector</h2><div class='sub' style='margin-bottom:10px'>Strong trend, no entry yet. "
+                "<span class='pill warn'>EXTENDED</span> = more than 8% above the daily 21 EMA, wait for a pullback.</div>"
+                "<input class='search' id='q' placeholder='Filter ticker, sector or industry…' oninput='flt()'>"
+                "<div style='height:12px'></div>")
+    if not len(watch):
+        body.append("<div class='card empty'>Nothing on the watchlist.</div>")
+    else:
+        rsmax = max(1.0, float(watch["RS vs QQQ %"].max()))
+        for sector in sec_stats.index:
+            g = watch[watch["Sector"] == sector].sort_values(["Industry", "Score"], ascending=[True, False])
+            if g.empty:
+                continue
+            trs = []
+            for _, r in g.iterrows():
+                st = ("<span class='pill warn'>EXTENDED</span>" if r["Status"] == "EXTENDED"
+                      else "<span class='pill'>WATCH</span>")
+                w = max(0.0, min(100.0, r["RS vs QQQ %"] / rsmax * 100))
+                trs.append(
+                    f"<tr data-k='{E((r['Ticker'] + ' ' + sector + ' ' + r['Industry']).lower())}'>"
+                    f"<td><a href='{tv_url(r['Ticker'])}' target='_blank'><b>{E(r['Ticker'])}</b></a></td>"
+                    f"<td>{E(r['Industry'])}</td><td>{st}</td>"
+                    f"<td class='num'>{r['Close']}</td>"
+                    f"<td class='num'>{signed(r['RS vs QQQ %'])}<span class='rs'><i style='width:{w:.0f}%'></i></span></td>"
+                    f"<td class='num'>{signed(r['3M %'])}</td><td class='num'>{signed(r['Off 52w high %'])}</td>"
+                    f"<td class='num'>{signed(r['Ext. from D21 %'])}</td>"
+                    f"<td class='num'>{r['D21']}</td><td class='num'>{r['D50']}</td><td class='num'>{r['W9']}</td></tr>")
+            n_ind = g["Industry"].nunique()
+            body.append(f"""
+<div class='card sector'>
+  <div class='sector-h'><b>{E(sector)}</b><span class='sub'>{len(g)} stocks · {n_ind} industr{'y' if n_ind == 1 else 'ies'}</span></div>
+  <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
+  <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
+  <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
+  <tbody>{''.join(trs)}</tbody></table></div>
+</div>""")
 
-    html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Luk screener {asof}</title>
-<style>
-body{{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:24px;color:#1f2328;background:#fff}}
-h1{{margin:0 0 4px}} .muted{{color:#656d76;font-size:13px}}
-.regime{{display:inline-block;padding:6px 14px;border-radius:6px;color:#fff;font-weight:700;background:{colour}}}
-.wrap{{overflow-x:auto}} table{{border-collapse:collapse;font-size:13px;margin-bottom:24px}}
-th,td{{border-bottom:1px solid #d0d7de;padding:5px 8px;text-align:right;white-space:nowrap}}
-th{{background:#f6f8fa;position:sticky;top:0}} td:first-child,td:nth-child(2),td:nth-child(3),td:nth-child(4){{text-align:left}}
-h3{{margin:18px 0 6px;font-size:15px}} .sec{{border-left:4px solid #0969da;padding-left:8px}}
-a{{color:#0969da;text-decoration:none;font-weight:600}} ul{{margin:6px 0 16px}}
-.box{{background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:10px 14px;font-size:13px;max-width:900px}}
-</style></head><body>
-<h1>Martin Luk-style swing screener</h1>
-<div class="muted">Data as of {asof} close · account ${args.account:,.0f} · risk {args.risk}% per trade
- · max stop {args.max_stop}% · max position {args.max_pos}% · {len(df)} stocks passed trend filters ({skipped} tickers had no data)</div>
-<h2>Market: <span class="regime">{regime}</span></h2><p>{advice}</p><ul>{chk}</ul>
-{table(setups, "Actionable setups", "Place a buy-stop at 'Buy-stop' for tomorrow; if it doesn't trigger, cancel. Stop = below today's/yesterday's low. Check the chart: weekly first, then daily.")}
-{sector_summary(df)}
-{grouped_watch(watch, watch_cols)}
-<div class="box"><b>Exit rules (manual):</b> sell ~1/3 into strength at +2-3R or a big gap up; sell the rest on a daily close below the 21 EMA
-(use the 9 EMA if the stock is very extended). Cut risk per trade after 3-4 losses in a row; size from your starting equity, not peaks.
-<br><br>This is a filter, not advice. Always review the chart before placing an order.</div>
-</body></html>"""
+    body.append(f"""
+<div class='card foot'><b>How to use:</b> place a buy-stop at "Buy above" for the next session and cancel it if it doesn't trigger.
+Check the pre-market page first: don't chase gaps more than 3% above the buy-stop.
+<b>Exits:</b> sell about 1/3 into strength at +2-3R, sell the rest on a daily close below the 21 EMA.
+Cut risk after 3-4 losses in a row. {skipped} tickers had no data.<br><br>
+Not investment advice — this is a filter, always review the chart.</div>
+<script>function flt(){{var q=document.getElementById('q').value.toLowerCase();
+document.querySelectorAll('tr[data-k]').forEach(function(r){{r.style.display=r.dataset.k.indexOf(q)>-1?'':'none'}});
+document.querySelectorAll('.sector').forEach(function(s){{var v=[].some.call(s.querySelectorAll('tr[data-k]'),function(r){{return r.style.display!=='none'}});s.style.display=v?'':'none'}});}}</script>""")
+
     with open(path, "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(page(f"Luk screener {asof}", "".join(body), root="", active="index.html"))
 
 
 # ---------------------------------------------------------------- main
@@ -373,7 +419,8 @@ def main():
     out = pd.DataFrame(rows)
     if not out.empty:
         sectors = get_sectors(list(out["Ticker"]))
-        out.insert(1, "Sector", out["Ticker"].map(sectors))
+        out.insert(1, "Sector", out["Ticker"].map(lambda t: sectors[t][0]))
+        out.insert(2, "Industry", out["Ticker"].map(lambda t: sectors[t][1]))
         order = {"SETUP": 0, "SETUP (stop too wide)": 1, "WATCH": 2, "EXTENDED": 3}
         out["_o"] = out["Status"].map(order)
         out = out.sort_values(["_o", "Score"], ascending=[True, False]).drop(columns="_o")

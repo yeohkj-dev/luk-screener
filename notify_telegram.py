@@ -64,7 +64,7 @@ def close_message(url):
             for _, r in st.iterrows():
                 wide = "\n   ⚠️ stop wider than 8% — skip or wait for a tighter entry" if "wide" in r["Status"] else ""
                 cost = r["Shares"] * r["Buy-stop"]
-                lines.append(f"\n• {tv(r['Ticker'])} ({esc(r.get('Sector', ''))}) — {esc(r['Setup'])}\n"
+                lines.append(f"\n• {tv(r['Ticker'])} ({esc(r.get('Sector', ''))} · {esc(r.get('Industry', ''))}) — {esc(r['Setup'])}\n"
                              f"   Buy above: {r['Buy-stop']}\n"
                              f"   Stop loss: {r['Stop']} (−{r['Stop %']}%)\n"
                              f"   Quantity: {r['Shares']} {'share' if r['Shares'] == 1 else 'shares'} ≈ ${cost:,.0f} ({r['Position %']}% of account){wide}")
@@ -74,15 +74,15 @@ def close_message(url):
         lines.append("\n<b>Leading sectors:</b> " + ", ".join(f"{esc(k)} {v}" for k, v in sec.items()))
         w = df[df["Status"].isin(["WATCH", "EXTENDED"])]
         if not w.empty:
-            lines.append(f"\n<b>📋 Watchlist ({len(w)})</b>\n<i>price · RS vs QQQ % · % above daily 21 EMA</i>")
+            lines.append(f"\n<b>📋 Watchlist ({len(w)})</b>\n<i>industry · price · RS vs QQQ % · % above daily 21 EMA</i>")
             for sector in sec.index:
-                g = w[w["Sector"] == sector].sort_values("Score", ascending=False)
+                g = w[w["Sector"] == sector].sort_values(["Industry", "Score"], ascending=[True, False])
                 if g.empty:
                     continue
                 lines.append(f"\n<u>{esc(sector)}</u>")
                 for _, r in g.iterrows():
                     tag = " 🔺extended" if r["Status"] == "EXTENDED" else ""
-                    lines.append(f"{tv(r['Ticker'])} {r['Close']} · RS {r['RS vs QQQ %']:+} · "
+                    lines.append(f"{tv(r['Ticker'])} <i>{esc(r.get('Industry', ''))}</i> · {r['Close']} · RS {r['RS vs QQQ %']:+} · "
                                  f"{r['Ext. from D21 %']:+}%{tag}")
     if s["regime"] == "RED":
         lines.append("\n<i>Market filter is RED — setups are for reference only.</i>")

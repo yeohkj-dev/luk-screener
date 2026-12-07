@@ -24,7 +24,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 | `publish.py` | Copies reports to `docs/` (GitHub Pages): `index.html` = latest close, `premarket.html`, `archive.html`, `reports/` |
 | `notify_telegram.py` | Telegram summary (`close` or `premarket`, `--dry-run` prints instead). Setups with labelled buy/stop/quantity, full watchlist by sector, TradingView link on each ticker. Splits messages over 3,800 chars |
 | `universe.txt` | Tickers to scan, one per line. Yahoo symbols; `.KL` / `.HK` work |
-| `sector_cache.json` | Ticker → sector cache from Yahoo `info`. Edit by hand to override |
+| `sector_cache.json` | Ticker → `{sector, industry}` cache from Yahoo `info` (old string-only entries are refetched). Edit by hand to override |
+| `theme.py` | Shared page look (CSS, nav bar, light/dark mode, TradingView URL helper) used by all report pages |
 | `.github/workflows/screener.yml` | Schedule plus manual dispatch (`mode=close|premarket`) |
 | `output/` | Raw run results, committed by the bot (premarket reads the last screen from here) |
 | `docs/` | GitHub Pages site, committed by the bot |
@@ -68,6 +69,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   It lists the full watchlist by sector with TradingView links.
 - 2026-12-07: Made the repo **public** so GitHub Pages works on the free plan. The owner chose this knowing setups and share counts are visible.
   Added this CLAUDE.md, README.md and STRATEGY.md so another Claude account can continue the work.
+- 2026-12-07: Redesigned the pages (regime hero, KPI tiles, setup cards, sector bars, watchlist tables with a filter box) and added the
+  **industry** sub-category (e.g. Technology · Software - Infrastructure) to the pages and Telegram.
 
 ## 6. Ideas not built yet (ask the owner before starting)
 
