@@ -22,7 +22,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 | `luk_screener.py` | Main close screen: market regime, trend/strength filters, setup detection, trade plan. Writes `output/screen_<date>.{html,csv,json}` |
 | `premarket.py` | Reads the latest screen CSV, gets pre-market prices for setups, classifies each as GAP ABOVE / TRIGGER / NEAR / WAITING / INVALID. Writes `output/premarket_<date>.*` |
 | `publish.py` | Copies reports to `docs/` (GitHub Pages): `index.html` = latest close, `premarket.html`, `archive.html`, `reports/` |
-| `notify_telegram.py` | Telegram alerts (`close` / `premarket`, `--dry-run` prints). Close run = msg 1 (market + checks, numbered setup cards with aligned `<pre>` buy/stop/qty/cost, sector bars) + msg 2 (watchlist: one collapsible `<blockquote expandable>` per sector, grouped by industry). Pre-market groups setups by action. `pack()` splits by whole blocks so HTML tags never break |
+| `notify_telegram.py` | Telegram alerts (`close` / `premarket`, `--dry-run` prints). Close run = msg 1 (market + checks, numbered setup cards with aligned `<pre>` buy/stop/qty/cost, sector bars) + msg 2 (watchlist: one collapsible `<blockquote expandable>` per sector, grouped by industry). Pre-market groups setups by action. Close run adds a paper-trading message (side-by-side scorecard of both books, plus today's activity and holdings); `paper` mode sends only that. `pack()` splits by whole blocks so HTML tags never break |
+| `paper_trade.py` | Paper trading on a simulated $2,000 account, run after each close screen. Two books in `paper/<book>/` (state.json, trades.csv, equity.csv, events.json): `strict` = all rules incl. market filter; `all` = every setup, ignores the market filter (tests the screening). Next-bar buy-stop fills (cancel if open > +3%), stop / gap stop, 1/3 partial at +2R (skip if +3R within 3 days), exit on close < 21 EMA from day 2, 1% risk (0.5% after 3 losses), whole shares. Test window `start_date`/`end_date` in config (2026-12-07 → 2026-12-31); at the end everything is closed and the book is marked finished. Pages: `docs/paper.html`, `docs/paper-all.html` |
 | `universe.txt` | Tickers to scan, one per line. Yahoo symbols; `.KL` / `.HK` work |
 | `sector_cache.json` | Ticker → `{sector, industry}` cache from Yahoo `info` (old string-only entries are refetched). Edit by hand to override |
 | `theme.py` | Shared page look (CSS, nav bar, light/dark mode, TradingView URL helper) used by all report pages |
@@ -71,6 +72,10 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   Added this CLAUDE.md, README.md and STRATEGY.md so another Claude account can continue the work.
 - 2026-12-07: Redesigned the pages (regime hero, KPI tiles, setup cards, sector bars, watchlist tables with a filter box) and added the
   **industry** sub-category (e.g. Technology · Software - Infrastructure) to the pages and Telegram.
+- 2026-12-07: Started a **paper-trading test** (two $2,000 books, 7-31 Dec 2026) to check whether the screening and the strategy work.
+  The market was RED at the start, so the strict book may stay in cash; the setups-only book tests the setups themselves.
+  Rule tests on synthetic bars all passed (fills, gap cancel, expiry, same-day stop, gap stop, partial, fast-3R hold, trail exit, end-of-test close).
+  After 31 Dec: review both books (win rate, avg R, drawdown) and decide whether to change the rules.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)

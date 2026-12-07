@@ -41,6 +41,10 @@ jobs:
         if: env.MODE == 'close'
         run: python luk_screener.py --account "$ACCOUNT" --risk "$RISK"
 
+      - name: Paper trading (strict + setups-only books)
+        if: env.MODE == 'close'
+        run: python paper_trade.py
+
       - name: Pre-market check
         if: env.MODE == 'premarket'
         run: python premarket.py
@@ -52,7 +56,7 @@ jobs:
         run: |
           git config user.name "screener-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add output docs sector_cache.json
+          git add output docs paper sector_cache.json
           git diff --cached --quiet || git commit -m "Screener $MODE $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push

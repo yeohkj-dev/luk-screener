@@ -64,10 +64,12 @@ tr:hover td{background:var(--soft)}
 .foot b{color:var(--ink)}
 .empty{padding:18px;color:var(--muted)}
 .wrap{overflow-x:auto}
-@media (max-width:640px){ .hero{grid-template-columns:1fr} .bar{grid-template-columns:120px 1fr 70px} .page{padding:14px} }
+.kpis4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:640px){ .kpis4{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr} .bar{grid-template-columns:120px 1fr 70px} .page{padding:14px} }
 """
 
-NAV_LINKS = [("index.html", "Close screen"), ("premarket.html", "Pre-market"), ("archive.html", "Archive")]
+NAV_LINKS = [("index.html", "Close screen"), ("premarket.html", "Pre-market"), ("paper.html", "Paper trading"),
+             ("archive.html", "Archive")]
 
 
 def nav(root="", active=""):

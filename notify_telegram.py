@@ -187,6 +187,67 @@ def premarket_messages(url):
     return pack(["\n".join(x for x in out if x)])
 
 
+# ---------------------------------------------------------------- paper trading
+def paper_messages(url):
+    books = []
+    for path in sorted(glob.glob(os.path.join(HERE, "paper", "*", "events.json")), reverse=True):  # strict first
+        with open(path, encoding="utf-8") as f:
+            books.append(json.load(f))
+    if not books:
+        return []
+    b0 = books[0]
+    out = [f"💼 <b>PAPER TRADING</b>  ·  ${b0['start_cash']:,.0f} test  ·  {nice_date(b0['start_date'])} → {nice_date(b0['end_date'])}",
+           LINE]
+    # side-by-side scorecard of both books
+    def col(b):
+        s = b["stats"]
+        return [f"${s['equity']:,.2f}", f"{s['return_pct']:+.2f}%", f"${b['cash']:,.2f}",
+                f"{len(b['positions'])} / {len(b['pending'])}", str(s["trades"]),
+                "-" if s["win_rate"] is None else f"{s['win_rate']:.0f}%",
+                "-" if s["avg_r"] is None else f"{s['avg_r']:+.2f}R", f"{s['max_dd_pct']:.1f}%"]
+    labels = ["Equity", "Return", "Cash", "Open/Orders", "Closed", "Win rate", "Avg R", "Max DD"]
+    short = {"strict": "Strict", "all": "Setups"}
+    cols = [col(b) for b in books]
+    head = f"{'':<12}" + "".join(f"{short.get(b['book'], b['book']):>11}" for b in books)
+    rows = [f"{lab:<12}" + "".join(f"{c[i]:>11}" for c in cols) for i, lab in enumerate(labels)]
+    out.append("<pre>" + esc("\n".join([head] + rows)) + "</pre>")
+    out.append("<i>Strict = all rules incl. market filter\nSetups = every setup, ignores the market filter</i>")
+
+    verbs = {"BUY": "🟢 Bought", "SELL": "🔴 Sold", "PARTIAL": "🟡 Took partial", "ORDER": "⏳ Buy-stop set",
+             "CANCEL": "✖️ Cancelled", "EXPIRE": "⌛ Expired", "SKIP": "↷ Skipped", "NOTE": "ℹ️"}
+    for b in books:
+        flag = "  🏁 FINISHED" if b.get("finished") else ""
+        lines = []
+        for e in b["events"]:
+            t = f" {tv(e['ticker'])}" if e.get("ticker") else ""
+            v = verbs.get(e["type"], e["type"])
+            if e["type"] == "ORDER":
+                lines.append(f"{v}{t} ×{e['shares']} @ {e['price']:,.2f} · stop {e['stop']:,.2f} · "
+                             f"{esc(e['reason'].split(' · ')[-1])}")
+            elif e["type"] == "BUY":
+                lines.append(f"{v}{t} ×{e['shares']} @ {e['price']:,.2f} · stop {e['stop']:,.2f}")
+            elif e["type"] in ("SELL", "PARTIAL"):
+                mark = "✅" if e["pnl"] > 0 else "❌"
+                lines.append(f"{v}{t} ×{e['shares']} @ {e['price']:,.2f}\n     {mark} {e['pnl']:+,.2f} "
+                             f"({e['r']:+.1f}R) · <i>{esc(e['reason'])}</i>")
+            else:
+                lines.append(f"{v}{t} <i>{esc(e.get('reason', ''))}</i>")
+        held = []
+        for p in b["positions"]:
+            r_now = (p["last_close"] - p["entry"]) / p["risk_per_share"]
+            pnl = (p["last_close"] - p["entry"]) * p["shares"]
+            held.append(f"💼 {tv(p['ticker'])} ×{p['shares']}  {p['entry']:,.2f} → {p['last_close']:,.2f}  "
+                        f"{pnl:+,.2f} ({r_now:+.1f}R)")
+        block = f"\n📒 <b>{esc(b['title'])}</b>{flag}\n<b>Today</b>\n" + ("\n".join(lines) if lines else "<i>No activity</i>")
+        if held:
+            block += "\n<b>Holding</b>\n" + "\n".join(held)
+        out.append(block)
+    if url:
+        base = url.rstrip("/")
+        out.append(f"\n<a href='{base}/paper.html'>📊 Strict book</a>  ·  <a href='{base}/paper-all.html'>📊 Setups book</a>")
+    return pack(["\n".join(out)])
+
+
 # ---------------------------------------------------------------- sending
 def pack(blocks):
     """Join blocks into messages under Telegram's limit without cutting a block (keeps HTML tags intact)."""
@@ -215,7 +276,12 @@ def send(messages):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "close"
     url = os.environ.get("PAGES_URL", "")
-    msgs = close_messages(url) if mode == "close" else premarket_messages(url)
+    if mode == "close":
+        msgs = close_messages(url) + paper_messages(url)
+    elif mode == "paper":
+        msgs = paper_messages(url)
+    else:
+        msgs = premarket_messages(url)
     if "--dry-run" in sys.argv:
         for i, m in enumerate(msgs, 1):
             print(f"===== message {i} ({len(m)} chars) =====\n{m}\n")
