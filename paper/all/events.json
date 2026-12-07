@@ -1,0 +1,75 @@
+{
+ "book": "all",
+ "title": "Setups only (no market filter)",
+ "asof": "2026-12-04",
+ "regime": "RED",
+ "events": [
+  {
+   "type": "ORDER",
+   "ticker": "U",
+   "date": "2026-12-04",
+   "shares": 5,
+   "price": 51.78,
+   "stop": 48.41,
+   "reason": "PULLBACK \u00b7 risk $16.85"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "LLY",
+   "date": "2026-12-04",
+   "reason": "Too expensive for the account ($1,438.43 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "WMT",
+   "date": "2026-12-04",
+   "shares": 3,
+   "price": 128.77,
+   "stop": 124.8,
+   "reason": "PULLBACK \u00b7 risk $11.91"
+  }
+ ],
+ "stats": {
+  "equity": 2000.0,
+  "return_pct": 0.0,
+  "max_dd_pct": 0.0,
+  "trades": 0,
+  "win_rate": null,
+  "avg_r": null,
+  "best_r": null,
+  "worst_r": null,
+  "realized": 0.0
+ },
+ "cash": 2000.0,
+ "positions": [],
+ "pending": [
+  {
+   "id": 1,
+   "ticker": "U",
+   "created": "2026-12-04",
+   "buy_stop": 51.78,
+   "stop": 48.41,
+   "shares": 5,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 16.85
+  },
+  {
+   "id": 2,
+   "ticker": "WMT",
+   "created": "2026-12-04",
+   "buy_stop": 128.77,
+   "stop": 124.8,
+   "shares": 3,
+   "setup": "PULLBACK",
+   "sector": "Consumer Defensive",
+   "industry": "Discount Stores",
+   "risk": 11.91
+  }
+ ],
+ "start_cash": 2000.0,
+ "finished": false,
+ "start_date": "2026-12-07",
+ "end_date": "2026-12-31"
+}

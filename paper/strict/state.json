@@ -1,0 +1,39 @@
+{
+ "config": {
+  "start_cash": 2000.0,
+  "risk_pct": 1.0,
+  "reduced_risk_pct": 0.5,
+  "max_positions": 5,
+  "max_positions_yellow": 3,
+  "max_pos_pct": 25.0,
+  "chase_limit_pct": 3.0,
+  "partial_r": 2.0,
+  "partial_fraction": 0.3333333333333333,
+  "hold_r": 3.0,
+  "hold_days": 3,
+  "slippage_pct": 0.1,
+  "commission": 0.0,
+  "fractional": false,
+  "start_date": "2026-12-07",
+  "end_date": "2026-12-31",
+  "use_market_filter": true
+ },
+ "book": "strict",
+ "started": "2026-12-07",
+ "finished": false,
+ "cash": 2000.0,
+ "positions": [],
+ "pending": [],
+ "closed": [],
+ "equity": [
+  {
+   "date": "2026-12-04",
+   "equity": 2000.0,
+   "cash": 2000.0,
+   "positions": 0
+  }
+ ],
+ "last_screen": "2026-12-04",
+ "loss_streak": 0,
+ "next_id": 1
+}
