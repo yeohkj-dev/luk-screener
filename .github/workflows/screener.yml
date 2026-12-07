@@ -29,6 +29,7 @@ jobs:
       PAGES_URL: ${{ vars.PAGES_URL }}
       ACCOUNT: ${{ vars.ACCOUNT || '10000' }}
       RISK: ${{ vars.RISK || '1.0' }}
+      PAPER_END_DATE: ${{ vars.PAPER_END_DATE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

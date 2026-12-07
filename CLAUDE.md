@@ -57,6 +57,7 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 - **Repo secrets:** `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Both are already set. **The owner enters tokens
   themselves. Claude must not type or set bot tokens or other credentials**; give the owner the `gh secret set` command instead.
 - **Repo variables:** `ACCOUNT` (default 10000), `RISK` (1.0), `PAGES_URL` (Pages link, used in Telegram).
+  `PAPER_END_DATE` (YYYY-MM-DD, optional) extends or shortens the paper test; extending a finished test resumes it.
 - **Run by hand:** `gh workflow run screener.yml -f mode=close` (or `premarket`) from inside the repo folder.
 - The bot commits `output/`, `docs/` and `sector_cache.json` after each run, so **`git pull` before editing**.
 - Git identity in this repo: `yeohkj-dev <yeohkj-dev@users.noreply.github.com>`. Don't use the owner's real email.

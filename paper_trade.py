@@ -72,10 +72,19 @@ def load_state(book):
         with open(STATE, encoding="utf-8") as f:
             st = json.load(f)
         st["config"] = {**defaults, **st.get("config", {})}
-        return st
-    return {"config": defaults, "book": book, "started": defaults["start_date"], "finished": False, "cash": DEFAULT_CONFIG["start_cash"],
-            "positions": [], "pending": [], "closed": [], "equity": [], "last_screen": None,
-            "loss_streak": 0, "next_id": 1}
+    else:
+        st = {"config": defaults, "book": book, "started": defaults["start_date"], "finished": False,
+              "cash": DEFAULT_CONFIG["start_cash"], "positions": [], "pending": [], "closed": [], "equity": [],
+              "last_screen": None, "loss_streak": 0, "next_id": 1}
+    # Test length is adjustable: repo variable PAPER_END_DATE (YYYY-MM-DD) overrides the stored end date.
+    # Extending a finished test resumes it with the cash it ended with.
+    end = os.environ.get("PAPER_END_DATE", "").strip()
+    if end:
+        dt.date.fromisoformat(end)  # fail loudly on a bad date
+        if st.get("finished") and end > st["config"]["end_date"]:
+            st["finished"] = False
+        st["config"]["end_date"] = end
+    return st
 
 
 def save_state(st):
