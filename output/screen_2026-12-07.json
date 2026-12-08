@@ -1,0 +1,13 @@
+{
+ "asof": "2026-12-07",
+ "regime": "RED",
+ "checks": {
+  "QQQ close > daily 21 EMA": false,
+  "Daily 21 EMA rising (5d)": false,
+  "Daily 21 EMA > 50 EMA": false,
+  "Weekly close > weekly 21 EMA": false
+ },
+ "in_trend": 28,
+ "account": 2000.0,
+ "risk": 1.0
+}

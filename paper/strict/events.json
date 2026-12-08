@@ -1,12 +1,12 @@
 {
  "book": "strict",
  "title": "Strict rules",
- "asof": "2026-12-04",
+ "asof": "2026-12-07",
  "regime": "RED",
  "events": [
   {
    "type": "NOTE",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "ticker": "",
    "reason": "Market RED: no new orders (cash)"
   }
@@ -28,5 +28,5 @@
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",
- "end_date": "2026-12-31"
+ "end_date": "2027-03-31"
 }

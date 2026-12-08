@@ -15,7 +15,7 @@
   "commission": 0.0,
   "fractional": false,
   "start_date": "2026-12-07",
-  "end_date": "2026-12-31",
+  "end_date": "2027-03-31",
   "use_market_filter": true
  },
  "book": "strict",
@@ -31,9 +31,15 @@
    "equity": 2000.0,
    "cash": 2000.0,
    "positions": 0
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 2000.0,
+   "cash": 2000.0,
+   "positions": 0
   }
  ],
- "last_screen": "2026-12-04",
+ "last_screen": "2026-12-07",
  "loss_streak": 0,
  "next_id": 1
 }

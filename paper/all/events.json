@@ -1,32 +1,74 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-04",
+ "asof": "2026-12-07",
  "regime": "RED",
  "events": [
   {
+   "type": "EXPIRE",
+   "ticker": "U",
+   "date": "2026-12-07",
+   "reason": "High 50.68 never reached buy-stop 51.78"
+  },
+  {
+   "type": "EXPIRE",
+   "ticker": "WMT",
+   "date": "2026-12-07",
+   "reason": "High 128.45 never reached buy-stop 128.77"
+  },
+  {
    "type": "ORDER",
    "ticker": "U",
-   "date": "2026-12-04",
-   "shares": 5,
-   "price": 51.78,
+   "date": "2026-12-07",
+   "shares": 8,
+   "price": 50.73,
    "stop": 48.41,
-   "reason": "PULLBACK \u00b7 risk $16.85"
+   "reason": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY \u00b7 risk $18.56"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "PYPL",
+   "date": "2026-12-07",
+   "shares": 8,
+   "price": 58.99,
+   "stop": 56.87,
+   "reason": "UNDERCUT&RECLAIM 21 \u00b7 risk $16.96"
   },
   {
    "type": "SKIP",
    "ticker": "LLY",
-   "date": "2026-12-04",
-   "reason": "Too expensive for the account ($1,438.43 a share)"
+   "date": "2026-12-07",
+   "reason": "Too expensive for the account ($1,439.78 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "VRTX",
+   "date": "2026-12-07",
+   "reason": "Too expensive for the account ($548.27 a share)"
   },
   {
    "type": "ORDER",
-   "ticker": "WMT",
-   "date": "2026-12-04",
-   "shares": 3,
-   "price": 128.77,
-   "stop": 124.8,
-   "reason": "PULLBACK \u00b7 risk $11.91"
+   "ticker": "TOST",
+   "date": "2026-12-07",
+   "shares": 12,
+   "price": 36.1,
+   "stop": 34.52,
+   "reason": "PULLBACK \u00b7 risk $18.96"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "URI",
+   "date": "2026-12-07",
+   "reason": "Too expensive for the account ($1,138.01 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "TLN",
+   "date": "2026-12-07",
+   "shares": 1,
+   "price": 375.37,
+   "stop": 362.21,
+   "reason": "PULLBACK \u00b7 risk $13.16"
   }
  ],
  "stats": {
@@ -44,32 +86,56 @@
  "positions": [],
  "pending": [
   {
-   "id": 1,
+   "id": 3,
    "ticker": "U",
-   "created": "2026-12-04",
-   "buy_stop": 51.78,
+   "created": "2026-12-07",
+   "buy_stop": 50.73,
    "stop": 48.41,
-   "shares": 5,
-   "setup": "PULLBACK",
+   "shares": 8,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
    "sector": "Technology",
    "industry": "Software - Application",
-   "risk": 16.85
+   "risk": 18.56
   },
   {
-   "id": 2,
-   "ticker": "WMT",
-   "created": "2026-12-04",
-   "buy_stop": 128.77,
-   "stop": 124.8,
-   "shares": 3,
+   "id": 4,
+   "ticker": "PYPL",
+   "created": "2026-12-07",
+   "buy_stop": 58.99,
+   "stop": 56.87,
+   "shares": 8,
+   "setup": "UNDERCUT&RECLAIM 21",
+   "sector": "Financial Services",
+   "industry": "Credit Services",
+   "risk": 16.96
+  },
+  {
+   "id": 5,
+   "ticker": "TOST",
+   "created": "2026-12-07",
+   "buy_stop": 36.1,
+   "stop": 34.52,
+   "shares": 12,
    "setup": "PULLBACK",
-   "sector": "Consumer Defensive",
-   "industry": "Discount Stores",
-   "risk": 11.91
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "risk": 18.96
+  },
+  {
+   "id": 6,
+   "ticker": "TLN",
+   "created": "2026-12-07",
+   "buy_stop": 375.37,
+   "stop": 362.21,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Utilities",
+   "industry": "Utilities - Independent Power Producers",
+   "risk": 13.16
   }
  ],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",
- "end_date": "2026-12-31"
+ "end_date": "2027-03-31"
 }

@@ -15,7 +15,7 @@
   "commission": 0.0,
   "fractional": false,
   "start_date": "2026-12-07",
-  "end_date": "2026-12-31",
+  "end_date": "2027-03-31",
   "use_market_filter": false
  },
  "book": "all",
@@ -25,28 +25,52 @@
  "positions": [],
  "pending": [
   {
-   "id": 1,
+   "id": 3,
    "ticker": "U",
-   "created": "2026-12-04",
-   "buy_stop": 51.78,
+   "created": "2026-12-07",
+   "buy_stop": 50.73,
    "stop": 48.41,
-   "shares": 5,
-   "setup": "PULLBACK",
+   "shares": 8,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
    "sector": "Technology",
    "industry": "Software - Application",
-   "risk": 16.85
+   "risk": 18.56
   },
   {
-   "id": 2,
-   "ticker": "WMT",
-   "created": "2026-12-04",
-   "buy_stop": 128.77,
-   "stop": 124.8,
-   "shares": 3,
+   "id": 4,
+   "ticker": "PYPL",
+   "created": "2026-12-07",
+   "buy_stop": 58.99,
+   "stop": 56.87,
+   "shares": 8,
+   "setup": "UNDERCUT&RECLAIM 21",
+   "sector": "Financial Services",
+   "industry": "Credit Services",
+   "risk": 16.96
+  },
+  {
+   "id": 5,
+   "ticker": "TOST",
+   "created": "2026-12-07",
+   "buy_stop": 36.1,
+   "stop": 34.52,
+   "shares": 12,
    "setup": "PULLBACK",
-   "sector": "Consumer Defensive",
-   "industry": "Discount Stores",
-   "risk": 11.91
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "risk": 18.96
+  },
+  {
+   "id": 6,
+   "ticker": "TLN",
+   "created": "2026-12-07",
+   "buy_stop": 375.37,
+   "stop": 362.21,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Utilities",
+   "industry": "Utilities - Independent Power Producers",
+   "risk": 13.16
   }
  ],
  "closed": [],
@@ -56,9 +80,15 @@
    "equity": 2000.0,
    "cash": 2000.0,
    "positions": 0
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 2000.0,
+   "cash": 2000.0,
+   "positions": 0
   }
  ],
- "last_screen": "2026-12-04",
+ "last_screen": "2026-12-07",
  "loss_streak": 0,
- "next_id": 3
+ "next_id": 7
 }
