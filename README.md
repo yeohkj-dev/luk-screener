@@ -19,7 +19,7 @@ Each run updates the GitHub Pages report and sends a Telegram message with Tradi
 
 ```bash
 pip install -r requirements.txt
-python luk_screener.py --account 10000 --risk 1.0     # close screen
+python luk_screener.py --account 2000 --risk 1.0     # close screen
 python premarket.py                                   # pre-market check
 python publish.py                                     # refresh docs/
 python notify_telegram.py close --dry-run             # preview the Telegram text
