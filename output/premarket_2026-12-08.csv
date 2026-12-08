@@ -1,0 +1,5 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+U,Technology,Software - Application,PULLBACK,50.45,50.5,0.1,51.78,48.41,-2.47,WAITING,5
+LLY,Healthcare,Drug Manufacturers - General,UNDERCUT&RECLAIM 21,1428.54,1427.85,-0.05,1438.43,1371.43,-0.74,NEAR,0
+WMT,Consumer Defensive,Discount Stores,PULLBACK,125.72,125.87,0.12,128.77,124.8,-2.25,WAITING,3
+DUOL,Technology,Software - Application,"PULLBACK, UNDERCUT&RECLAIM 21",162.92,163.5,0.36,168.25,145.52,-2.82,WAITING,0
