@@ -1,10 +1,13 @@
 name: Luk screener
+# The mode is in the run name; the relay timer (.github/relay.py) reads it to know what already ran.
+run-name: "Luk screener · ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '20 13 * * 1-5' && 'premarket' || 'close') }}"
 
 on:
+  # On time: the relay timer (.github/workflows/relay.yml) presses Run workflow at 09:00 MYT (close) and 21:00 MYT (pre-market).
+  # Backup only: GitHub's cron runs late (sometimes hours), so it skips itself if this mode already ran.
   schedule:
-    # GitHub runs schedules 5-30 min late (sometimes hours) and is busiest at :00, so these start just before the target time.
-    - cron: "50 0 * * 2-6"    # close screen: 00:50 UTC Tue-Sat = 08:50 MYT, target 09:00 MYT (previous US session)
-    - cron: "50 12 * * 1-5"   # pre-market:   12:50 UTC Mon-Fri = 20:50 MYT, target 21:00 MYT
+    - cron: "20 1 * * 2-6"    # close backup:     01:20 UTC Tue-Sat = 09:20 MYT
+    - cron: "20 13 * * 1-5"   # pre-market backup: 13:20 UTC Mon-Fri = 21:20 MYT
   workflow_dispatch:
     inputs:
       mode:
@@ -12,9 +15,14 @@ on:
         default: close
         type: choice
         options: [close, premarket]
+      source:
+        description: "Who started it (timer = relay timer; leave empty when running by hand)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: read           # to check whether this mode already ran
 
 concurrency:
   group: screener
@@ -24,7 +32,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '50 12 * * 1-5' && 'premarket' || 'close') }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '20 13 * * 1-5' && 'premarket' || 'close') }}
+      GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PAGES_URL: ${{ vars.PAGES_URL }}
@@ -33,39 +42,52 @@ jobs:
       PAPER_END_DATE: ${{ vars.PAPER_END_DATE }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main             # always the latest main (a Re-run would otherwise use the old commit and the push fails)
+
+      # GitHub's cron is the backup: skip if this mode already ran successfully in the last 10 hours (relay timer or by hand)
+      - name: Skip if this mode already ran
+        if: github.event_name == 'schedule'
+        run: |
+          since=$(date -u -d '10 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/screener.yml/runs?status=success&per_page=20&created=%3E%3D$since" --jq "[.workflow_runs[] | select(.display_title | endswith(\"$MODE\"))] | length")
+          if [ "${n:-0}" -gt 0 ]; then echo "$MODE already ran in the last 10 hours; skipping this late cron run."; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+
       - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
         with:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+        if: env.SKIP != '1'
 
       - name: Close screen
-        if: env.MODE == 'close'
+        if: env.MODE == 'close' && env.SKIP != '1'
         run: python luk_screener.py --account "$ACCOUNT" --risk "$RISK"
 
       - name: Paper trading (strict + setups-only books)
-        if: env.MODE == 'close'
+        if: env.MODE == 'close' && env.SKIP != '1'
         run: python paper_trade.py
 
-      - name: Skip a pre-market run that GitHub started too late
-        if: env.MODE == 'premarket' && github.event_name == 'schedule'
+      - name: Skip a pre-market run that started too late
+        if: env.MODE == 'premarket' && env.SKIP != '1' && (github.event_name == 'schedule' || inputs.source == 'timer')
         run: |
           h=$(date -u +%H)
           if [ "$h" -lt 11 ] || [ "$h" -ge 15 ]; then
             echo "Started at $(date -u +%H:%M) UTC, outside the pre-market window (11:00-15:00 UTC); skipping."
-            echo "LATE=1" >> "$GITHUB_ENV"
+            echo "SKIP=1" >> "$GITHUB_ENV"
           fi
 
       - name: Pre-market check
-        if: env.MODE == 'premarket' && env.LATE != '1'
+        if: env.MODE == 'premarket' && env.SKIP != '1'
         run: python premarket.py
 
       - name: Publish to docs/ (GitHub Pages)
-        if: env.LATE != '1'
+        if: env.SKIP != '1'
         run: python publish.py
 
       - name: Commit results
-        if: env.LATE != '1'
+        if: env.SKIP != '1'
         continue-on-error: true   # a push problem must not stop the Telegram alert
         run: |
           git config user.name "screener-bot"
@@ -76,5 +98,5 @@ jobs:
           git push
 
       - name: Telegram
-        if: env.TELEGRAM_BOT_TOKEN != '' && env.LATE != '1'
+        if: env.TELEGRAM_BOT_TOKEN != '' && env.SKIP != '1'
         run: python notify_telegram.py "$MODE"

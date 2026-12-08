@@ -52,15 +52,26 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 
 ## 4. Automation
 
-- **Schedule (UTC):** close screen `50 0 * * 2-6` (08:50 MYT Tue-Sat, so it lands around 09:00 MYT as the owner asked);
-  pre-market `50 12 * * 1-5` (20:50 MYT). Both start just before :00 because GitHub runs scheduled jobs late, and is busiest on the hour.
-  A pre-market run that starts outside 11:00-15:00 UTC is skipped (stale). The commit step uses `pull --rebase -X theirs` and
-  `continue-on-error`, so a clash on generated files can't block the Telegram alert.
+- **Schedule:** the **relay timer** (`.github/workflows/relay.yml` + `.github/relay.py`, same design as the owner's other repos)
+  runs all the time in about 5 h 40 min legs. It presses `screener.yml`'s Run workflow on time: **close at 09:00 MYT Tue-Sat**
+  (the owner asked for 9 am) and **pre-market at 21:00 MYT Mon-Fri**, with `mode` and `source=timer`. It hands over by dispatching itself.
+  Its own cron (`17 */4 * * *`) only restarts it if the chain breaks. Why: since late Nov 2026 GitHub's cron often runs 5-13 h late.
+  `screener.yml` still has a backup cron (09:20 / 21:20 MYT). It skips itself if a successful run of the same mode exists in the
+  last 10 h (`run-name` ends with the mode, which is how the relay and the skip check tell the modes apart).
+  A pre-market run (cron or timer) that starts outside 11:00-15:00 UTC is skipped (stale). The commit step uses `pull --rebase -X theirs`
+  and `continue-on-error`, so a clash on generated files can't block the Telegram alert. To change times, edit `SCHEDULE` in `.github/relay.py`.
+  Check what it would do locally: `python .github/relay.py --dry-run`. Actions should always show one "Relay timer" run in progress.
+- **Error alerts (Telegram):** the **watchdog** in `yeohkj-dev/jlaw-daily-report` (`.github/watchdog.py`, runs inside that repo's relay)
+  also watches this repo (`REPOS` / `DEADLINES` entries for `luk-screener`). It sends 🚨 on a failed run and ⚠️ on a failed step with
+  continue-on-error (e.g. Commit results). It sends ⏰ if no successful run by 09:45 MYT (close) / 21:40 MYT (pre-market),
+  ⛔ if this repo's relay stopped, and ✅ on recovery. The messages are in Chinese, like the owner's other alerts, with "view error" / "run again" buttons.
+  A new workflow or time here means editing those tables in the jlaw repo.
 - **Repo secrets:** `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Both are already set. **The owner enters tokens
   themselves. Claude must not type or set bot tokens or other credentials**; give the owner the `gh secret set` command instead.
 - **Repo variables:** `ACCOUNT` (default 10000), `RISK` (1.0), `PAGES_URL` (Pages link, used in Telegram).
   `PAPER_END_DATE` (YYYY-MM-DD, optional) extends or shortens the paper test; extending a finished test resumes it.
-- **Run by hand:** `gh workflow run screener.yml -f mode=close` (or `premarket`) from inside the repo folder.
+- **Run by hand:** `gh workflow run screener.yml -f mode=close` (or `premarket`) from inside the repo folder, or Actions → Luk screener → Run workflow
+  (leave `source` empty). Don't use Re-run on an old run.
 - The bot commits `output/`, `docs/` and `sector_cache.json` after each run, so **`git pull` before editing**.
 - Git identity in this repo: `yeohkj-dev <yeohkj-dev@users.noreply.github.com>`. Don't use the owner's real email.
 
@@ -82,6 +93,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   After 31 Mar 2027: review both books (win rate, avg R, drawdown) and decide whether to change the rules.
 - 2026-12-08: GitHub started the 05:30 MYT close run ~10 h late, and a delayed pre-market run failed on a git rebase conflict in
   generated files. Fix: the close run moved to 09:00 MYT (owner's request), a stale pre-market guard was added, rebase now uses `-X theirs`, and Telegram still sends if the push fails.
+- 2026-12-08: The owner asked for the same setup as jlaw-daily-report: added the relay timer (on-time runs), and added this repo to the jlaw
+  watchdog (Telegram error alerts). Also fixed a bug in the watchdog: when the last step that ran failed, it showed the Post-cleanup log, not the error.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)

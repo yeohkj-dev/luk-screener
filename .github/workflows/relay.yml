@@ -1,0 +1,39 @@
+name: Relay timer
+
+# GitHub's own cron has been running 5-13 hours late (sometimes not at all) since 2026-11-27, but "Run workflow" starts at once.
+# Each leg runs about 5 h 40 min, presses screener.yml's "Run workflow" on time (SCHEDULE in .github/relay.py),
+# then presses its own "Run workflow" to hand over. The cron below only restarts the relay if it breaks
+# (the same concurrency group queues, so two legs never run at once).
+# The watchdog in yeohkj-dev/jlaw-daily-report sends a Telegram alert if this relay stops.
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+  push:                   # start at once when the relay or its schedule is changed
+    branches: [main]
+    paths: [".github/relay.py", ".github/workflows/relay.yml"]
+
+permissions:
+  actions: write          # to press Run workflow
+  contents: read
+
+concurrency:
+  group: relay
+  cancel-in-progress: false
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: .github
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relay (checks the schedule every minute and presses Run workflow on time)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/relay.py
