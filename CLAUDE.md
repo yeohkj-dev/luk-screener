@@ -52,8 +52,10 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 
 ## 4. Automation
 
-- **Schedule (UTC, Mon-Fri):** close screen `30 21 * * *` (05:30 MYT); pre-market `0 13 * * *` (21:00 MYT).
-  GitHub cron can run 5-30 minutes late.
+- **Schedule (UTC):** close screen `50 0 * * 2-6` (08:50 MYT Tue-Sat, so it lands around 09:00 MYT as the owner asked);
+  pre-market `50 12 * * 1-5` (20:50 MYT). Both start just before :00 because GitHub runs scheduled jobs late, and is busiest on the hour.
+  A pre-market run that starts outside 11:00-15:00 UTC is skipped (stale). The commit step uses `pull --rebase -X theirs` and
+  `continue-on-error`, so a clash on generated files can't block the Telegram alert.
 - **Repo secrets:** `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Both are already set. **The owner enters tokens
   themselves. Claude must not type or set bot tokens or other credentials**; give the owner the `gh secret set` command instead.
 - **Repo variables:** `ACCOUNT` (default 10000), `RISK` (1.0), `PAGES_URL` (Pages link, used in Telegram).
@@ -78,6 +80,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   Rule tests on synthetic bars all passed (fills, gap cancel, expiry, same-day stop, gap stop, partial, fast-3R hold, trail exit, end-of-test close).
 - 2026-12-07: Owner extended the paper test to **2027-03-31** (repo variable `PAPER_END_DATE`) for a bigger sample.
   After 31 Mar 2027: review both books (win rate, avg R, drawdown) and decide whether to change the rules.
+- 2026-12-08: GitHub started the 05:30 MYT close run ~10 h late, and a delayed pre-market run failed on a git rebase conflict in
+  generated files. Fix: the close run moved to 09:00 MYT (owner's request), a stale pre-market guard was added, rebase now uses `-X theirs`, and Telegram still sends if the push fails.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)

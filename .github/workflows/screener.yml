@@ -2,8 +2,9 @@ name: Luk screener
 
 on:
   schedule:
-    - cron: "30 21 * * 1-5"   # close screen: 21:30 UTC (after US close, EST & EDT) = 05:30 MYT
-    - cron: "0 13 * * 1-5"    # pre-market:   13:00 UTC (08:00 EST / 09:00 EDT)    = 21:00 MYT
+    # GitHub runs schedules 5-30 min late (sometimes hours) and is busiest at :00, so these start just before the target time.
+    - cron: "50 0 * * 2-6"    # close screen: 00:50 UTC Tue-Sat = 08:50 MYT, target 09:00 MYT (previous US session)
+    - cron: "50 12 * * 1-5"   # pre-market:   12:50 UTC Mon-Fri = 20:50 MYT, target 21:00 MYT
   workflow_dispatch:
     inputs:
       mode:
@@ -23,7 +24,7 @@ jobs:
   run:
     runs-on: ubuntu-latest
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '0 13 * * 1-5' && 'premarket' || 'close') }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '50 12 * * 1-5' && 'premarket' || 'close') }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PAGES_URL: ${{ vars.PAGES_URL }}
@@ -46,22 +47,34 @@ jobs:
         if: env.MODE == 'close'
         run: python paper_trade.py
 
+      - name: Skip a pre-market run that GitHub started too late
+        if: env.MODE == 'premarket' && github.event_name == 'schedule'
+        run: |
+          h=$(date -u +%H)
+          if [ "$h" -lt 11 ] || [ "$h" -ge 15 ]; then
+            echo "Started at $(date -u +%H:%M) UTC, outside the pre-market window (11:00-15:00 UTC); skipping."
+            echo "LATE=1" >> "$GITHUB_ENV"
+          fi
+
       - name: Pre-market check
-        if: env.MODE == 'premarket'
+        if: env.MODE == 'premarket' && env.LATE != '1'
         run: python premarket.py
 
       - name: Publish to docs/ (GitHub Pages)
+        if: env.LATE != '1'
         run: python publish.py
 
       - name: Commit results
+        if: env.LATE != '1'
+        continue-on-error: true   # a push problem must not stop the Telegram alert
         run: |
           git config user.name "screener-bot"
           git config user.email "actions@users.noreply.github.com"
           git add output docs paper sector_cache.json
           git diff --cached --quiet || git commit -m "Screener $MODE $(date -u +%Y-%m-%d)"
-          git pull --rebase
+          git pull --rebase -X theirs   # generated files: keep this run's version on a clash
           git push
 
       - name: Telegram
-        if: env.TELEGRAM_BOT_TOKEN != ''
+        if: env.TELEGRAM_BOT_TOKEN != '' && env.LATE != '1'
         run: python notify_telegram.py "$MODE"
