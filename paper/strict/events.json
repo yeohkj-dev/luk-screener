@@ -3,14 +3,7 @@
  "title": "Strict rules",
  "asof": "2026-12-07",
  "regime": "RED",
- "events": [
-  {
-   "type": "NOTE",
-   "date": "2026-12-07",
-   "ticker": "",
-   "reason": "Market RED: no new orders (cash)"
-  }
- ],
+ "events": [],
  "stats": {
   "equity": 2000.0,
   "return_pct": 0.0,

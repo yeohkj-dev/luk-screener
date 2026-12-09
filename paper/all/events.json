@@ -3,74 +3,7 @@
  "title": "Setups only (no market filter)",
  "asof": "2026-12-07",
  "regime": "RED",
- "events": [
-  {
-   "type": "EXPIRE",
-   "ticker": "U",
-   "date": "2026-12-07",
-   "reason": "High 50.68 never reached buy-stop 51.78"
-  },
-  {
-   "type": "EXPIRE",
-   "ticker": "WMT",
-   "date": "2026-12-07",
-   "reason": "High 128.45 never reached buy-stop 128.77"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "U",
-   "date": "2026-12-07",
-   "shares": 8,
-   "price": 50.73,
-   "stop": 48.41,
-   "reason": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY \u00b7 risk $18.56"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "PYPL",
-   "date": "2026-12-07",
-   "shares": 8,
-   "price": 58.99,
-   "stop": 56.87,
-   "reason": "UNDERCUT&RECLAIM 21 \u00b7 risk $16.96"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "LLY",
-   "date": "2026-12-07",
-   "reason": "Too expensive for the account ($1,439.78 a share)"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "VRTX",
-   "date": "2026-12-07",
-   "reason": "Too expensive for the account ($548.27 a share)"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "TOST",
-   "date": "2026-12-07",
-   "shares": 12,
-   "price": 36.1,
-   "stop": 34.52,
-   "reason": "PULLBACK \u00b7 risk $18.96"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "URI",
-   "date": "2026-12-07",
-   "reason": "Too expensive for the account ($1,138.01 a share)"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "TLN",
-   "date": "2026-12-07",
-   "shares": 1,
-   "price": 375.37,
-   "stop": 362.21,
-   "reason": "PULLBACK \u00b7 risk $13.16"
-  }
- ],
+ "events": [],
  "stats": {
   "equity": 2000.0,
   "return_pct": 0.0,
