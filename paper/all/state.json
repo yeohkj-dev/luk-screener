@@ -21,56 +21,77 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 2000.0,
- "positions": [],
- "pending": [
+ "cash": 1585.9864,
+ "positions": [
   {
    "id": 3,
    "ticker": "U",
-   "created": "2026-12-07",
-   "buy_stop": 50.73,
-   "stop": 48.41,
-   "shares": 8,
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
    "sector": "Technology",
    "industry": "Software - Application",
-   "risk": 18.56
-  },
-  {
-   "id": 4,
-   "ticker": "PYPL",
-   "created": "2026-12-07",
-   "buy_stop": 58.99,
-   "stop": 56.87,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
+   "entry_date": "2026-12-08",
+   "entry": 51.7517,
+   "stop": 48.41,
+   "risk_per_share": 3.3417,
    "shares": 8,
-   "setup": "UNDERCUT&RECLAIM 21",
+   "initial_shares": 8,
+   "last_bar": "2026-12-08",
+   "bars_seen": [
+    "2026-12-08"
+   ],
+   "last_close": 52.310001373291016,
+   "realized": -0.0,
+   "fee_booked": false
+  }
+ ],
+ "pending": [
+  {
+   "id": 7,
+   "ticker": "PYPL",
+   "created": "2026-12-08",
+   "buy_stop": 58.9,
+   "stop": 56.72,
+   "shares": 8,
+   "setup": "PULLBACK",
    "sector": "Financial Services",
    "industry": "Credit Services",
-   "risk": 16.96
+   "risk": 17.44
   },
   {
-   "id": 5,
+   "id": 8,
+   "ticker": "DUOL",
+   "created": "2026-12-08",
+   "buy_stop": 167.23,
+   "stop": 159.08,
+   "shares": 2,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 16.3
+  },
+  {
+   "id": 9,
+   "ticker": "AMZN",
+   "created": "2026-12-08",
+   "buy_stop": 261.82,
+   "stop": 253.64,
+   "shares": 1,
+   "setup": "UNDERCUT&RECLAIM 21",
+   "sector": "Consumer Cyclical",
+   "industry": "Internet Retail",
+   "risk": 8.18
+  },
+  {
+   "id": 10,
    "ticker": "TOST",
-   "created": "2026-12-07",
-   "buy_stop": 36.1,
-   "stop": 34.52,
-   "shares": 12,
+   "created": "2026-12-08",
+   "buy_stop": 35.14,
+   "stop": 34.28,
+   "shares": 14,
    "setup": "PULLBACK",
    "sector": "Technology",
    "industry": "Software - Infrastructure",
-   "risk": 18.96
-  },
-  {
-   "id": 6,
-   "ticker": "TLN",
-   "created": "2026-12-07",
-   "buy_stop": 375.37,
-   "stop": 362.21,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Utilities",
-   "industry": "Utilities - Independent Power Producers",
-   "risk": 13.16
+   "risk": 12.04
   }
  ],
  "closed": [],
@@ -86,9 +107,15 @@
    "equity": 2000.0,
    "cash": 2000.0,
    "positions": 0
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 2004.47,
+   "cash": 1585.99,
+   "positions": 1
   }
  ],
- "last_screen": "2026-12-07",
+ "last_screen": "2026-12-08",
  "loss_streak": 0,
- "next_id": 7
+ "next_id": 11
 }

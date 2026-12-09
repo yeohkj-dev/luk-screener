@@ -7,6 +7,14 @@
   "sector": "Healthcare",
   "industry": "Drug Manufacturers - General"
  },
+ "AMZN": {
+  "sector": "Consumer Cyclical",
+  "industry": "Internet Retail"
+ },
+ "ANET": {
+  "sector": "Technology",
+  "industry": "Computer Hardware"
+ },
  "CMG": {
   "sector": "Consumer Cyclical",
   "industry": "Restaurants"

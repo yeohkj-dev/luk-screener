@@ -1,12 +1,88 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-07",
+ "asof": "2026-12-08",
  "regime": "RED",
- "events": [],
+ "events": [
+  {
+   "type": "BUY",
+   "ticker": "U",
+   "date": "2026-12-08",
+   "shares": 8,
+   "price": 51.75,
+   "stop": 48.41,
+   "reason": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY"
+  },
+  {
+   "type": "EXPIRE",
+   "ticker": "PYPL",
+   "date": "2026-12-08",
+   "reason": "High 58.85 never reached buy-stop 58.99"
+  },
+  {
+   "type": "EXPIRE",
+   "ticker": "TOST",
+   "date": "2026-12-08",
+   "reason": "High 35.10 never reached buy-stop 36.10"
+  },
+  {
+   "type": "EXPIRE",
+   "ticker": "TLN",
+   "date": "2026-12-08",
+   "reason": "High 372.50 never reached buy-stop 375.37"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "PYPL",
+   "date": "2026-12-08",
+   "shares": 8,
+   "price": 58.9,
+   "stop": 56.72,
+   "reason": "PULLBACK \u00b7 risk $17.44"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "NET",
+   "date": "2026-12-08",
+   "reason": "Too expensive for the account ($387.37 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "DUOL",
+   "date": "2026-12-08",
+   "shares": 2,
+   "price": 167.23,
+   "stop": 159.08,
+   "reason": "PULLBACK \u00b7 risk $16.30"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "VRTX",
+   "date": "2026-12-08",
+   "reason": "Too expensive for the account ($545.20 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "AMZN",
+   "date": "2026-12-08",
+   "shares": 1,
+   "price": 261.82,
+   "stop": 253.64,
+   "reason": "UNDERCUT&RECLAIM 21 \u00b7 risk $8.18"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "TOST",
+   "date": "2026-12-08",
+   "shares": 14,
+   "price": 35.14,
+   "stop": 34.28,
+   "reason": "PULLBACK \u00b7 risk $12.04"
+  }
+ ],
  "stats": {
-  "equity": 2000.0,
-  "return_pct": 0.0,
+  "equity": 2004.47,
+  "return_pct": 0.22,
   "max_dd_pct": 0.0,
   "trades": 0,
   "win_rate": null,
@@ -15,56 +91,77 @@
   "worst_r": null,
   "realized": 0.0
  },
- "cash": 2000.0,
- "positions": [],
- "pending": [
+ "cash": 1585.99,
+ "positions": [
   {
    "id": 3,
    "ticker": "U",
-   "created": "2026-12-07",
-   "buy_stop": 50.73,
-   "stop": 48.41,
-   "shares": 8,
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
    "sector": "Technology",
    "industry": "Software - Application",
-   "risk": 18.56
-  },
-  {
-   "id": 4,
-   "ticker": "PYPL",
-   "created": "2026-12-07",
-   "buy_stop": 58.99,
-   "stop": 56.87,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
+   "entry_date": "2026-12-08",
+   "entry": 51.7517,
+   "stop": 48.41,
+   "risk_per_share": 3.3417,
    "shares": 8,
-   "setup": "UNDERCUT&RECLAIM 21",
+   "initial_shares": 8,
+   "last_bar": "2026-12-08",
+   "bars_seen": [
+    "2026-12-08"
+   ],
+   "last_close": 52.310001373291016,
+   "realized": -0.0,
+   "fee_booked": false
+  }
+ ],
+ "pending": [
+  {
+   "id": 7,
+   "ticker": "PYPL",
+   "created": "2026-12-08",
+   "buy_stop": 58.9,
+   "stop": 56.72,
+   "shares": 8,
+   "setup": "PULLBACK",
    "sector": "Financial Services",
    "industry": "Credit Services",
-   "risk": 16.96
+   "risk": 17.44
   },
   {
-   "id": 5,
+   "id": 8,
+   "ticker": "DUOL",
+   "created": "2026-12-08",
+   "buy_stop": 167.23,
+   "stop": 159.08,
+   "shares": 2,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 16.3
+  },
+  {
+   "id": 9,
+   "ticker": "AMZN",
+   "created": "2026-12-08",
+   "buy_stop": 261.82,
+   "stop": 253.64,
+   "shares": 1,
+   "setup": "UNDERCUT&RECLAIM 21",
+   "sector": "Consumer Cyclical",
+   "industry": "Internet Retail",
+   "risk": 8.18
+  },
+  {
+   "id": 10,
    "ticker": "TOST",
-   "created": "2026-12-07",
-   "buy_stop": 36.1,
-   "stop": 34.52,
-   "shares": 12,
+   "created": "2026-12-08",
+   "buy_stop": 35.14,
+   "stop": 34.28,
+   "shares": 14,
    "setup": "PULLBACK",
    "sector": "Technology",
    "industry": "Software - Infrastructure",
-   "risk": 18.96
-  },
-  {
-   "id": 6,
-   "ticker": "TLN",
-   "created": "2026-12-07",
-   "buy_stop": 375.37,
-   "stop": 362.21,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Utilities",
-   "industry": "Utilities - Independent Power Producers",
-   "risk": 13.16
+   "risk": 12.04
   }
  ],
  "start_cash": 2000.0,
