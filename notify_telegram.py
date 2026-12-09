@@ -99,6 +99,9 @@ def close_messages(url):
           f"{ICON[reg]} <b>MARKET: {reg}</b>\n<i>{ADVICE[reg]}</i>",
           f"<blockquote>{check_lines}</blockquote>" if check_lines else "",
           f"📈 <b>{s['in_trend']}</b> in trend   🎯 <b>{len(st)}</b> setups   👀 <b>{len(w)}</b> watching"]
+    if os.environ.get("STALE") == "1":   # set by wait_data.py when Yahoo's daily bars were still behind after waiting
+        m1.insert(1, "⚠️ <b>Yahoo data not updated yet</b> — this uses the last available close "
+                     f"({nice_date(s['asof'])}), so it may repeat the previous report. Paper trading waits for the new bar.")
 
     risk_amt = s["account"] * s["risk"] / 100
     m1.append(f"\n🎯 <b>SETUPS</b>  <i>risk {s['risk']}% = ${risk_amt:,.0f} each</i>\n{LINE}")

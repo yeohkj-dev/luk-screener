@@ -24,6 +24,7 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 | `publish.py` | Copies reports to `docs/` (GitHub Pages): `index.html` = latest close, `premarket.html`, `archive.html`, `reports/` |
 | `notify_telegram.py` | Telegram alerts (`close` / `premarket`, `--dry-run` prints). Close run = msg 1 (market + checks, numbered setup cards with aligned `<pre>` buy/stop/qty/cost, sector bars) + msg 2 (watchlist: one collapsible `<blockquote expandable>` per sector, grouped by industry). Pre-market groups setups by action. Close run adds a paper-trading message (side-by-side scorecard of both books, plus today's activity and holdings); `paper` mode sends only that. `pack()` splits by whole blocks so HTML tags never break |
 | `paper_trade.py` | Paper trading on a simulated $2,000 account, run after each close screen. Two books in `paper/<book>/` (state.json, trades.csv, equity.csv, events.json): `strict` = all rules incl. market filter; `all` = every setup, ignores the market filter (tests the screening). Next-bar buy-stop fills (cancel if open > +3%), stop / gap stop, 1/3 partial at +2R (skip if +3R within 3 days), exit on close < 21 EMA from day 2, 1% risk (0.5% after 3 losses), whole shares. Test window `start_date`/`end_date` in config (2026-12-07 → 2026-12-31); at the end everything is closed and the book is marked finished. Pages: `docs/paper.html`, `docs/paper-all.html` |
+| `wait_data.py` | First step of the close run: waits (up to 60 min, every 5 min) until Yahoo's daily bars include the latest US session (last bar date = meta regularMarketTime date for QQQ/SPY/AAPL/MSFT/NVDA; holiday-safe). If still stale: exit 1 (step `continue-on-error`, so the watchdog sends ⚠️), writes `STALE=1`, and Telegram adds a "Yahoo data not updated yet" line |
 | `universe.txt` | Tickers to scan, one per line. Yahoo symbols; `.KL` / `.HK` work |
 | `sector_cache.json` | Ticker → `{sector, industry}` cache from Yahoo `info` (old string-only entries are refetched). Edit by hand to override |
 | `theme.py` | Shared page look (CSS, nav bar, light/dark mode, TradingView URL helper) used by all report pages |
@@ -95,6 +96,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   generated files. Fix: the close run moved to 09:00 MYT (owner's request), a stale pre-market guard was added, rebase now uses `-X theirs`, and Telegram still sends if the push fails.
 - 2026-12-08: The owner asked for the same setup as jlaw-daily-report: added the relay timer (on-time runs), and added this repo to the jlaw
   watchdog (Telegram error alerts). Also fixed a bug in the watchdog: when the last step that ran failed, it showed the Post-cleanup log, not the error.
+- 2026-12-09: The 09:00 MYT run was on time, but Yahoo (rate-limited, HTTP 429) still served daily bars only up to 12-07, so the report repeated yesterday's.
+  Added `wait_data.py` (copied from jlaw's approach) and a stale-data line in Telegram. The backup cron's skip check now also counts a running or queued run.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)
