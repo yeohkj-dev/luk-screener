@@ -4,9 +4,9 @@ Lesson of 2026-12-09: the 09:00 MYT run (4 h after the US close) got daily bars 
 rate-limiting, HTTP 429). The screen and the paper books were the same as the day before, so it looked like "no update".
 Same approach as jlaw-daily-report's tools/wait_data.py: for a few big symbols, compare the date of the last daily bar
 with the date of meta regularMarketTime (US Eastern). This handles holidays: on a holiday both dates are the last session.
-If they all match, carry on. If not, check again every 5 minutes, up to --max-min. Then carry on anyway; exit code 1
-so that the step shows as failed (continue-on-error), the jlaw watchdog sends a ⚠️ alert, and STALE=1 is written to
-GITHUB_ENV, so the Telegram message says the data is old.
+If they all match, carry on. If not, check again every 5 minutes, up to --max-min (20 in the workflow). Then carry on:
+STALE=1 goes to GITHUB_ENV, and the screener / paper engine add the missing day from TradingView (tv_fill.py).
+The workflow's "Check the data is current" step fails (watchdog ⚠️ alert) only if TradingView could not fill it either.
 Usage: python wait_data.py [--max-min 60] [--every-min 5]
 """
 import datetime as dt

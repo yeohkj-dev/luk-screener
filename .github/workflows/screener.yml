@@ -62,12 +62,11 @@ jobs:
         if: env.SKIP != '1'
 
       # Yahoo's daily bars can lag hours after the US close (2026-12-09 the 09:00 MYT run still got 12-07 data).
-      # Waits up to 60 min; if still stale it carries on, marks this step failed (watchdog alert) and Telegram says so.
+      # Wait up to 20 min; after that the screener and paper engine fill the missing day from TradingView (tv_fill.py).
       - name: Wait for Yahoo daily data
         if: env.MODE == 'close' && env.SKIP != '1'
-        continue-on-error: true
-        timeout-minutes: 65
-        run: python wait_data.py --max-min 60
+        timeout-minutes: 25
+        run: python wait_data.py --max-min 20 || true
 
       - name: Close screen
         if: env.MODE == 'close' && env.SKIP != '1'
@@ -76,6 +75,16 @@ jobs:
       - name: Paper trading (strict + setups-only books)
         if: env.MODE == 'close' && env.SKIP != '1'
         run: python paper_trade.py
+
+      # Fails (step only; the run carries on) when Yahoo was stale AND TradingView couldn't fill the day -> watchdog ⚠️ alert
+      - name: Check the data is current
+        if: env.MODE == 'close' && env.SKIP != '1' && env.STALE == '1'
+        continue-on-error: true
+        run: |
+          f=$(ls -t output/screen_*.json | head -1)
+          n=$(python -c "import json,sys; print(json.load(open(sys.argv[1])).get('tv_filled', 0))" "$f")
+          if [ "$n" -gt 0 ]; then echo "Yahoo was behind; TradingView filled the latest day for $n tickers."; else
+            echo "Yahoo daily bars are behind and TradingView could not fill the latest day: this report uses old prices."; exit 1; fi
 
       - name: Skip a pre-market run that started too late
         if: env.MODE == 'premarket' && env.SKIP != '1' && (github.event_name == 'schedule' || inputs.source == 'timer')

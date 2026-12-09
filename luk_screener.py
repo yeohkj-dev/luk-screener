@@ -30,6 +30,10 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+from tv_fill import fill_latest
+
+TV_FILLED = 0   # tickers whose latest bar came from TradingView (set by download())
+
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -107,6 +111,9 @@ def download(tickers):
                 frames[t] = df
         except Exception:
             pass
+    # Yahoo's daily bars can lag the latest session by hours: add that day from TradingView if it is missing
+    global TV_FILLED
+    TV_FILLED, _ = fill_latest(frames)
     return frames
 
 
@@ -434,7 +441,8 @@ def main():
     with open(base + ".json", "w", encoding="utf-8") as f:
         json.dump({"asof": asof, "regime": regime,
                    "checks": {k: bool(v) for k, v in checks.items()},
-                   "in_trend": int(len(out)), "account": args.account, "risk": args.risk}, f, indent=1)
+                   "in_trend": int(len(out)), "account": args.account, "risk": args.risk,
+                   "tv_filled": TV_FILLED}, f, indent=1)
 
     print(f"\nMarket ({args.benchmark}): {regime}")
     for k, ok in checks.items():

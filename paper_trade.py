@@ -31,6 +31,8 @@ import warnings
 import pandas as pd
 import yfinance as yf
 
+from tv_fill import fill_latest
+
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "output")
@@ -106,11 +108,14 @@ def bars_for(tickers):
         return out
     data = yf.download(sorted(tickers), period="6mo", interval="1d", group_by="ticker",
                        auto_adjust=False, threads=True, progress=False)
+    raw = {}
     for t in tickers:
         try:
-            df = (data[t] if len(tickers) > 1 else data).dropna(subset=["Close"]).copy()
+            raw[t] = (data[t] if len(tickers) > 1 else data).dropna(subset=["Close"]).copy()
         except Exception:
             continue
+    fill_latest(raw)      # add the latest session from TradingView where Yahoo is behind (tv_fill.py)
+    for t, df in raw.items():
         df["EMA21"] = df["Close"].ewm(span=21, adjust=False).mean()
         df.index = [d.strftime("%Y-%m-%d") for d in df.index]
         out[t] = df
