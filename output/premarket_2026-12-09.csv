@@ -1,0 +1,12 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+U,Technology,Software - Application,"PULLBACK, UNDERCUT&RECLAIM 21",52.31,52.02,-0.55,52.54,48.6,-0.99,NEAR,5
+PYPL,Financial Services,Credit Services,PULLBACK,57.11,56.93,-0.32,58.9,56.72,-3.34,WAITING,8
+NET,Technology,Software - Infrastructure,PULLBACK,376.0,355.22,-5.53,387.37,359.67,-8.3,INVALID,0
+DUOL,Technology,Software - Application,PULLBACK,165.65,165.0,-0.39,167.23,159.08,-1.33,WAITING,2
+VRTX,Healthcare,Biotechnology,PULLBACK,540.0,542.48,0.46,545.2,531.93,-0.5,NEAR,0
+AMZN,Consumer Cyclical,Internet Retail,UNDERCUT&RECLAIM 21,259.43,258.1,-0.51,261.82,253.64,-1.42,WAITING,1
+TOST,Technology,Software - Infrastructure,PULLBACK,34.75,34.65,-0.29,35.14,34.28,-1.39,WAITING,14
+URI,Industrials,Rental & Leasing Services,PULLBACK,1127.06,1119.1,-0.71,1167.87,1107.4,-4.18,WAITING,0
+ANET,Technology,Computer Hardware,"PULLBACK, UNDERCUT&RECLAIM 21",193.62,191.9,-0.89,198.82,185.95,-3.48,WAITING,1
+TLN,Utilities,Utilities - Independent Power Producers,PULLBACK,365.52,360.6,-1.35,372.87,361.16,-3.29,INVALID,1
+OKTA,Technology,Software - Infrastructure,PULLBACK,223.47,217.0,-2.9,232.5,204.6,-6.67,WAITING,0
