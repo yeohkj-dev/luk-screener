@@ -260,15 +260,16 @@ def analyse(t, df, qqq_ret63, qqq_ret126, args):
 # ---------------------------------------------------------------- report
 def write_html(path, df, regime, checks, args, asof, skipped):
     from html import escape as E
-    from theme import page, tv_url, signed
+    from theme import page, tv_url, signed, kpi, h2, nice_date
 
     advice = {
-        "GREEN": "Market in uptrend — normal size, up to 4-6 positions.",
-        "YELLOW": "Mixed market — half size, 1-3 positions, A+ setups only.",
-        "RED": "Market in downtrend — stay in cash. Setups below are for reference only.",
+        "GREEN": "Uptrend. Normal size, up to 4-6 positions.",
+        "YELLOW": "Mixed market. Half size, 1-3 positions, A+ setups only.",
+        "RED": "Downtrend. Stay in cash; the setups below are for reference only.",
     }[regime]
-    pills = "".join(f"<span class='pill {'ok' if ok else 'no'}'>{'✓' if ok else '✕'} {E(k)}</span>"
-                    for k, ok in checks.items())
+    passed = sum(bool(v) for v in checks.values())
+    meter = "".join(f"<i class='{'on' if i < passed else ''}'></i>" for i in range(len(checks)))
+    checklist = "".join(f"<li class='{'ok' if ok else ''}'>{E(k)}</li>" for k, ok in checks.items())
 
     has = not df.empty
     setups = df[df["Status"].str.startswith("SETUP")] if has else df
@@ -277,70 +278,91 @@ def write_html(path, df, regime, checks, args, asof, skipped):
                                           s=("Status", lambda x: x.str.startswith("SETUP").sum()))
                  .sort_values(["n", "rs"], ascending=False)) if has else None
     top_sector = sec_stats.index[0] if has and len(sec_stats) else "–"
+    risk_amt = args.account * args.risk / 100
 
-    # ---------- header + regime
+    # ---------- masthead + KPI tiles
     body = [f"""
-<h1>Swing setups — {asof} close</h1>
-<div class='sub'>Martin Luk-style daily/weekly screen · account ${args.account:,.0f} · risk {args.risk}% per trade
- (${args.account * args.risk / 100:,.0f}) · max stop {args.max_stop}% · max position {args.max_pos}%</div>
-<div class='card hero'>
-  <div class='badge-xl {regime}'>{regime}</div>
-  <div><div style='font-weight:700;font-size:15px'>{E(advice)}</div><div class='checks'>{pills}</div></div>
+<div class='mast {regime}'>
+  <div>
+    <div class='eyebrow'>Close screen · {nice_date(asof)}</div>
+    <div class='regime'><span class='dot'></span>Market {regime}</div>
+    <div class='mast-advice'>{E(advice)}</div>
+    <div class='mast-meta'><span>Account ${args.account:,.0f}</span><span>Risk {args.risk:g}% = ${risk_amt:,.0f} a trade</span>
+      <span>Max stop {args.max_stop:g}%</span><span>Max position {args.max_pos:g}%</span></div>
+  </div>
+  <div class='mast-side'>
+    <div class='score'><b>{passed}<span>/{len(checks)}</span></b> QQQ trend checks passed</div>
+    <div class='meter'>{meter}</div>
+    <ul class='checklist'>{checklist}</ul>
+  </div>
 </div>
 <div class='kpis'>
-  <div class='card kpi'><div class='l'>Stocks in trend</div><div class='v'>{len(df)}</div></div>
-  <div class='card kpi'><div class='l'>Actionable setups</div><div class='v'>{len(setups)}</div></div>
-  <div class='card kpi'><div class='l'>On watchlist</div><div class='v'>{len(watch)}</div></div>
-  <div class='card kpi'><div class='l'>Leading sector</div><div class='v' style='font-size:17px'>{E(top_sector)}</div></div>
+  {kpi('Stocks in trend', len(df), 'trend')}
+  {kpi('Actionable setups', len(setups), 'target', 'g')}
+  {kpi('On watchlist', len(watch), 'eye', 'a')}
+  {kpi('Leading sector', E(top_sector), 'crown', 'v', small=True)}
 </div>"""]
 
-    # ---------- setups as cards
-    body.append("<h2>🎯 Actionable setups</h2>")
+    # ---------- setups as trade-ticket cards
+    body.append(h2("🎯 Actionable setups", len(setups)))
     if regime == "RED" and len(setups):
-        body.append("<div class='banner RED'>Market filter is RED — don't place these orders; watch how they behave.</div>")
+        body.append("<div class='note'><span>⛔</span><span>Market filter is RED: don't place these orders. "
+                    "Watch how they behave instead.</span></div>")
     if not len(setups):
         body.append("<div class='card empty'>No setups today. Patience is a position.</div>")
     else:
         cards = []
-        for _, r in setups.iterrows():
+        for i, (_, r) in enumerate(setups.iterrows(), 1):
             wide = "wide" in r["Status"]
+            na = int(r["Shares"]) == 0
             tags = "".join(f"<span class='pill info'>{E(s.strip())}</span>" for s in str(r["Setup"]).split(","))
             sup = "".join(f"<span class='pill'>{E(s.strip())}</span>"
                           for s in str(r["Supports touched"]).split(",") if s.strip() and s != "nan")
             cost = r["Shares"] * r["Buy-stop"]
-            warn = ("<div class='banner YELLOW' style='margin:0;font-size:12px'>⚠ Stop wider than "
-                    f"{args.max_stop}% — skip or wait for a tighter entry</div>") if wide else ""
+            span = float(r["Buy-stop"]) - float(r["Stop"])
+            pos = max(4.0, min(96.0, (float(r["Close"]) - float(r["Stop"])) / span * 100)) if span > 0 else 50.0
+            if wide:
+                tags += f"<span class='pill warn'>⚠ stop wider than {args.max_stop:g}%</span>"
+            if na:
+                qty = ("<div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>"
+                       f"One share costs more than {args.max_pos:g}% of the account. Skip.</div></div>")
+            else:
+                qty = (f"<div><div class='l'>Quantity</div><div class='v'>{r['Shares']} {'share' if r['Shares'] == 1 else 'shares'}</div></div>"
+                       f"<div><div class='l'>Cost · % of account</div><div class='v'>${cost:,.0f} <span class='ind'>· {r['Position %']}%</span></div></div>")
             cards.append(f"""
-<div class='card setup'>
+<div class='card setup{' wide' if wide else ''}{' na' if na else ''}'>
   <div class='top'>
-    <div><a class='tk' href='{tv_url(r['Ticker'])}' target='_blank'>{E(r['Ticker'])}</a>
-      <div class='ind'>{E(r['Sector'])} · {E(r['Industry'])}</div></div>
-    <div style='text-align:right'><div style='font-weight:700'>{r['Close']}</div><div class='ind'>RS {signed(r['RS vs QQQ %'])}</div></div>
+    <div class='tkrow'><span class='rank'>{i}</span>
+      <div><a class='tk' href='{tv_url(r['Ticker'])}' target='_blank'>{E(r['Ticker'])}</a>
+      <div class='ind'>{E(r['Sector'])} · {E(r['Industry'])}</div></div></div>
+    <div class='px'><div class='pxv'>{r['Close']}</div><div class='ind'>RS {signed(r['RS vs QQQ %'])}</div></div>
   </div>
   <div class='row'>{tags}</div>
-  <div class='plan'>
-    <div><div class='l'>Buy above</div><div class='v'>{r['Buy-stop']}</div></div>
-    <div><div class='l'>Stop loss</div><div class='v'>{r['Stop']} <span class='neg' style='font-size:12px'>−{r['Stop %']}%</span></div></div>
-    <div><div class='l'>Quantity</div><div class='v'>{r['Shares']} {'share' if r['Shares'] == 1 else 'shares'}</div></div>
-    <div><div class='l'>Cost</div><div class='v'>${cost:,.0f} <span class='ind'>({r['Position %']}%)</span></div></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:{pos:.0f}%'></i></div>
+    <div class='range-l'><div>Stop loss<b>{r['Stop']}</b></div><div>Risk<b class='risk'>−{r['Stop %']}%</b></div>
+      <div>Buy above<b>{r['Buy-stop']}</b></div></div>
+    <div class='plan'>{qty}</div>
   </div>
-  {('<div class="row"><span class="ind">Support at:</span>' + sup + '</div>') if sup else ''}
-  <div class='ind'>{r['Off 52w high %']}% from 52w high · {r['Ext. from D21 %']:+}% vs 21 EMA · pullback {r['Pullback %']}%</div>
-  {warn}
+  {('<div class="row"><span class="ind">Support at</span>' + sup + '</div>') if sup else ''}
+  <div class='mini'><div><b>{r['Off 52w high %']}%</b><span>from 52w high</span></div>
+    <div><b>{r['Ext. from D21 %']:+}%</b><span>vs 21 EMA</span></div>
+    <div><b>{r['Pullback %']}%</b><span>pullback</span></div></div>
 </div>""")
         body.append(f"<div class='grid'>{''.join(cards)}</div>")
 
     # ---------- sector leadership bars
-    body.append("<h2>🏆 Sector leadership</h2>")
+    body.append(h2("🏆 Sector leadership", len(sec_stats) if has else None))
     if has:
         mx = sec_stats["n"].max()
         bars = "".join(
-            f"<div class='bar'><div><b>{E(s)}</b></div><div class='track'><div class='fill' style='width:{r.n / mx * 100:.0f}%'></div></div>"
-            f"<div class='n'>{int(r.n)} stocks · RS {r.rs:+.0f}</div></div>" for s, r in sec_stats.iterrows())
+            f"<div class='bar'><div><b>{E(s)}</b>" + (f"<span class='chip'>{int(r.s)} setup{'s' if r.s != 1 else ''}</span>" if r.s else "")
+            + f"</div><div class='track'><div class='fill' style='width:{r.n / mx * 100:.0f}%'></div></div>"
+            f"<div class='n'>{int(r.n)} stock{'s' if r.n != 1 else ''} · RS {r.rs:+.0f}</div></div>" for s, r in sec_stats.iterrows())
         body.append(f"<div class='card bars'>{bars}</div>")
 
     # ---------- watchlist grouped by sector, industry shown per row
-    body.append("<h2>📋 Watchlist by sector</h2><div class='sub' style='margin-bottom:10px'>Strong trend, no entry yet. "
+    body.append(h2("📋 Watchlist by sector", len(watch)) + "<div class='sub' style='margin-bottom:10px'>Strong trend, no entry yet. "
                 "<span class='pill warn'>EXTENDED</span> = more than 8% above the daily 21 EMA, wait for a pullback.</div>"
                 "<input class='search' id='q' placeholder='Filter ticker, sector or industry…' oninput='flt()'>"
                 "<div style='height:12px'></div>")

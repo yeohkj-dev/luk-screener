@@ -1,0 +1,14 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+ELF,Consumer Defensive,Household & Personal Products,PULLBACK,122.66,122.5,-0.13,124.48,118.25,-1.59,WAITING,3
+U,Technology,Software - Application,UNDERCUT&RECLAIM 21,54.15,54.96,1.5,54.36,50.1,1.1,TRIGGER,4
+OKTA,Technology,Software - Infrastructure,PULLBACK,208.56,208.75,0.09,221.93,207.83,-5.94,WAITING,1
+CRWD,Technology,Software - Infrastructure,PULLBACK,246.37,246.05,-0.13,253.62,244.85,-2.98,WAITING,1
+LLY,Healthcare,Drug Manufacturers - General,PULLBACK,1407.69,1407.41,-0.02,1430.43,1402.9,-1.61,WAITING,0
+VRTX,Healthcare,Biotechnology,"PULLBACK, UNDERCUT&RECLAIM 21",541.07,541.07,-0.0,548.84,531.93,-1.42,WAITING,0
+TOST,Technology,Software - Infrastructure,PULLBACK,35.09,35.1,0.03,35.71,34.28,-1.71,WAITING,14
+DE,Industrials,Farm & Heavy Construction Machinery,UNDERCUT&RECLAIM 21,663.88,663.0,-0.13,665.57,645.42,-0.39,NEAR,0
+COST,Consumer Defensive,Discount Stores,PULLBACK,1081.25,1079.46,-0.17,1087.68,1073.21,-0.76,NEAR,0
+TGT,Consumer Defensive,Discount Stores,PULLBACK,171.77,171.62,-0.09,174.8,169.64,-1.82,WAITING,2
+TLN,Utilities,Utilities - Independent Power Producers,"PULLBACK, UNDERCUT&RECLAIM 21",378.56,377.5,-0.28,379.16,361.16,-0.44,NEAR,1
+ANET,Technology,Computer Hardware,"PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",195.0,198.0,1.54,196.61,189.82,0.71,TRIGGER,2
+GE,Industrials,Aerospace & Defense,UNDERCUT&RECLAIM 21,346.12,347.0,0.25,347.16,323.76,-0.05,NEAR,0

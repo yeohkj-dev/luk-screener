@@ -97,39 +97,58 @@ def main():
         json.dump(info, f, indent=1)
 
     from html import escape as E
-    from theme import page, tv_url, signed
-    meaning = {"GAP ABOVE": ("warn", "⏫ Gap above — don't chase; wait for an intraday pullback"),
+    from theme import page, tv_url, signed, kpi, h2, nice_date
+    meaning = {"GAP ABOVE": ("warn", "⏫ Gap above. Don't chase; wait for an intraday pullback"),
                "TRIGGER": ("ok", "✅ Fills near the open"),
-               "NEAR": ("info", "🔵 Within 1% — likely triggers early"),
-               "WAITING": ("", "⏸ Below buy-stop — order stays"),
-               "INVALID": ("no", "❌ Below stop — cancel the order")}
+               "NEAR": ("info", "🔵 Within 1%. Likely triggers early"),
+               "WAITING": ("", "⏸ Below buy-stop. The order stays"),
+               "INVALID": ("no", "❌ Below stop. Cancel the order")}
     gap_txt = "n/a" if qqq_gap is None else f"{qqq_gap:+.2f}%"
     reg = summary["regime"]
-    parts = [f"""<h1>Pre-market check</h1>
-<div class='sub'>Run {info['run_utc']} · setups from the {summary['asof']} close</div>
+    counts = pm["Action"].value_counts().to_dict() if not pm.empty else {}
+    gap_cls = "" if qqq_gap is None else ("up" if qqq_gap >= 0 else "down")
+    parts = [f"""
+<div class='mast {reg}'>
+  <div>
+    <div class='eyebrow'>Pre-market check · {nice_date(info['run_utc'])}</div>
+    <div class='regime'><span class='dot'></span>Market {reg}</div>
+    <div class='mast-advice'>Setups from the {nice_date(summary['asof'])} close, checked against pre-market prices.</div>
+    <div class='mast-meta'><span>Run {E(str(info['run_utc']))}</span><span>{len(pm)} setups checked</span></div>
+  </div>
+  <div class='mast-side'>
+    <div class='eyebrow'>QQQ pre-market</div>
+    <div class='big'>{gap_txt}<small class='{gap_cls}'>{'gap up' if gap_cls == 'up' else 'gap down' if gap_cls == 'down' else 'no data'}</small></div>
+  </div>
+</div>
 <div class='kpis'>
- <div class='card kpi'><div class='l'>Market regime</div><div class='v'><span class='pill {'ok' if reg == 'GREEN' else 'warn' if reg == 'YELLOW' else 'no'}' style='font-size:16px'>{reg}</span></div></div>
- <div class='card kpi'><div class='l'>QQQ pre-market</div><div class='v'>{signed(qqq_gap) if qqq_gap is not None else 'n/a'}</div></div>
- <div class='card kpi'><div class='l'>Setups checked</div><div class='v'>{len(pm)}</div></div>
-</div><h2>🌅 Setups vs buy-stop</h2>"""]
+  {kpi('Trigger / near', counts.get('TRIGGER', 0) + counts.get('NEAR', 0), 'check', 'g')}
+  {kpi('Gap above', counts.get('GAP ABOVE', 0), 'trend', 'a')}
+  {kpi('Waiting', counts.get('WAITING', 0), 'clock')}
+  {kpi('Invalid', counts.get('INVALID', 0), 'down', 'r')}
+</div>{h2('🌅 Setups vs buy-stop', len(pm))}"""]
     if pm.empty:
         parts.append("<div class='card empty'>No setups from the last close to check.</div>")
     else:
         cards = []
         for _, r in pm.iterrows():
             cls, txt = meaning[r["Action"]]
-            cards.append(f"""<div class='card setup'>
+            span = float(r["Buy-stop"]) - float(r["Stop"])
+            pos = max(4.0, min(96.0, (float(r["Pre-market"]) - float(r["Stop"])) / span * 100)) if span > 0 else 50.0
+            cards.append(f"""<div class='card setup t-{cls}'>
   <div class='top'><div><a class='tk' href='{tv_url(r['Ticker'])}' target='_blank'>{E(str(r['Ticker']))}</a>
     <div class='ind'>{E(str(r['Sector']))} · {E(str(r['Industry']))}</div></div>
     <span class='pill {cls}'>{r['Action']}</span></div>
   <div class='ind'>{E(str(r['Setup']))}</div>
-  <div class='plan'>
-    <div><div class='l'>Pre-market</div><div class='v'>{r['Pre-market']} <span style='font-size:12px'>{signed(r['Gap %'])}</span></div></div>
-    <div><div class='l'>Prev close</div><div class='v'>{r['Prev close']}</div></div>
-    <div><div class='l'>Buy above</div><div class='v'>{r['Buy-stop']} <span style='font-size:12px'>{signed(r['vs Buy-stop %'])}</span></div></div>
-    <div><div class='l'>Stop loss</div><div class='v'>{r['Stop']}</div></div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:{pos:.0f}%'></i></div>
+    <div class='range-l'><div>Stop loss<b>{r['Stop']}</b></div><div>Pre-market<b>{r['Pre-market']}</b></div>
+      <div>Buy above<b>{r['Buy-stop']}</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'>{signed(r['Gap %'])} <span class='ind'>from {r['Prev close']}</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'>{signed(r['vs Buy-stop %'])}</div></div>
+    </div>
   </div>
-  <div style='font-weight:600'>{txt}</div>
+  <div class='verdict'>{txt}</div>
 </div>""")
         parts.append(f"<div class='grid'>{''.join(cards)}</div>")
     parts.append("<div class='card foot'>Prices include extended-hours trades from Yahoo and can be thin before 8am ET. "

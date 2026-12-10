@@ -1,7 +1,7 @@
 // Service worker for the Martin Screener phone app (PWA). Copied to docs/sw.js by publish.py.
 // Pages change every run, so: network first (always the latest report when online), cache as fallback (works offline).
 // Bump VERSION when this file or the app shell (icons / manifest) changes.
-const VERSION = "luk-v1";
+const VERSION = "luk-v2";
 const SHELL = ["./", "index.html", "premarket.html", "paper.html", "paper-all.html", "archive.html",
                "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 

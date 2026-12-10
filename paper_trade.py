@@ -333,7 +333,7 @@ PARTIAL_PILL = "<span class='pill ok'>partial taken</span>"
 def write_page(st, s, events, book):
     sys.path.insert(0, HERE)
     from html import escape as E
-    from theme import page, tv_url, signed
+    from theme import page, tv_url, signed, kpi, h2, nice_date
     eq = st["equity"]
     cfg = st["config"]
 
@@ -348,52 +348,60 @@ def write_page(st, s, events, book):
                        for i, v in enumerate(vals))
         base_y = H - P - (cfg["start_cash"] - lo) / span * (H - 2 * P)
         col = "var(--green)" if vals[-1] >= cfg["start_cash"] else "var(--red)"
-        svg = (f"<svg viewBox='0 0 {W} {H}' style='width:100%;height:220px'>"
-               f"<line x1='{P}' x2='{W - P}' y1='{base_y:.1f}' y2='{base_y:.1f}' stroke='var(--line)' stroke-dasharray='4 4'/>"
-               f"<polyline points='{pts}' fill='none' stroke='{col}' stroke-width='2.5' stroke-linejoin='round'/></svg>"
-               f"<div class='sub' style='display:flex;justify-content:space-between'><span>{eq[0]['date']}</span>"
-               f"<span>dashed line = ${cfg['start_cash']:,.0f} start</span><span>{eq[-1]['date']}</span></div>")
+        x0, x1 = P, W - P
+        svg = (f"<svg viewBox='0 0 {W} {H}' preserveAspectRatio='none' style='width:100%;height:220px;display:block'>"
+               f"<defs><linearGradient id='eqg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='{col}' stop-opacity='.28'/>"
+               f"<stop offset='1' stop-color='{col}' stop-opacity='0'/></linearGradient></defs>"
+               f"<polygon points='{x0},{H - P} {pts} {x1},{H - P}' fill='url(#eqg)'/>"
+               f"<line x1='{P}' x2='{W - P}' y1='{base_y:.1f}' y2='{base_y:.1f}' stroke='var(--muted)' stroke-opacity='.5' stroke-dasharray='4 5' vector-effect='non-scaling-stroke'/>"
+               f"<polyline points='{pts}' fill='none' stroke='{col}' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>"
+               f"<div class='sub' style='display:flex;justify-content:space-between;margin-top:6px'><span>{nice_date(eq[0]['date'])}</span>"
+               f"<span>dashed = ${cfg['start_cash']:,.0f} start</span><span>{nice_date(eq[-1]['date'])}</span></div>")
 
     def fmt(v, suffix=""):
         return "–" if v is None else f"{v}{suffix}"
 
     tabs = "".join(
-        f"<a href='{v['page']}' style='flex:1;text-align:center;padding:10px 14px;border-radius:10px;font-weight:700;"
-        f"{'background:var(--accent);color:#fff' if b == book else 'color:var(--muted)'}'>"
-        f"{'🛡 ' if b == 'strict' else '🎯 '}{v['title']}</a>" for b, v in BOOKS.items())
-    status = ("<span class='pill no'>🏁 FINISHED</span>" if st.get("finished")
-              else "<span class='pill ok'>● RUNNING</span>")
-    rules = ("all strategy rules, including the market filter (RED = cash)" if cfg["use_market_filter"]
-             else "every screener setup, ignoring the market filter — tests the screening itself")
+        f"<a href='{v['page']}' class='{'on' if b == book else ''}'>{'🛡 ' if b == 'strict' else '🎯 '}{v['title']}</a>"
+        for b, v in BOOKS.items())
+    status = ("<small>🏁 Finished</small>" if st.get("finished") else "<small class='up'>● Running</small>")
+    rules = ("All strategy rules, including the market filter (RED = cash)." if cfg["use_market_filter"]
+             else "Every screener setup, ignoring the market filter. This tests the screening itself.")
     # test progress (weekdays elapsed)
     d0, d1 = dt.date.fromisoformat(cfg["start_date"]), dt.date.fromisoformat(cfg["end_date"])
     last = dt.date.fromisoformat(st["equity"][-1]["date"]) if st["equity"] else d0
     wd = lambda a, b: sum(1 for i in range((b - a).days + 1) if (a + dt.timedelta(i)).weekday() < 5)
     total_days, done_days = wd(d0, d1), max(0, min(wd(d0, last), wd(d0, d1))) if last >= d0 else 0
     pct = done_days / total_days * 100 if total_days else 0
-    body = [f"""<div class='card' style='display:flex;gap:6px;padding:6px;margin-bottom:18px'>{tabs}</div>
-<h1>Paper trading {status}</h1>
-<div class='sub'>${cfg['start_cash']:,.0f} simulated account · trades {rules}<br>
-risk {cfg['risk_pct']}% per trade · max {cfg['max_positions']} positions · {'fractional' if cfg['fractional'] else 'whole'} shares · not real money</div>
-<div class='card' style='padding:14px 16px;margin-top:14px'>
- <div style='display:flex;justify-content:space-between;font-size:13px'><b>Test period</b>
- <span class='sub'>{d0:%d %b} → {d1:%d %b %Y} · day {done_days} of {total_days} trading days</span></div>
- <div class='track' style='margin-top:8px;height:8px'><div class='fill' style='width:{pct:.0f}%'></div></div>
+    ret = s["return_pct"] or 0
+    tone = "GREEN" if ret > 0 else "RED" if ret < 0 else ""
+    body = [f"""<div class='seg'>{tabs}</div>
+<div class='mast {tone}'>
+  <div>
+    <div class='eyebrow'>Paper trading · {E(BOOKS[book]['title'])}</div>
+    <div class='big'>${s['equity']:,.2f}<small class='{'up' if ret > 0 else 'down' if ret < 0 else ''}'>{ret:+.2f}%</small>{status}</div>
+    <div class='mast-advice'>{rules}</div>
+    <div class='mast-meta'><span>${cfg['start_cash']:,.0f} simulated</span><span>Risk {cfg['risk_pct']:g}% a trade</span>
+      <span>Max {cfg['max_positions']} positions</span><span>{'Fractional' if cfg['fractional'] else 'Whole'} shares</span><span>Not real money</span></div>
+  </div>
+  <div class='mast-side'>
+    <div class='score'><b>{done_days}<span>/{total_days}</span></b> trading days</div>
+    <div class='track' style='margin:10px 0 8px;height:8px'><div class='fill' style='width:{pct:.0f}%'></div></div>
+    <div class='sub'>{nice_date(cfg['start_date'])} → {nice_date(cfg['end_date'])}</div>
+  </div>
 </div>
-<div class='kpis kpis4'>
- <div class='card kpi'><div class='l'>Equity</div><div class='v'>${s['equity']:,.2f}</div></div>
- <div class='card kpi'><div class='l'>Return</div><div class='v'>{signed(s['return_pct'])}</div></div>
- <div class='card kpi'><div class='l'>Max drawdown</div><div class='v'>{signed(s['max_dd_pct'])}</div></div>
- <div class='card kpi'><div class='l'>Cash</div><div class='v'>${st['cash']:,.2f}</div></div>
- <div class='card kpi'><div class='l'>Open / orders</div><div class='v'>{len(st['positions'])} / {len(st['pending'])}</div></div>
- <div class='card kpi'><div class='l'>Closed trades</div><div class='v'>{s['trades']}</div></div>
- <div class='card kpi'><div class='l'>Win rate</div><div class='v'>{fmt(s['win_rate'], '%')}</div></div>
- <div class='card kpi'><div class='l'>Avg R / trade</div><div class='v'>{fmt(s['avg_r'], 'R')}</div></div>
+<div class='kpis kpis3'>
+ {kpi('Cash', f"${st['cash']:,.2f}", 'wallet')}
+ {kpi('Open / orders', f"{len(st['positions'])} / {len(st['pending'])}", 'list', 'v')}
+ {kpi('Closed trades', s['trades'], 'check', 'g')}
+ {kpi('Win rate', fmt(s['win_rate'], '%'), 'percent', 'g')}
+ {kpi('Avg R / trade', fmt(s['avg_r'], 'R'), 'scale', 'a')}
+ {kpi('Max drawdown', signed(s['max_dd_pct']), 'down', 'r')}
 </div>
-<h2>📈 Equity curve</h2><div class='card' style='padding:14px 16px'>{svg}</div>"""]
+{h2('📈 Equity curve')}<div class='card' style='padding:16px 18px'>{svg}</div>"""]
 
     # open positions
-    body.append("<h2>💼 Open positions</h2>")
+    body.append(h2("💼 Open positions", len(st["positions"])))
     if st["positions"]:
         rows = []
         for p in st["positions"]:
@@ -413,7 +421,7 @@ risk {cfg['risk_pct']}% per trade · max {cfg['max_positions']} positions · {'f
         body.append("<div class='card empty'>No open positions.</div>")
 
     # pending
-    body.append("<h2>⏳ Orders for next session</h2>")
+    body.append(h2("⏳ Orders for next session", len(st["pending"])))
     if st["pending"]:
         rows = "".join(
             f"<tr><td><a href='{tv_url(o['ticker'])}' target='_blank'><b>{E(o['ticker'])}</b></a></td><td>{E(o.get('setup', ''))}</td>"
@@ -427,7 +435,7 @@ risk {cfg['risk_pct']}% per trade · max {cfg['max_positions']} positions · {'f
         body.append("<div class='card empty'>No pending orders.</div>")
 
     # today's events
-    body.append("<h2>📝 Latest run</h2>")
+    body.append(h2("📝 Latest run"))
     if events:
         icon = {"BUY": "🟢", "SELL": "🔴", "PARTIAL": "🟡", "ORDER": "⏳", "CANCEL": "✖", "EXPIRE": "⌛", "SKIP": "↷", "NOTE": "ℹ"}
         items = "".join(f"<tr><td>{icon.get(e['type'], '')} {e['type']}</td><td><b>{E(e.get('ticker', ''))}</b></td>"
@@ -440,7 +448,7 @@ risk {cfg['risk_pct']}% per trade · max {cfg['max_positions']} positions · {'f
         body.append("<div class='card empty'>Nothing happened (no new market data).</div>")
 
     # closed trades
-    body.append("<h2>📚 Closed trades</h2>")
+    body.append(h2("📚 Closed trades", len(st["closed"])))
     if st["closed"]:
         rows = "".join(
             f"<tr><td><a href='{tv_url(t['ticker'])}' target='_blank'><b>{E(t['ticker'])}</b></a></td><td>{E(t.get('setup', ''))}</td>"

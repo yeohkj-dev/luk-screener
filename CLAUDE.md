@@ -106,6 +106,12 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 - 2026-12-10: Owner asked for the site as a phone app, like their Investment Tracker (a Firebase PWA). Made the Pages site an installable
   PWA named **Martin Screener**: home-screen icon, full screen, bottom tab bar, offline copy of the last-loaded pages, Install button.
   No APK yet; it could be wrapped later with the owner's `D:\AI\AndroidBuild` tools (as with Bear Pocket Penny).
+- 2026-12-10: Owner said the page looked ugly and asked to beautify it. Redesigned all four tabs in `theme.py` plus the page markup:
+  dark gradient masthead (`.mast`, market state as a glowing light, 0-4 trend-check meter), icon KPI tiles (`theme.kpi()`),
+  setup cards as trade tickets (`.ticket`: a red→green bar with a dot showing the last close between stop and buy trigger),
+  section headers with counts (`theme.h2()`), gradient sector bars, segmented tabs and an area equity curve on the paper pages.
+  Setups the account can't afford now say "One share costs more than 25% of the account. Skip." instead of "0 shares / $0".
+  Old report pages keep their old markup; `publish.refresh()` gives them the new CSS, so legacy classes must stay in `theme.CSS`.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)

@@ -17,7 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from theme import CSS, app_head, app_script, nav, page  # noqa: E402
+from theme import CSS, app_head, app_script, h2, nav, nice_date, page  # noqa: E402
 
 OUT = os.path.join(HERE, "output")
 DOCS = os.path.join(HERE, "docs")
@@ -68,11 +68,13 @@ def main():
         kind, date = r[:-5].split("_", 1)
         by_date.setdefault(date, []).append((kind, r))
     rows = "".join(
-        f"<tr><td><b>{d}</b></td><td>" + " ".join(
+        f"<tr><td><b>{nice_date(d)}</b></td><td>" + " ".join(
             f"<a class='pill {'info' if k == 'screen' else ''}' href='reports/{r}'>"
             f"{'📊 Close screen' if k == 'screen' else '🌅 Pre-market'}</a>" for k, r in sorted(items, reverse=True))
         + "</td></tr>" for d, items in sorted(by_date.items(), reverse=True))
-    body = (f"<h1>Archive</h1><div class='sub'>{len(reports)} reports</div><h2>All runs</h2>"
+    body = (f"<div class='mast one'><div><div class='eyebrow'>Archive</div><div class='regime'>Every past report</div>"
+            f"<div class='mast-meta'><span>{len(reports)} reports</span><span>{len(by_date)} days</span></div></div></div>"
+            + h2("All runs", len(by_date)) +
             f"<div class='card'><table><thead><tr><th>Date</th><th>Reports</th></tr></thead><tbody>{rows}</tbody></table></div>")
     with open(os.path.join(DOCS, "archive.html"), "w", encoding="utf-8") as f:
         f.write(page("Archive", body, "", "archive.html"))
