@@ -1,4 +1,8 @@
 {
+ "AAPL": {
+  "sector": "Technology",
+  "industry": "Consumer Electronics"
+ },
  "ABNB": {
   "sector": "Consumer Cyclical",
   "industry": "Travel Services"
@@ -42,6 +46,10 @@
  "ELF": {
   "sector": "Consumer Defensive",
   "industry": "Household & Personal Products"
+ },
+ "FTNT": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
  },
  "GE": {
   "sector": "Industrials",

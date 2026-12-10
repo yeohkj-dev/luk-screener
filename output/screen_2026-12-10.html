@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><title>Luk screener 2026-12-10</title><link rel='manifest' href='manifest.webmanifest'><meta name='theme-color' content='#0f172a'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-title' content='Martin Screener'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><link rel='apple-touch-icon' href='icons/apple-touch-icon.png'><link rel='icon' type='image/png' href='icons/favicon-32.png'><style>
+:root{
+  --bg:#f2f4f9; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e4e8f1; --soft:#f1f4f9;
+  --accent:#2563eb; --accent2:#7c3aed; --green:#15803d; --green-bg:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7;
+  --red:#dc2626; --red-bg:#fee2e2; --blue-bg:#e0eaff;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06); --shadow-lg:0 12px 32px rgba(15,23,42,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#070b15; --card:#0f172a; --ink:#e7ecf5; --muted:#8fa0bd; --line:#1c2740; --soft:#151f35;
+    --accent:#6ea8ff; --accent2:#a78bfa; --green:#4ade80; --green-bg:#0a2e1a; --amber:#fbbf24; --amber-bg:#35270a;
+    --red:#f87171; --red-bg:#3a1114; --blue-bg:#12244a; --shadow:0 1px 0 rgba(255,255,255,.03) inset; --shadow-lg:0 12px 32px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg) radial-gradient(1100px 380px at 50% -120px,rgba(37,99,235,.10),transparent) no-repeat;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+
+/* ---------- top nav (desktop) */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--card) 86%,transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nav .brand{font-weight:800;margin-right:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;font-size:15px}
+.nav .brand img{width:26px;height:26px;border-radius:7px;display:block}
+.nav a{padding:6px 13px;border-radius:999px;color:var(--muted);font-weight:600;transition:background .15s,color .15s}
+.nav a.on{background:var(--ink);color:var(--card)} .nav a:hover{background:var(--soft);color:var(--ink);text-decoration:none}
+.nav a.on:hover{background:var(--ink);color:var(--card)}
+.nav svg{display:none}
+.install{display:none;margin-left:auto;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:13px;
+  background:var(--accent);color:#fff;cursor:pointer}
+.install.show{display:inline-block}
+
+.page{max-width:1200px;margin:0 auto;padding:26px 24px 40px}
+h1{font-size:26px;margin:0;letter-spacing:-.025em;line-height:1.2}
+h2{font-size:18px;margin:34px 0 14px;letter-spacing:-.015em;display:flex;align-items:center;gap:10px}
+h2 .count{font-size:12px;font-weight:700;color:var(--muted);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:1px 9px;letter-spacing:0}
+h2::after{content:'';flex:1;height:1px;background:var(--line)}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+
+/* ---------- masthead */
+.mast{--glow:#3b82f6;position:relative;overflow:hidden;border-radius:22px;padding:26px 28px;color:#e8eefc;
+  background:linear-gradient(135deg,#0a1020 0%,#141e36 55%,#1c2d5a 100%);border:1px solid rgba(255,255,255,.06);
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:center;box-shadow:var(--shadow-lg)}
+.mast.one{grid-template-columns:1fr}
+.mast::before{content:'';position:absolute;right:-90px;top:-110px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(closest-side,var(--glow),transparent);opacity:.42;pointer-events:none}
+.mast::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:36px 36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.mast>*{position:relative;z-index:1}
+.mast.RED{--glow:#ef4444} .mast.GREEN{--glow:#22c55e} .mast.YELLOW{--glow:#f59e0b}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#93a4c7;font-weight:700}
+.regime{font-size:36px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:14px;margin-top:6px;color:#fff;line-height:1.1}
+.regime .dot{width:14px;height:14px;border-radius:50%;background:var(--glow);flex:none;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--glow) 24%,transparent),0 0 26px var(--glow)}
+.regime small{font-size:15px;font-weight:700;letter-spacing:0;padding:3px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--glow) 22%,transparent);color:#fff}
+.mast-advice{font-size:15px;font-weight:600;margin-top:10px;color:#f1f5ff;max-width:56ch}
+.mast-meta{margin-top:14px;font-size:12.5px;color:#93a4c7;display:flex;flex-wrap:wrap;gap:6px}
+.mast-meta span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.mast-side{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.score{font-size:12.5px;color:#93a4c7;display:flex;align-items:baseline;gap:6px}
+.score b{font-size:28px;color:#fff;letter-spacing:-.02em;line-height:1} .score b span{color:#93a4c7;font-size:17px;font-weight:700}
+.meter{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin:10px 0 12px}
+.meter i{height:6px;border-radius:4px;background:rgba(255,255,255,.14)} .meter i.on{background:var(--glow);box-shadow:0 0 10px var(--glow)}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
+.checklist li{display:flex;gap:9px;align-items:center;color:#cbd5e1}
+.checklist li::before{content:'✕';width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;
+  font-weight:800;background:rgba(239,68,68,.22);color:#fca5a5;flex:none}
+.checklist li.ok{color:#fff} .checklist li.ok::before{content:'✓';background:rgba(34,197,94,.24);color:#86efac}
+.big{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1;margin-top:6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big small{font-size:16px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);letter-spacing:0}
+.big small.up{background:rgba(34,197,94,.22);color:#86efac} .big small.down{background:rgba(239,68,68,.22);color:#fca5a5}
+.mast .track{background:rgba(255,255,255,.14)} .mast .fill{background:linear-gradient(90deg,#60a5fa,#a78bfa)}
+.mast .sub{color:#93a4c7}
+
+/* ---------- legacy hero (older reports) */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:20px;margin-top:18px}
+.badge-xl{font-size:22px;font-weight:800;padding:14px 22px;border-radius:12px;letter-spacing:.04em}
+.badge-xl.GREEN,.banner.GREEN{background:var(--green-bg);color:var(--green)}
+.badge-xl.YELLOW,.banner.YELLOW{background:var(--amber-bg);color:var(--amber)}
+.badge-xl.RED,.banner.RED{background:var(--red-bg);color:var(--red)}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* ---------- pills */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--green-bg);color:var(--green)} .pill.no{background:var(--red-bg);color:var(--red)}
+.pill.warn{background:var(--amber-bg);color:var(--amber)} .pill.info{background:var(--blue-bg);color:var(--accent)}
+
+/* ---------- KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.kpi{padding:14px 16px} .kpi .v{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.kpi .l{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kpi.has-ic{display:flex;gap:13px;align-items:center}
+.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--blue-bg);color:var(--accent);flex:none}
+.kpi .ic.g{background:var(--green-bg);color:var(--green)} .kpi .ic.a{background:var(--amber-bg);color:var(--amber)}
+.kpi .ic.r{background:var(--red-bg);color:var(--red)} .kpi .ic.v{background:color-mix(in srgb,var(--accent2) 16%,transparent);color:var(--accent2)}
+.kpi .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kpi .v.sm{font-size:17px}
+.kpis4{grid-template-columns:repeat(4,1fr)}
+.kpis3{grid-template-columns:repeat(3,1fr)}
+
+/* ---------- setup cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.setup{padding:16px;display:flex;flex-direction:column;gap:11px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.setup::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--accent),var(--accent2))}
+.setup.wide::before,.setup.t-warn::before{background:var(--amber)} .setup.na::before{background:var(--line)}
+.setup.t-ok::before{background:var(--green)} .setup.t-no::before{background:var(--red)} .setup.t-::before{background:var(--line)}
+@media (hover:hover){ .setup:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)} }
+.setup .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tkrow{display:flex;gap:11px;align-items:center;min-width:0}
+.rank{width:30px;height:30px;border-radius:9px;background:var(--soft);border:1px solid var(--line);color:var(--muted);
+  font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.tk{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ind{color:var(--muted);font-size:12px}
+.px{text-align:right;flex:none} .pxv{font-weight:800;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ticket{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 13px 11px}
+.range-track{position:relative;height:8px;border-radius:6px;background:linear-gradient(90deg,#f87171,#fbbf24 55%,#4ade80)}
+.range-track i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--card);
+  border:3px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.range-l{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:11px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.range-l b{display:block;color:var(--ink);font-size:16px;letter-spacing:-.01em;text-transform:none;font-weight:800}
+.range-l>div:last-child{text-align:right} .range-l>div:nth-child(2){text-align:center}
+.range-l .risk{color:var(--red);font-size:13px}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);border-radius:10px;padding:10px 12px}
+.ticket .plan{background:none;padding:10px 0 0;margin-top:10px;border-top:1px dashed var(--line);border-radius:0}
+.plan .l{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600} .plan .v{font-weight:700;font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:auto}
+.verdict{margin-top:auto}
+.plan .v.skip{font-size:13px;font-weight:500;color:var(--muted)}
+.mini div{background:var(--soft);border-radius:9px;padding:6px 4px}
+.mini b{display:block;font-size:13px} .mini span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.verdict{font-weight:700;font-size:13.5px}
+.grp{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.grp:first-child{margin-top:0}
+.grp .count{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+
+.banner{padding:12px 16px;border-radius:12px;margin:10px 0;font-weight:600}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:12px;margin:0 0 14px;font-weight:600;
+  background:var(--red-bg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 22%,transparent)}
+.note.warn{background:var(--amber-bg);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 25%,transparent)}
+
+/* ---------- sector bars */
+.bars{padding:8px 18px}
+.bar{display:grid;grid-template-columns:210px 1fr 150px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.bar:last-child{border:0} .track{background:var(--soft);border-radius:6px;height:10px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px}
+.bar .n{text-align:right;color:var(--muted);font-size:12px}
+.bar .chip{font-size:11px;font-weight:700;color:var(--accent);background:var(--blue-bg);border-radius:999px;padding:1px 7px;margin-left:6px}
+
+/* ---------- tables */
+.sector{margin-bottom:16px;overflow:hidden}
+.sector-h{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.sector-h b{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+  padding:9px 12px;background:var(--soft)}
+td{padding:10px 12px;border-top:1px solid var(--line);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:var(--soft)}
+.pos{color:var(--green);font-weight:600} .neg{color:var(--red);font-weight:600}
+.rs{display:inline-block;width:60px;height:6px;background:var(--soft);border-radius:4px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.rs i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#16a34a)}
+.search{width:100%;max-width:360px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;box-shadow:var(--shadow);outline:none}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.foot{margin-top:28px;padding:16px 18px;color:var(--muted);font-size:13px}
+.foot b{color:var(--ink)}
+.empty{padding:22px 18px;color:var(--muted);text-align:center}
+.wrap{overflow-x:auto}
+
+/* ---------- segmented control (paper books) */
+.seg{display:flex;gap:4px;padding:5px;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.seg a{flex:1;text-align:center;padding:9px 12px;border-radius:10px;font-weight:700;color:var(--muted)}
+.seg a.on{background:var(--ink);color:var(--card)} .seg a:hover{text-decoration:none}
+
+@media (max-width:900px){ .mast{grid-template-columns:1fr;gap:18px} }
+@media (max-width:640px){ .kpis4{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr}
+  .bar{grid-template-columns:118px 1fr 92px;gap:10px} .bar .chip{display:none} .page{padding:14px 14px 30px} }
+
+/* ---------- phone app: bottom tab bar like the Investment Tracker app */
+@media (max-width:760px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .nav{position:fixed;top:auto;left:0;right:0;bottom:0;padding:0 0 env(safe-area-inset-bottom);gap:0;flex-wrap:nowrap;
+    justify-content:center;border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 16px rgba(16,24,40,.06);
+    background:color-mix(in srgb,var(--card) 94%,transparent)}
+  .nav .brand{display:none}
+  .nav a,.nav a.on,.nav a:hover,.nav a.on:hover{flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    border-radius:0;padding:8px 2px 10px;font-size:11.5px;font-weight:600;color:var(--muted);background:none;white-space:nowrap}
+  .nav a.on,.nav a.on:hover{color:var(--accent);font-weight:700}
+  .nav svg{display:block;box-sizing:content-box;width:20px;height:20px;padding:4px 18px;border-radius:999px;fill:none;
+    stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .nav a.on svg{background:var(--blue-bg)}
+  .nav .install{position:fixed;top:10px;right:10px;margin:0;box-shadow:var(--shadow);z-index:11}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:10px} .kpi{padding:12px 13px} .kpi .v{font-size:19px} .kpi .v.sm{font-size:15px}
+  .kpi.has-ic{gap:10px} .kpi .ic{width:34px;height:34px;border-radius:10px}
+  h1{font-size:22px} h2{font-size:17px;margin-top:26px}
+  .mast{padding:20px 18px;border-radius:18px} .regime{font-size:29px} .big{font-size:32px}
+  .grid{grid-template-columns:1fr}
+  td:first-child,th:first-child{position:sticky;left:0;z-index:1} td:first-child{background:var(--card)}
+}
+@media (display-mode: standalone){ .nav .install{display:none!important} }
+</style></head><body><div class='nav'><span class='brand'><img src='icons/icon-192.png' alt=''>Martin Screener</span><a href='index.html' class='on'><svg viewBox='0 0 24 24'><path d='M4 19V5'/><path d='M4 19h16'/><path d='M8 15l3-4 3 2 5-6'/></svg>Close screen</a><a href='premarket.html' class=''><svg viewBox='0 0 24 24'><circle cx='12' cy='13' r='4'/><path d='M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9M3 20h18'/></svg>Pre-market</a><a href='paper.html' class=''><svg viewBox='0 0 24 24'><rect x='3' y='6' width='18' height='13' rx='2'/><path d='M3 10h18M7 15h4'/></svg>Paper trading</a><a href='archive.html' class=''><svg viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='5' rx='1'/><path d='M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4'/></svg>Archive</a><button class='install' id='install' type='button'>📲 Install app</button></div><div class='page'>
+<div class='mast RED'>
+  <div>
+    <div class='eyebrow'>Close screen · Thu 10 Dec 2026</div>
+    <div class='regime'><span class='dot'></span>Market RED</div>
+    <div class='mast-advice'>Downtrend. Stay in cash; the setups below are for reference only.</div>
+    <div class='mast-meta'><span>Account $2,000</span><span>Risk 1% = $20 a trade</span>
+      <span>Max stop 8%</span><span>Max position 25%</span></div>
+  </div>
+  <div class='mast-side'>
+    <div class='score'><b>0<span>/4</span></b> QQQ trend checks passed</div>
+    <div class='meter'><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div>
+    <ul class='checklist'><li class=''>QQQ close &gt; daily 21 EMA</li><li class=''>Daily 21 EMA rising (5d)</li><li class=''>Daily 21 EMA &gt; 50 EMA</li><li class=''>Weekly close &gt; weekly 21 EMA</li></ul>
+  </div>
+</div>
+<div class='kpis'>
+  <div class='card kpi has-ic'><div class='ic '><svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg></div><div><div class='l'>Stocks in trend</div><div class='v'>28</div></div></div>
+  <div class='card kpi has-ic'><div class='ic g'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3.5'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/></svg></div><div><div class='l'>Actionable setups</div><div class='v'>13</div></div></div>
+  <div class='card kpi has-ic'><div class='ic a'><svg viewBox='0 0 24 24'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg></div><div><div class='l'>On watchlist</div><div class='v'>15</div></div></div>
+  <div class='card kpi has-ic'><div class='ic v'><svg viewBox='0 0 24 24'><path d='M4 18h16M4 18 3 8l5 4 4-7 4 7 5-4-1 10'/></svg></div><div><div class='l'>Leading sector</div><div class='v sm'>Technology</div></div></div>
+</div><h2><span>🎯 Actionable setups</span><span class='count'>13</span></h2><div class='note'><span>⛔</span><span>Market filter is RED: don't place these orders. Watch how they behave instead.</span></div><div class='grid'><div class='grp'><b>Technology</b><span class='pill info'>4 setups</span><span class='ind'>3 industries</span><span class='count'>avg RS +34</span></div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>6</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=AAPL' target='_blank'>AAPL</a>
+      <div class='ind'>Consumer Electronics</div></div></div>
+    <div class='px'><div class='pxv'>348.41</div><div class='ind'>RS <span class='pos'>+20.0%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:38%'></i></div>
+    <div class='range-l'><div>Stop loss<b>346.21</b></div><div>Risk<b class='risk'>−1.67%</b></div>
+      <div>Buy above<b>352.07</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$352 <span class='ind'>· 17.6%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-3.4%</b><span>from 52w high</span></div>
+    <div><b>-0.5%</b><span>vs 21 EMA</span></div>
+    <div><b>-3.1%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>8</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=DUOL' target='_blank'>DUOL</a>
+      <div class='ind'>Software - Application</div></div></div>
+    <div class='px'><div class='pxv'>160.0</div><div class='ind'>RS <span class='pos'>+28.3%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:5%'></i></div>
+    <div class='range-l'><div>Stop loss<b>159.59</b></div><div>Risk<b class='risk'>−4.82%</b></div>
+      <div>Buy above<b>167.67</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$335 <span class='ind'>· 16.8%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-24.0%</b><span>from 52w high</span></div>
+    <div><b>+2.0%</b><span>vs 21 EMA</span></div>
+    <div><b>-7.8%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>2</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=OKTA' target='_blank'>OKTA</a>
+      <div class='ind'>Software - Infrastructure</div></div></div>
+    <div class='px'><div class='pxv'>202.02</div><div class='ind'>RS <span class='pos'>+51.4%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:8%'></i></div>
+    <div class='range-l'><div>Stop loss<b>201.07</b></div><div>Risk<b class='risk'>−5.7%</b></div>
+      <div>Buy above<b>213.21</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$213 <span class='ind'>· 10.7%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-17.5%</b><span>from 52w high</span></div>
+    <div><b>-2.1%</b><span>vs 21 EMA</span></div>
+    <div><b>-17.5%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>3</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=CRWD' target='_blank'>CRWD</a>
+      <div class='ind'>Software - Infrastructure</div></div></div>
+    <div class='px'><div class='pxv'>241.3</div><div class='ind'>RS <span class='pos'>+35.7%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:10%'></i></div>
+    <div class='range-l'><div>Stop loss<b>240.27</b></div><div>Risk<b class='risk'>−3.94%</b></div>
+      <div>Buy above<b>250.12</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$250 <span class='ind'>· 12.5%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-15.9%</b><span>from 52w high</span></div>
+    <div><b>+0.5%</b><span>vs 21 EMA</span></div>
+    <div><b>-13.3%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Consumer Defensive</b><span class='pill info'>3 setups</span><span class='ind'>2 industries</span><span class='count'>avg RS +38</span></div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>7</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TGT' target='_blank'>TGT</a>
+      <div class='ind'>Discount Stores</div></div></div>
+    <div class='px'><div class='pxv'>165.64</div><div class='ind'>RS <span class='pos'>+24.8%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:27%'></i></div>
+    <div class='range-l'><div>Stop loss<b>164.7</b></div><div>Risk<b class='risk'>−2.06%</b></div>
+      <div>Buy above<b>168.17</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$336 <span class='ind'>· 16.8%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-8.4%</b><span>from 52w high</span></div>
+    <div><b>-2.1%</b><span>vs 21 EMA</span></div>
+    <div><b>-8.4%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup na'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>9</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=COST' target='_blank'>COST</a>
+      <div class='ind'>Discount Stores</div></div></div>
+    <div class='px'><div class='pxv'>1069.93</div><div class='ind'>RS <span class='pos'>+28.1%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:16%'></i></div>
+    <div class='range-l'><div>Stop loss<b>1067.32</b></div><div>Risk<b class='risk'>−1.54%</b></div>
+      <div>Buy above<b>1084.05</b></div></div>
+    <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
+  <div class='mini'><div><b>-4.3%</b><span>from 52w high</span></div>
+    <div><b>-0.0%</b><span>vs 21 EMA</span></div>
+    <div><b>-4.3%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>1</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=ELF' target='_blank'>ELF</a>
+      <div class='ind'>Household &amp; Personal Products</div></div></div>
+    <div class='px'><div class='pxv'>118.0</div><div class='ind'>RS <span class='pos'>+60.7%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:15%'></i></div>
+    <div class='range-l'><div>Stop loss<b>117.27</b></div><div>Risk<b class='risk'>−4.08%</b></div>
+      <div>Buy above<b>122.26</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>4 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$489 <span class='ind'>· 24.5%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
+  <div class='mini'><div><b>-8.0%</b><span>from 52w high</span></div>
+    <div><b>+0.9%</b><span>vs 21 EMA</span></div>
+    <div><b>-8.0%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Industrials</b><span class='pill info'>3 setups</span><span class='ind'>2 industries</span><span class='count'>avg RS +16</span></div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>11</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=RTX' target='_blank'>RTX</a>
+      <div class='ind'>Aerospace &amp; Defense</div></div></div>
+    <div class='px'><div class='pxv'>204.02</div><div class='ind'>RS <span class='pos'>+16.6%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>INSIDE DAY</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:47%'></i></div>
+    <div class='range-l'><div>Stop loss<b>202.24</b></div><div>Risk<b class='risk'>−1.82%</b></div>
+      <div>Buy above<b>205.99</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$412 <span class='ind'>· 20.6%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span></div>
+  <div class='mini'><div><b>-9.5%</b><span>from 52w high</span></div>
+    <div><b>+1.9%</b><span>vs 21 EMA</span></div>
+    <div><b>-2.7%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>13</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=GE' target='_blank'>GE</a>
+      <div class='ind'>Aerospace &amp; Defense</div></div></div>
+    <div class='px'><div class='pxv'>337.92</div><div class='ind'>RS <span class='pos'>+13.3%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>INSIDE DAY</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:33%'></i></div>
+    <div class='range-l'><div>Stop loss<b>334.75</b></div><div>Risk<b class='risk'>−2.76%</b></div>
+      <div>Buy above<b>344.24</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$344 <span class='ind'>· 17.2%</span></div></div></div>
+  </div>
+  
+  <div class='mini'><div><b>-13.0%</b><span>from 52w high</span></div>
+    <div><b>+2.3%</b><span>vs 21 EMA</span></div>
+    <div><b>-2.6%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup na'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>10</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=URI' target='_blank'>URI</a>
+      <div class='ind'>Rental &amp; Leasing Services</div></div></div>
+    <div class='px'><div class='pxv'>1114.81</div><div class='ind'>RS <span class='pos'>+19.5%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:10%'></i></div>
+    <div class='range-l'><div>Stop loss<b>1110.43</b></div><div>Risk<b class='risk'>−3.75%</b></div>
+      <div>Buy above<b>1153.7</b></div></div>
+    <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-7.1%</b><span>from 52w high</span></div>
+    <div><b>+0.7%</b><span>vs 21 EMA</span></div>
+    <div><b>-4.9%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Healthcare</b><span class='pill info'>2 setups</span><span class='ind'>1 industry</span><span class='count'>avg RS +36</span></div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>4</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=AMGN' target='_blank'>AMGN</a>
+      <div class='ind'>Drug Manufacturers - General</div></div></div>
+    <div class='px'><div class='pxv'>472.76</div><div class='ind'>RS <span class='pos'>+39.5%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:22%'></i></div>
+    <div class='range-l'><div>Stop loss<b>470.51</b></div><div>Risk<b class='risk'>−2.1%</b></div>
+      <div>Buy above<b>480.58</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$481 <span class='ind'>· 24.0%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
+  <div class='mini'><div><b>-3.2%</b><span>from 52w high</span></div>
+    <div><b>+1.0%</b><span>vs 21 EMA</span></div>
+    <div><b>-3.2%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup na'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>5</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=LLY' target='_blank'>LLY</a>
+      <div class='ind'>Drug Manufacturers - General</div></div></div>
+    <div class='px'><div class='pxv'>1397.78</div><div class='ind'>RS <span class='pos'>+33.4%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:49%'></i></div>
+    <div class='range-l'><div>Stop loss<b>1380.82</b></div><div>Risk<b class='risk'>−2.42%</b></div>
+      <div>Buy above<b>1415.09</b></div></div>
+    <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span></div>
+  <div class='mini'><div><b>-5.3%</b><span>from 52w high</span></div>
+    <div><b>+0.3%</b><span>vs 21 EMA</span></div>
+    <div><b>-3.7%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Utilities</b><span class='pill info'>1 setup</span><span class='ind'>1 industry</span><span class='count'>avg RS +22</span></div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>12</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TLN' target='_blank'>TLN</a>
+      <div class='ind'>Utilities - Independent Power Producers</div></div></div>
+    <div class='px'><div class='pxv'>364.74</div><div class='ind'>RS <span class='pos'>+22.1%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:18%'></i></div>
+    <div class='range-l'><div>Stop loss<b>362.24</b></div><div>Risk<b class='risk'>−3.6%</b></div>
+      <div>Buy above<b>375.78</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$376 <span class='ind'>· 18.8%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
+  <div class='mini'><div><b>-18.9%</b><span>from 52w high</span></div>
+    <div><b>-0.5%</b><span>vs 21 EMA</span></div>
+    <div><b>-9.0%</b><span>pullback</span></div></div>
+</div></div><h2><span>🏆 Sector leadership</span><span class='count'>8</span></h2><div class='card bars'><div class='bar'><div><b>Technology</b><span class='chip'>4 setups</span></div><div class='track'><div class='fill' style='width:100%'></div></div><div class='n'>11 stocks · RS +48</div></div><div class='bar'><div><b>Healthcare</b><span class='chip'>2 setups</span></div><div class='track'><div class='fill' style='width:36%'></div></div><div class='n'>4 stocks · RS +84</div></div><div class='bar'><div><b>Industrials</b><span class='chip'>3 setups</span></div><div class='track'><div class='fill' style='width:36%'></div></div><div class='n'>4 stocks · RS +19</div></div><div class='bar'><div><b>Consumer Defensive</b><span class='chip'>3 setups</span></div><div class='track'><div class='fill' style='width:27%'></div></div><div class='n'>3 stocks · RS +38</div></div><div class='bar'><div><b>Financial Services</b></div><div class='track'><div class='fill' style='width:18%'></div></div><div class='n'>2 stocks · RS +35</div></div><div class='bar'><div><b>Consumer Cyclical</b></div><div class='track'><div class='fill' style='width:18%'></div></div><div class='n'>2 stocks · RS +29</div></div><div class='bar'><div><b>Communication Services</b></div><div class='track'><div class='fill' style='width:9%'></div></div><div class='n'>1 stock · RS +35</div></div><div class='bar'><div><b>Utilities</b><span class='chip'>1 setup</span></div><div class='track'><div class='fill' style='width:9%'></div></div><div class='n'>1 stock · RS +22</div></div></div><h2><span>📋 Watchlist by sector</span><span class='count'>15</span></h2><div class='sub' style='margin-bottom:10px'>Strong trend, no entry yet. <span class='pill warn'>EXTENDED</span> = more than 8% above the daily 21 EMA, wait for a pullback.</div><input class='search' id='q' placeholder='Filter ticker, sector or industry…' oninput='flt()'><div style='height:12px'></div>
+<div class='card sector'>
+  <div class='sector-h'><b>Technology</b><span class='sub'>7 stocks · 3 industries</span></div>
+  <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
+  <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
+  <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
+  <tbody><tr data-k='anet technology computer hardware'><td><a href='https://www.tradingview.com/chart/?symbol=ANET' target='_blank'><b>ANET</b></a></td><td>Computer Hardware</td><td><span class='pill'>WATCH</span></td><td class='num'>195.09</td><td class='num'><span class='pos'>+18.4%</span><span class='rs'><i style='width:9%'></i></span></td><td class='num'><span class='neg'>-2.3%</span></td><td class='num'><span class='neg'>-10.3%</span></td><td class='num'><span class='pos'>+3.4%</span></td><td class='num'>188.74</td><td class='num'>187.92</td><td class='num'>186.2</td></tr><tr data-k='u technology software - application'><td><a href='https://www.tradingview.com/chart/?symbol=U' target='_blank'><b>U</b></a></td><td>Software - Application</td><td><span class='pill'>WATCH</span></td><td class='num'>54.07</td><td class='num'><span class='pos'>+64.6%</span><span class='rs'><i style='width:31%'></i></span></td><td class='num'><span class='pos'>+23.0%</span></td><td class='num'><span class='neg'>-3.8%</span></td><td class='num'><span class='pos'>+7.7%</span></td><td class='num'>50.2</td><td class='num'>47.15</td><td class='num'>48.26</td></tr><tr data-k='zs technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=ZS' target='_blank'><b>ZS</b></a></td><td>Software - Infrastructure</td><td><span class='pill'>WATCH</span></td><td class='num'>269.15</td><td class='num'><span class='pos'>+93.4%</span><span class='rs'><i style='width:45%'></i></span></td><td class='num'><span class='pos'>+63.6%</span></td><td class='num'><span class='neg'>-13.1%</span></td><td class='num'><span class='pos'>+7.3%</span></td><td class='num'>250.78</td><td class='num'>229.79</td><td class='num'>236.45</td></tr><tr data-k='s technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=S' target='_blank'><b>S</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>32.44</td><td class='num'><span class='pos'>+96.3%</span><span class='rs'><i style='width:47%'></i></span></td><td class='num'><span class='pos'>+64.3%</span></td><td class='num'><span class='neg'>-5.1%</span></td><td class='num'><span class='pos'>+18.3%</span></td><td class='num'>27.43</td><td class='num'>25.19</td><td class='num'>26.5</td></tr><tr data-k='panw technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=PANW' target='_blank'><b>PANW</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>449.77</td><td class='num'><span class='pos'>+55.8%</span><span class='rs'><i style='width:27%'></i></span></td><td class='num'><span class='pos'>+36.0%</span></td><td class='num'><span class='neg'>-6.5%</span></td><td class='num'><span class='pos'>+11.3%</span></td><td class='num'>404.15</td><td class='num'>380.79</td><td class='num'>390.36</td></tr><tr data-k='net technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=NET' target='_blank'><b>NET</b></a></td><td>Software - Infrastructure</td><td><span class='pill'>WATCH</span></td><td class='num'>346.27</td><td class='num'><span class='pos'>+38.5%</span><span class='rs'><i style='width:19%'></i></span></td><td class='num'><span class='pos'>+13.0%</span></td><td class='num'><span class='neg'>-11.0%</span></td><td class='num'><span class='pos'>+4.9%</span></td><td class='num'>330.07</td><td class='num'>317.95</td><td class='num'>321.21</td></tr><tr data-k='ftnt technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=FTNT' target='_blank'><b>FTNT</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>174.43</td><td class='num'><span class='pos'>+25.0%</span><span class='rs'><i style='width:12%'></i></span></td><td class='num'><span class='pos'>+11.8%</span></td><td class='num'><span class='neg'>-11.5%</span></td><td class='num'><span class='pos'>+12.9%</span></td><td class='num'>154.51</td><td class='num'>153.53</td><td class='num'>155.59</td></tr></tbody></table></div>
+</div>
+<div class='card sector'>
+  <div class='sector-h'><b>Healthcare</b><span class='sub'>2 stocks · 1 industry</span></div>
+  <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
+  <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
+  <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
+  <tbody><tr data-k='mrna healthcare biotechnology'><td><a href='https://www.tradingview.com/chart/?symbol=MRNA' target='_blank'><b>MRNA</b></a></td><td>Biotechnology</td><td><span class='pill'>WATCH</span></td><td class='num'>242.24</td><td class='num'><span class='pos'>+206.0%</span><span class='rs'><i style='width:100%'></i></span></td><td class='num'><span class='pos'>+68.3%</span></td><td class='num'><span class='neg'>-13.7%</span></td><td class='num'><span class='pos'>+2.2%</span></td><td class='num'>237.11</td><td class='num'>217.94</td><td class='num'>222.16</td></tr><tr data-k='regn healthcare biotechnology'><td><a href='https://www.tradingview.com/chart/?symbol=REGN' target='_blank'><b>REGN</b></a></td><td>Biotechnology</td><td><span class='pill'>WATCH</span></td><td class='num'>1044.17</td><td class='num'><span class='pos'>+58.6%</span><span class='rs'><i style='width:28%'></i></span></td><td class='num'><span class='pos'>+33.7%</span></td><td class='num'><span class='neg'>-2.2%</span></td><td class='num'><span class='pos'>+6.2%</span></td><td class='num'>983.66</td><td class='num'>916.49</td><td class='num'>941.77</td></tr></tbody></table></div>
+</div>
+<div class='card sector'>
+  <div class='sector-h'><b>Industrials</b><span class='sub'>1 stocks · 1 industry</span></div>
+  <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
+  <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
+  <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
+  <tbody><tr data-k='lmt industrials aerospace &amp; defense'><td><a href='https://www.tradingview.com/chart/?symbol=LMT' target='_blank'><b>LMT</b></a></td><td>Aerospace &amp; Defense</td><td><span class='pill'>WATCH</span></td><td class='num'>621.55</td><td class='num'><span class='pos'>+27.3%</span><span class='rs'><i style='width:13%'></i></span></td><td class='num'><span class='pos'>+19.3%</span></td><td class='num'><span class='neg'>-8.5%</span></td><td class='num'><span class='pos'>+3.0%</span></td><td class='num'>603.41</td><td class='num'>584.99</td><td class='num'>592.11</td></tr></tbody></table></div>
+</div>
+<div class='card sector'>
+  <div class='sector-h'><b>Financial Services</b><span class='sub'>2 stocks · 1 industry</span></div>
+  <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
+  <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
+  <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
+  <tbody><tr data-k='ma financial services credit services'><td><a href='https://www.tradingview.com/chart/?symbol=MA' target='_blank'><b>MA</b></a></td><td>Credit Services</td><td><span class='pill'>WATCH</span></td><td class='num'>667.69</td><td class='num'><span class='pos'>+35.4%</span><span class='rs'><i style='width:17%'></i></span></td><td class='num'><span class='pos'>+17.5%</span></td><td class='num'><span class='neg'>-2.1%</span></td><td class='num'><span class='pos'>+1.3%</span></td><td class='num'>659.07</td><td class='num'>636.35</td><td class='num'>643.28</td></tr><tr data-k='v financial services credit services'><td><a href='https://www.tradingview.com/chart/?symbol=V' target='_blank'><b>V</b></a></td><td>Credit Services</td><td><span class='pill'>WATCH</span></td><td class='num'>432.73</td><td class='num'><span class='pos'>+34.5%</span><span class='rs'><i style='width:17%'></i></span></td><td class='num'><span class='pos'>+17.0%</span></td><td class='num'><span class='neg'>-2.0%</span></td><td class='num'><span class='pos'>+1.7%</span></td><td class='num'>425.49</td><td class='num'>411.46</td><td class='num'>415.84</td></tr></tbody></table></div>
+</div>
+<div class='card sector'>
+  <div class='sector-h'><b>Consumer Cyclical</b><span class='sub'>2 stocks · 2 industries</span></div>
+  <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
+  <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
+  <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
+  <tbody><tr data-k='cmg consumer cyclical restaurants'><td><a href='https://www.tradingview.com/chart/?symbol=CMG' target='_blank'><b>CMG</b></a></td><td>Restaurants</td><td><span class='pill'>WATCH</span></td><td class='num'>39.28</td><td class='num'><span class='pos'>+25.2%</span><span class='rs'><i style='width:12%'></i></span></td><td class='num'><span class='pos'>+8.5%</span></td><td class='num'><span class='neg'>-5.2%</span></td><td class='num'><span class='pos'>+5.4%</span></td><td class='num'>37.27</td><td class='num'>35.41</td><td class='num'>35.93</td></tr><tr data-k='abnb consumer cyclical travel services'><td><a href='https://www.tradingview.com/chart/?symbol=ABNB' target='_blank'><b>ABNB</b></a></td><td>Travel Services</td><td><span class='pill'>WATCH</span></td><td class='num'>186.73</td><td class='num'><span class='pos'>+32.8%</span><span class='rs'><i style='width:16%'></i></span></td><td class='num'><span class='pos'>+9.7%</span></td><td class='num'><span class='neg'>-5.6%</span></td><td class='num'><span class='pos'>+3.2%</span></td><td class='num'>181.0</td><td class='num'>176.35</td><td class='num'>178.35</td></tr></tbody></table></div>
+</div>
+<div class='card sector'>
+  <div class='sector-h'><b>Communication Services</b><span class='sub'>1 stocks · 1 industry</span></div>
+  <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
+  <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
+  <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
+  <tbody><tr data-k='spot communication services internet content &amp; information'><td><a href='https://www.tradingview.com/chart/?symbol=SPOT' target='_blank'><b>SPOT</b></a></td><td>Internet Content &amp; Information</td><td><span class='pill'>WATCH</span></td><td class='num'>635.41</td><td class='num'><span class='pos'>+34.7%</span><span class='rs'><i style='width:17%'></i></span></td><td class='num'><span class='pos'>+20.9%</span></td><td class='num'><span class='neg'>-3.4%</span></td><td class='num'><span class='pos'>+2.8%</span></td><td class='num'>618.13</td><td class='num'>588.69</td><td class='num'>598.16</td></tr></tbody></table></div>
+</div>
+<div class='card foot'><b>How to use:</b> place a buy-stop at "Buy above" for the next session and cancel it if it doesn't trigger.
+Check the pre-market page first: don't chase gaps more than 3% above the buy-stop.
+<b>Exits:</b> sell about 1/3 into strength at +2-3R, sell the rest on a daily close below the 21 EMA.
+Cut risk after 3-4 losses in a row. 0 tickers had no data.<br><br>
+Not investment advice — this is a filter, always review the chart.</div>
+<script>function flt(){var q=document.getElementById('q').value.toLowerCase();
+document.querySelectorAll('tr[data-k]').forEach(function(r){r.style.display=r.dataset.k.indexOf(q)>-1?'':'none'});
+document.querySelectorAll('.sector').forEach(function(s){var v=[].some.call(s.querySelectorAll('tr[data-k]'),function(r){return r.style.display!=='none'});s.style.display=v?'':'none'});}</script></div><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});var ip;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e;var b=document.getElementById('install');if(b)b.classList.add('show');});document.addEventListener('click',function(e){if(e.target&&e.target.id==='install'&&ip){ip.prompt();ip.userChoice.then(function(){e.target.classList.remove('show');ip=null;});}});</script></body></html>
