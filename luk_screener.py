@@ -311,8 +311,21 @@ def write_html(path, df, regime, checks, args, asof, skipped):
     if not len(setups):
         body.append("<div class='card empty'>No setups today. Patience is a position.</div>")
     else:
-        cards = []
-        for i, (_, r) in enumerate(setups.iterrows(), 1):
+        # grouped by sector (sectors with the most setups first), then industry; the number on a card is its overall rank by score
+        ranked = setups.assign(_rank=range(1, len(setups) + 1))
+        n_by = ranked.groupby("Sector")["Ticker"].size()
+        best = ranked.groupby("Sector")["_rank"].min()
+        ranked = (ranked.assign(_n=ranked["Sector"].map(n_by), _b=ranked["Sector"].map(best))
+                  .sort_values(["_n", "_b", "Industry", "_rank"], ascending=[False, True, True, True]))
+        cards, last = [], None
+        for _, r in ranked.iterrows():
+            i = int(r["_rank"])
+            if r["Sector"] != last:
+                last = r["Sector"]
+                g = ranked[ranked["Sector"] == last]
+                cards.append(f"<div class='grp'><b>{E(last)}</b><span class='pill info'>{len(g)} setup{'s' if len(g) != 1 else ''}</span>"
+                             f"<span class='ind'>{g['Industry'].nunique()} industr{'y' if g['Industry'].nunique() == 1 else 'ies'}</span>"
+                             f"<span class='count'>avg RS {g['RS vs QQQ %'].mean():+.0f}</span></div>")
             wide = "wide" in r["Status"]
             na = int(r["Shares"]) == 0
             tags = "".join(f"<span class='pill info'>{E(s.strip())}</span>" for s in str(r["Setup"]).split(","))
@@ -332,9 +345,9 @@ def write_html(path, df, regime, checks, args, asof, skipped):
             cards.append(f"""
 <div class='card setup{' wide' if wide else ''}{' na' if na else ''}'>
   <div class='top'>
-    <div class='tkrow'><span class='rank'>{i}</span>
+    <div class='tkrow'><span class='rank' title='Rank by score'>{i}</span>
       <div><a class='tk' href='{tv_url(r['Ticker'])}' target='_blank'>{E(r['Ticker'])}</a>
-      <div class='ind'>{E(r['Sector'])} · {E(r['Industry'])}</div></div></div>
+      <div class='ind'>{E(r['Industry'])}</div></div></div>
     <div class='px'><div class='pxv'>{r['Close']}</div><div class='ind'>RS {signed(r['RS vs QQQ %'])}</div></div>
   </div>
   <div class='row'>{tags}</div>

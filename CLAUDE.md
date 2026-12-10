@@ -114,6 +114,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   Old report pages keep their old markup; `publish.refresh()` gives them the new CSS, so legacy classes must stay in `theme.CSS`.
 - 2026-12-10: Pre-market page: cards are now grouped by action (TRIGGER, NEAR, GAP ABOVE, WAITING, INVALID; same order as Telegram)
   under a header row (`.grp`), and sorted by sector then industry inside each group. The owner asked why it wasn't grouped.
+- 2026-12-10: Close screen: setup cards are grouped by sector too (owner said yes). Sectors with the most setups come first, then by industry;
+  the number on each card is still its overall rank by score.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)
