@@ -21,14 +21,15 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 |---|---|
 | `luk_screener.py` | Main close screen: market regime, trend/strength filters, setup detection, trade plan. Writes `output/screen_<date>.{html,csv,json}` |
 | `premarket.py` | Reads the latest screen CSV, gets pre-market prices for setups, classifies each as GAP ABOVE / TRIGGER / NEAR / WAITING / INVALID. Writes `output/premarket_<date>.*` |
-| `publish.py` | Copies reports to `docs/` (GitHub Pages): `index.html` = latest close, `premarket.html`, `archive.html`, `reports/` |
+| `publish.py` | Copies reports to `docs/` (GitHub Pages): `index.html` = latest close, `premarket.html`, `archive.html`, `reports/`, plus the `app/` files. `refresh()` gives every page (old reports and the paper pages too) the current CSS, nav/tab bar and app tags |
 | `notify_telegram.py` | Telegram alerts (`close` / `premarket`, `--dry-run` prints). Close run = msg 1 (market + checks, numbered setup cards with aligned `<pre>` buy/stop/qty/cost, sector bars) + msg 2 (watchlist: one collapsible `<blockquote expandable>` per sector, grouped by industry). Pre-market groups setups by action. Close run adds a paper-trading message (side-by-side scorecard of both books, plus today's activity and holdings); `paper` mode sends only that. `pack()` splits by whole blocks so HTML tags never break |
 | `paper_trade.py` | Paper trading on a simulated $2,000 account, run after each close screen. Two books in `paper/<book>/` (state.json, trades.csv, equity.csv, events.json): `strict` = all rules incl. market filter; `all` = every setup, ignores the market filter (tests the screening). Next-bar buy-stop fills (cancel if open > +3%), stop / gap stop, 1/3 partial at +2R (skip if +3R within 3 days), exit on close < 21 EMA from day 2, 1% risk (0.5% after 3 losses), whole shares. Test window `start_date`/`end_date` in config (2026-12-07 → 2026-12-31); at the end everything is closed and the book is marked finished. Pages: `docs/paper.html`, `docs/paper-all.html` |
 | `wait_data.py` | First step of the close run: waits up to 20 min (every 5 min) until Yahoo's daily bars include the latest US session (last bar date = meta regularMarketTime date for QQQ/SPY/AAPL/MSFT/NVDA; holiday-safe). If still behind it writes `STALE=1` and carries on |
 | `tv_fill.py` | `fill_latest(frames)`: when a Yahoo frame is missing the latest session, adds that day's OHLCV from TradingView's screener endpoint (`scanner.tradingview.com/america/scan`, free, no login; jlaw uses it too). Used in `luk_screener.download()` and `paper_trade.bars_for()`. Safe-guards: US tickers only (`BRK-B` → `BRK.B`), main exchanges only, never during a US session (09:30-16:15 ET), NYSE `HOLIDAYS` list (update each December), and no bar is added if TradingView's prices equal Yahoo's last bar. Limit: fills one day only; if Yahoo is 2+ sessions behind, the day in between is missing. The screen JSON has `tv_filled` (count); Telegram then shows "ℹ️ … came from TradingView". The workflow step "Check the data is current" fails (watchdog ⚠️) only if Yahoo was stale and TradingView filled nothing. Check by hand: `python tv_fill.py QQQ U` |
 | `universe.txt` | Tickers to scan, one per line. Yahoo symbols; `.KL` / `.HK` work |
 | `sector_cache.json` | Ticker → `{sector, industry}` cache from Yahoo `info` (old string-only entries are refetched). Edit by hand to override |
-| `theme.py` | Shared page look (CSS, nav bar, light/dark mode, TradingView URL helper) used by all report pages |
+| `theme.py` | Shared page look (CSS, nav bar, light/dark mode, TradingView URL helper) used by all report pages. Also the phone app: `APP_NAME` ("Martin Screener"), `app_head()` (manifest/icon tags), `app_script()` (service worker + Install button), and on screens ≤760px the nav becomes a bottom tab bar with line icons (styled like the owner's Investment Tracker app in `D:\AI\Investment Account tracking`) |
+| `app/` | Phone app (PWA) files: `manifest.webmanifest`, `sw.js` (network-first, cache fallback = works offline; bump `VERSION` when the shell changes), `icons/` (made with Pillow: candles over a rising 21 EMA). `publish.py` copies them to `docs/` |
 | `.github/workflows/screener.yml` | Schedule plus manual dispatch (`mode=close|premarket`) |
 | `output/` | Raw run results, committed by the bot (premarket reads the last screen from here) |
 | `docs/` | GitHub Pages site, committed by the bot |
@@ -102,6 +103,9 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
 - 2026-12-09: Owner asked for TradingView as the fallback: added `tv_fill.py` (latest session from TradingView when Yahoo is behind).
   Test: with Yahoo's last bar removed, the TradingView-filled screen was identical to the Yahoo screen (29 rows, same setups, same buy/stop to the cent).
   Yahoo stays the history source: TradingView has no official history API.
+- 2026-12-10: Owner asked for the site as a phone app, like their Investment Tracker (a Firebase PWA). Made the Pages site an installable
+  PWA named **Martin Screener**: home-screen icon, full screen, bottom tab bar, offline copy of the last-loaded pages, Install button.
+  No APK yet; it could be wrapped later with the owner's `D:\AI\AndroidBuild` tools (as with Bear Pocket Penny).
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)

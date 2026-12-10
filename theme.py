@@ -66,7 +66,39 @@ tr:hover td{background:var(--soft)}
 .wrap{overflow-x:auto}
 .kpis4{grid-template-columns:repeat(4,1fr)}
 @media (max-width:640px){ .kpis4{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr} .bar{grid-template-columns:120px 1fr 70px} .page{padding:14px} }
+/* nav icons: hidden on desktop, shown in the phone tab bar */
+.nav svg{display:none}
+.install{display:none;margin-left:auto;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:13px;
+  background:var(--accent);color:#fff;cursor:pointer}
+.install.show{display:inline-block}
+/* phone app: bottom tab bar like the Investment Tracker app */
+@media (max-width:760px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .nav{position:fixed;top:auto;left:0;right:0;bottom:0;padding:0 0 env(safe-area-inset-bottom);gap:0;flex-wrap:nowrap;
+    justify-content:center;border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 16px rgba(16,24,40,.06)}
+  .nav .brand{display:none}
+  .nav a{flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:0;
+    padding:8px 2px 10px;font-size:11.5px;font-weight:600;color:var(--muted);background:none!important;white-space:nowrap}
+  .nav a.on{color:var(--accent);font-weight:700}
+  .nav svg{display:block;box-sizing:content-box;width:20px;height:20px;padding:4px 18px;border-radius:999px;fill:none;
+    stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .nav a.on svg{background:var(--blue-bg)}
+  .nav .install{position:fixed;top:10px;right:10px;margin:0;box-shadow:var(--shadow);z-index:11}
+  .page{padding-top:14px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:10px} .kpi{padding:12px 14px} .kpi .v{font-size:19px}
+  h1{font-size:22px} h2{font-size:17px;margin-top:24px}
+}
+@media (display-mode: standalone){ .nav .install{display:none!important} }
 """
+
+APP_NAME = "Martin Screener"
+# line icons (24x24, stroke) for the phone tab bar
+ICONS = {
+    "index.html": "<path d='M4 19V5'/><path d='M4 19h16'/><path d='M8 15l3-4 3 2 5-6'/>",
+    "premarket.html": "<circle cx='12' cy='13' r='4'/><path d='M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9M3 20h18'/>",
+    "paper.html": "<rect x='3' y='6' width='18' height='13' rx='2'/><path d='M3 10h18M7 15h4'/>",
+    "archive.html": "<rect x='3' y='4' width='18' height='5' rx='1'/><path d='M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4'/>",
+}
 
 NAV_LINKS = [("index.html", "Close screen"), ("premarket.html", "Pre-market"), ("paper.html", "Paper trading"),
              ("archive.html", "Archive")]
@@ -74,14 +106,39 @@ NAV_LINKS = [("index.html", "Close screen"), ("premarket.html", "Pre-market"), (
 
 def nav(root="", active=""):
     links = "".join(
-        f"<a href='{root}{href}' class='{'on' if href == active else ''}'>{label}</a>" for href, label in NAV_LINKS)
-    return f"<div class='nav'><span class='brand'>📈 Luk screener</span>{links}</div>"
+        f"<a href='{root}{href}' class='{'on' if href == active else ''}'>"
+        f"<svg viewBox='0 0 24 24'>{ICONS[href]}</svg>{label}</a>" for href, label in NAV_LINKS)
+    return (f"<div class='nav'><span class='brand'>📈 {APP_NAME}</span>{links}"
+            f"<button class='install' id='install' type='button'>📲 Install app</button></div>")
+
+
+def app_head(root=""):
+    """Phone-app (PWA) tags for <head>: manifest, icons, theme colour. root = '' or '../' for pages in reports/."""
+    return (f"<link rel='manifest' href='{root}manifest.webmanifest'>"
+            f"<meta name='theme-color' content='#0f172a'>"
+            f"<meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-capable' content='yes'>"
+            f"<meta name='apple-mobile-web-app-title' content='{APP_NAME}'>"
+            f"<meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>"
+            f"<link rel='apple-touch-icon' href='{root}icons/apple-touch-icon.png'>"
+            f"<link rel='icon' type='image/png' href='{root}icons/favicon-32.png'>")
+
+
+def app_script(root=""):
+    """Registers the service worker (offline + updates) and shows the Install button when Chrome offers it."""
+    return ("<script>"
+            f"if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('{root}sw.js',{{scope:'{root or './'}'}}).catch(function(){{}});"
+            "var ip;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e;"
+            "var b=document.getElementById('install');if(b)b.classList.add('show');});"
+            "document.addEventListener('click',function(e){if(e.target&&e.target.id==='install'&&ip){ip.prompt();"
+            "ip.userChoice.then(function(){e.target.classList.remove('show');ip=null;});}});"
+            "</script>")
 
 
 def page(title, body, root="", active=""):
     return (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
-            f"<meta name='viewport' content='width=device-width,initial-scale=1'><title>{title}</title>"
-            f"<style>{CSS}</style></head><body>{nav(root, active)}<div class='page'>{body}</div></body></html>")
+            f"<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><title>{title}</title>"
+            f"{app_head(root)}<style>{CSS}</style></head><body>{nav(root, active)}<div class='page'>{body}</div>"
+            f"{app_script(root)}</body></html>")
 
 
 def tv_url(t):

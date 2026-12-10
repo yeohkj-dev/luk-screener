@@ -17,6 +17,11 @@ Each run updates the GitHub Pages report and sends a Telegram message with Tradi
 Runs are started on time by the **Relay timer** workflow (GitHub's own cron is often hours late, so it is only a backup that skips itself if the run already happened). A pre-market run that starts after 15:00 UTC is skipped, because the market is already open.
 Failures, missed runs and a stopped relay are reported to Telegram by the watchdog in the `jlaw-daily-report` repo.
 
+## Phone app (Martin Screener)
+
+On Android, open https://yeohkj-dev.github.io/luk-screener/ in Chrome and tap **📲 Install app** (or ⋮ → Install app / Add to Home screen).
+On iPhone, open it in Safari → Share → Add to Home Screen. It opens full screen with a bottom tab bar, updates itself after every run, and shows the last-loaded pages offline.
+
 ## Run locally
 
 ```bash
