@@ -43,6 +43,10 @@
   "sector": "Consumer Defensive",
   "industry": "Household & Personal Products"
  },
+ "GE": {
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense"
+ },
  "LLY": {
   "sector": "Healthcare",
   "industry": "Drug Manufacturers - General"

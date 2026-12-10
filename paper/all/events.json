@@ -1,88 +1,61 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-08",
+ "asof": "2026-12-09",
  "regime": "RED",
  "events": [
   {
+   "type": "EXPIRE",
+   "ticker": "PYPL",
+   "date": "2026-12-09",
+   "reason": "High 58.29 never reached buy-stop 58.90"
+  },
+  {
    "type": "BUY",
-   "ticker": "U",
-   "date": "2026-12-08",
-   "shares": 8,
-   "price": 51.75,
-   "stop": 48.41,
-   "reason": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY"
-  },
-  {
-   "type": "EXPIRE",
-   "ticker": "PYPL",
-   "date": "2026-12-08",
-   "reason": "High 58.85 never reached buy-stop 58.99"
-  },
-  {
-   "type": "EXPIRE",
-   "ticker": "TOST",
-   "date": "2026-12-08",
-   "reason": "High 35.10 never reached buy-stop 36.10"
-  },
-  {
-   "type": "EXPIRE",
-   "ticker": "TLN",
-   "date": "2026-12-08",
-   "reason": "High 372.50 never reached buy-stop 375.37"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "PYPL",
-   "date": "2026-12-08",
-   "shares": 8,
-   "price": 58.9,
-   "stop": 56.72,
-   "reason": "PULLBACK \u00b7 risk $17.44"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "NET",
-   "date": "2026-12-08",
-   "reason": "Too expensive for the account ($387.37 a share)"
-  },
-  {
-   "type": "ORDER",
    "ticker": "DUOL",
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "shares": 2,
-   "price": 167.23,
+   "price": 167.4,
    "stop": 159.08,
-   "reason": "PULLBACK \u00b7 risk $16.30"
+   "reason": "PULLBACK"
   },
   {
-   "type": "SKIP",
-   "ticker": "VRTX",
-   "date": "2026-12-08",
-   "reason": "Too expensive for the account ($545.20 a share)"
-  },
-  {
-   "type": "ORDER",
+   "type": "EXPIRE",
    "ticker": "AMZN",
-   "date": "2026-12-08",
-   "shares": 1,
-   "price": 261.82,
-   "stop": 253.64,
-   "reason": "UNDERCUT&RECLAIM 21 \u00b7 risk $8.18"
+   "date": "2026-12-09",
+   "reason": "High 260.80 never reached buy-stop 261.82"
+  },
+  {
+   "type": "BUY",
+   "ticker": "TOST",
+   "date": "2026-12-09",
+   "shares": 14,
+   "price": 35.18,
+   "stop": 34.28,
+   "reason": "PULLBACK"
   },
   {
    "type": "ORDER",
-   "ticker": "TOST",
-   "date": "2026-12-08",
-   "shares": 14,
-   "price": 35.14,
-   "stop": 34.28,
-   "reason": "PULLBACK \u00b7 risk $12.04"
+   "ticker": "ELF",
+   "date": "2026-12-09",
+   "shares": 3,
+   "price": 124.48,
+   "stop": 118.25,
+   "reason": "PULLBACK \u00b7 risk $18.69"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "OKTA",
+   "date": "2026-12-09",
+   "shares": 1,
+   "price": 221.93,
+   "stop": 207.83,
+   "reason": "PULLBACK \u00b7 risk $14.10"
   }
  ],
  "stats": {
-  "equity": 2004.47,
-  "return_pct": 0.22,
+  "equity": 2018.0,
+  "return_pct": 0.9,
   "max_dd_pct": 0.0,
   "trades": 0,
   "win_rate": null,
@@ -91,7 +64,7 @@
   "worst_r": null,
   "realized": 0.0
  },
- "cash": 1585.99,
+ "cash": 758.74,
  "positions": [
   {
    "id": 3,
@@ -105,63 +78,80 @@
    "risk_per_share": 3.3417,
    "shares": 8,
    "initial_shares": 8,
-   "last_bar": "2026-12-08",
+   "last_bar": "2026-12-09",
    "bars_seen": [
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ],
-   "last_close": 52.310001373291016,
+   "last_close": 54.15,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 8,
+   "ticker": "DUOL",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-09",
+   "entry": 167.3972,
+   "stop": 159.08,
+   "risk_per_share": 8.3172,
+   "shares": 2,
+   "initial_shares": 2,
+   "last_bar": "2026-12-09",
+   "bars_seen": [
+    "2026-12-09"
+   ],
+   "last_close": 167.4,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 10,
+   "ticker": "TOST",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-09",
+   "entry": 35.1751,
+   "stop": 34.28,
+   "risk_per_share": 0.8951,
+   "shares": 14,
+   "initial_shares": 14,
+   "last_bar": "2026-12-09",
+   "bars_seen": [
+    "2026-12-09"
+   ],
+   "last_close": 35.09,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 7,
-   "ticker": "PYPL",
-   "created": "2026-12-08",
-   "buy_stop": 58.9,
-   "stop": 56.72,
-   "shares": 8,
+   "id": 11,
+   "ticker": "ELF",
+   "created": "2026-12-09",
+   "buy_stop": 124.48,
+   "stop": 118.25,
+   "shares": 3,
    "setup": "PULLBACK",
-   "sector": "Financial Services",
-   "industry": "Credit Services",
-   "risk": 17.44
+   "sector": "Consumer Defensive",
+   "industry": "Household & Personal Products",
+   "risk": 18.69
   },
   {
-   "id": 8,
-   "ticker": "DUOL",
-   "created": "2026-12-08",
-   "buy_stop": 167.23,
-   "stop": 159.08,
-   "shares": 2,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "risk": 16.3
-  },
-  {
-   "id": 9,
-   "ticker": "AMZN",
-   "created": "2026-12-08",
-   "buy_stop": 261.82,
-   "stop": 253.64,
+   "id": 12,
+   "ticker": "OKTA",
+   "created": "2026-12-09",
+   "buy_stop": 221.93,
+   "stop": 207.83,
    "shares": 1,
-   "setup": "UNDERCUT&RECLAIM 21",
-   "sector": "Consumer Cyclical",
-   "industry": "Internet Retail",
-   "risk": 8.18
-  },
-  {
-   "id": 10,
-   "ticker": "TOST",
-   "created": "2026-12-08",
-   "buy_stop": 35.14,
-   "stop": 34.28,
-   "shares": 14,
    "setup": "PULLBACK",
    "sector": "Technology",
    "industry": "Software - Infrastructure",
-   "risk": 12.04
+   "risk": 14.1
   }
  ],
  "start_cash": 2000.0,
