@@ -138,6 +138,9 @@ h2::after{content:'';flex:1;height:1px;background:var(--line)}
 .mini div{background:var(--soft);border-radius:9px;padding:6px 4px}
 .mini b{display:block;font-size:13px} .mini span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .verdict{font-weight:700;font-size:13.5px}
+.grp{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.grp:first-child{margin-top:0}
+.grp .count{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
 
 .banner{padding:12px 16px;border-radius:12px;margin:10px 0;font-weight:600}
 .note{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:12px;margin:0 0 14px;font-weight:600;
@@ -210,7 +213,7 @@ tbody tr:hover td{background:var(--soft)}
     <div class='eyebrow'>Pre-market check · Thu 10 Dec 2026</div>
     <div class='regime'><span class='dot'></span>Market RED</div>
     <div class='mast-advice'>Setups from the Wed 9 Dec 2026 close, checked against pre-market prices.</div>
-    <div class='mast-meta'><span>Run 2026-12-10 07:03 UTC</span><span>13 setups checked</span></div>
+    <div class='mast-meta'><span>Run 2026-12-10 07:50 UTC</span><span>13 setups checked</span></div>
   </div>
   <div class='mast-side'>
     <div class='eyebrow'>QQQ pre-market</div>
@@ -222,21 +225,20 @@ tbody tr:hover td{background:var(--soft)}
   <div class='card kpi has-ic'><div class='ic a'><svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg></div><div><div class='l'>Gap above</div><div class='v'>0</div></div></div>
   <div class='card kpi has-ic'><div class='ic '><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg></div><div><div class='l'>Waiting</div><div class='v'>7</div></div></div>
   <div class='card kpi has-ic'><div class='ic r'><svg viewBox='0 0 24 24'><path d='M3 7l6 6 4-4 8 8'/><path d='M15 17h6v-6'/></svg></div><div><div class='l'>Invalid</div><div class='v'>0</div></div></div>
-</div><h2><span>🌅 Setups vs buy-stop</span><span class='count'>13</span></h2><div class='grid'><div class='card setup t-'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=ELF' target='_blank'>ELF</a>
-    <div class='ind'>Consumer Defensive · Household &amp; Personal Products</div></div>
-    <span class='pill '>WAITING</span></div>
-  <div class='ind'>PULLBACK</div>
+</div><h2><span>🌅 Setups vs buy-stop</span><span class='count'>13</span></h2><div class='grid'><div class='grp'><span class='pill ok'>TRIGGER</span><b>✅ Fills near the open</b><span class='count'>2 stocks</span></div><div class='card setup t-ok'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=ANET' target='_blank'>ANET</a>
+    <div class='ind'>Technology · Computer Hardware</div></div>
+    <span class='pill ok'>TRIGGER</span></div>
+  <div class='ind'>PULLBACK, UNDERCUT&amp;RECLAIM 21, INSIDE DAY</div>
   <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:68%'></i></div>
-    <div class='range-l'><div>Stop loss<b>118.25</b></div><div>Pre-market<b>122.5</b></div>
-      <div>Buy above<b>124.48</b></div></div>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:96%'></i></div>
+    <div class='range-l'><div>Stop loss<b>189.82</b></div><div>Pre-market<b>198.0</b></div>
+      <div>Buy above<b>196.61</b></div></div>
     <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 122.66</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.6%</span></div></div>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='pos'>+1.5%</span> <span class='ind'>from 195.0</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='pos'>+0.7%</span></div></div>
     </div>
   </div>
-  <div class='verdict'>⏸ Below buy-stop. The order stays</div>
 </div><div class='card setup t-ok'>
   <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=U' target='_blank'>U</a>
     <div class='ind'>Technology · Software - Application</div></div>
@@ -251,98 +253,7 @@ tbody tr:hover td{background:var(--soft)}
       <div><div class='l'>Vs buy-stop</div><div class='v'><span class='pos'>+1.1%</span></div></div>
     </div>
   </div>
-  <div class='verdict'>✅ Fills near the open</div>
-</div><div class='card setup t-'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=OKTA' target='_blank'>OKTA</a>
-    <div class='ind'>Technology · Software - Infrastructure</div></div>
-    <span class='pill '>WAITING</span></div>
-  <div class='ind'>PULLBACK</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:7%'></i></div>
-    <div class='range-l'><div>Stop loss<b>207.83</b></div><div>Pre-market<b>208.75</b></div>
-      <div>Buy above<b>221.93</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='pos'>+0.1%</span> <span class='ind'>from 208.56</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-5.9%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>⏸ Below buy-stop. The order stays</div>
-</div><div class='card setup t-'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=CRWD' target='_blank'>CRWD</a>
-    <div class='ind'>Technology · Software - Infrastructure</div></div>
-    <span class='pill '>WAITING</span></div>
-  <div class='ind'>PULLBACK</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:14%'></i></div>
-    <div class='range-l'><div>Stop loss<b>244.85</b></div><div>Pre-market<b>246.05</b></div>
-      <div>Buy above<b>253.62</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 246.37</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-3.0%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>⏸ Below buy-stop. The order stays</div>
-</div><div class='card setup t-'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=LLY' target='_blank'>LLY</a>
-    <div class='ind'>Healthcare · Drug Manufacturers - General</div></div>
-    <span class='pill '>WAITING</span></div>
-  <div class='ind'>PULLBACK</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:16%'></i></div>
-    <div class='range-l'><div>Stop loss<b>1402.9</b></div><div>Pre-market<b>1407.41</b></div>
-      <div>Buy above<b>1430.43</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.0%</span> <span class='ind'>from 1407.69</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.6%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>⏸ Below buy-stop. The order stays</div>
-</div><div class='card setup t-'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=VRTX' target='_blank'>VRTX</a>
-    <div class='ind'>Healthcare · Biotechnology</div></div>
-    <span class='pill '>WAITING</span></div>
-  <div class='ind'>PULLBACK, UNDERCUT&amp;RECLAIM 21</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:54%'></i></div>
-    <div class='range-l'><div>Stop loss<b>531.93</b></div><div>Pre-market<b>541.07</b></div>
-      <div>Buy above<b>548.84</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class=''>-0.0%</span> <span class='ind'>from 541.07</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.4%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>⏸ Below buy-stop. The order stays</div>
-</div><div class='card setup t-'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TOST' target='_blank'>TOST</a>
-    <div class='ind'>Technology · Software - Infrastructure</div></div>
-    <span class='pill '>WAITING</span></div>
-  <div class='ind'>PULLBACK</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:57%'></i></div>
-    <div class='range-l'><div>Stop loss<b>34.28</b></div><div>Pre-market<b>35.1</b></div>
-      <div>Buy above<b>35.71</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='pos'>+0.0%</span> <span class='ind'>from 35.09</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.7%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>⏸ Below buy-stop. The order stays</div>
-</div><div class='card setup t-info'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=DE' target='_blank'>DE</a>
-    <div class='ind'>Industrials · Farm &amp; Heavy Construction Machinery</div></div>
-    <span class='pill info'>NEAR</span></div>
-  <div class='ind'>UNDERCUT&amp;RECLAIM 21</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:87%'></i></div>
-    <div class='range-l'><div>Stop loss<b>645.42</b></div><div>Pre-market<b>663.0</b></div>
-      <div>Buy above<b>665.57</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 663.88</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-0.4%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>🔵 Within 1%. Likely triggers early</div>
-</div><div class='card setup t-info'>
+</div><div class='grp'><span class='pill info'>NEAR</span><b>🔵 Within 1%. Likely triggers early</b><span class='count'>4 stocks</span></div><div class='card setup t-info'>
   <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=COST' target='_blank'>COST</a>
     <div class='ind'>Consumer Defensive · Discount Stores</div></div>
     <span class='pill info'>NEAR</span></div>
@@ -356,52 +267,6 @@ tbody tr:hover td{background:var(--soft)}
       <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-0.8%</span></div></div>
     </div>
   </div>
-  <div class='verdict'>🔵 Within 1%. Likely triggers early</div>
-</div><div class='card setup t-'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TGT' target='_blank'>TGT</a>
-    <div class='ind'>Consumer Defensive · Discount Stores</div></div>
-    <span class='pill '>WAITING</span></div>
-  <div class='ind'>PULLBACK</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:38%'></i></div>
-    <div class='range-l'><div>Stop loss<b>169.64</b></div><div>Pre-market<b>171.62</b></div>
-      <div>Buy above<b>174.8</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 171.77</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.8%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>⏸ Below buy-stop. The order stays</div>
-</div><div class='card setup t-info'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TLN' target='_blank'>TLN</a>
-    <div class='ind'>Utilities · Utilities - Independent Power Producers</div></div>
-    <span class='pill info'>NEAR</span></div>
-  <div class='ind'>PULLBACK, UNDERCUT&amp;RECLAIM 21</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:91%'></i></div>
-    <div class='range-l'><div>Stop loss<b>361.16</b></div><div>Pre-market<b>377.5</b></div>
-      <div>Buy above<b>379.16</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.3%</span> <span class='ind'>from 378.56</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-0.4%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>🔵 Within 1%. Likely triggers early</div>
-</div><div class='card setup t-ok'>
-  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=ANET' target='_blank'>ANET</a>
-    <div class='ind'>Technology · Computer Hardware</div></div>
-    <span class='pill ok'>TRIGGER</span></div>
-  <div class='ind'>PULLBACK, UNDERCUT&amp;RECLAIM 21, INSIDE DAY</div>
-  <div class='ticket'>
-    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:96%'></i></div>
-    <div class='range-l'><div>Stop loss<b>189.82</b></div><div>Pre-market<b>198.0</b></div>
-      <div>Buy above<b>196.61</b></div></div>
-    <div class='plan'>
-      <div><div class='l'>Gap from close</div><div class='v'><span class='pos'>+1.5%</span> <span class='ind'>from 195.0</span></div></div>
-      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='pos'>+0.7%</span></div></div>
-    </div>
-  </div>
-  <div class='verdict'>✅ Fills near the open</div>
 </div><div class='card setup t-info'>
   <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=GE' target='_blank'>GE</a>
     <div class='ind'>Industrials · Aerospace &amp; Defense</div></div>
@@ -416,5 +281,130 @@ tbody tr:hover td{background:var(--soft)}
       <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-0.1%</span></div></div>
     </div>
   </div>
-  <div class='verdict'>🔵 Within 1%. Likely triggers early</div>
+</div><div class='card setup t-info'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=DE' target='_blank'>DE</a>
+    <div class='ind'>Industrials · Farm &amp; Heavy Construction Machinery</div></div>
+    <span class='pill info'>NEAR</span></div>
+  <div class='ind'>UNDERCUT&amp;RECLAIM 21</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:87%'></i></div>
+    <div class='range-l'><div>Stop loss<b>645.42</b></div><div>Pre-market<b>663.0</b></div>
+      <div>Buy above<b>665.57</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 663.88</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-0.4%</span></div></div>
+    </div>
+  </div>
+</div><div class='card setup t-info'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TLN' target='_blank'>TLN</a>
+    <div class='ind'>Utilities · Utilities - Independent Power Producers</div></div>
+    <span class='pill info'>NEAR</span></div>
+  <div class='ind'>PULLBACK, UNDERCUT&amp;RECLAIM 21</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:91%'></i></div>
+    <div class='range-l'><div>Stop loss<b>361.16</b></div><div>Pre-market<b>377.5</b></div>
+      <div>Buy above<b>379.16</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.3%</span> <span class='ind'>from 378.56</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-0.4%</span></div></div>
+    </div>
+  </div>
+</div><div class='grp'><span class='pill '>WAITING</span><b>⏸ Below buy-stop. The order stays</b><span class='count'>7 stocks</span></div><div class='card setup t-'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TGT' target='_blank'>TGT</a>
+    <div class='ind'>Consumer Defensive · Discount Stores</div></div>
+    <span class='pill '>WAITING</span></div>
+  <div class='ind'>PULLBACK</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:38%'></i></div>
+    <div class='range-l'><div>Stop loss<b>169.64</b></div><div>Pre-market<b>171.62</b></div>
+      <div>Buy above<b>174.8</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 171.77</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.8%</span></div></div>
+    </div>
+  </div>
+</div><div class='card setup t-'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=ELF' target='_blank'>ELF</a>
+    <div class='ind'>Consumer Defensive · Household &amp; Personal Products</div></div>
+    <span class='pill '>WAITING</span></div>
+  <div class='ind'>PULLBACK</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:68%'></i></div>
+    <div class='range-l'><div>Stop loss<b>118.25</b></div><div>Pre-market<b>122.5</b></div>
+      <div>Buy above<b>124.48</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 122.66</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.6%</span></div></div>
+    </div>
+  </div>
+</div><div class='card setup t-'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=VRTX' target='_blank'>VRTX</a>
+    <div class='ind'>Healthcare · Biotechnology</div></div>
+    <span class='pill '>WAITING</span></div>
+  <div class='ind'>PULLBACK, UNDERCUT&amp;RECLAIM 21</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:54%'></i></div>
+    <div class='range-l'><div>Stop loss<b>531.93</b></div><div>Pre-market<b>541.07</b></div>
+      <div>Buy above<b>548.84</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class=''>-0.0%</span> <span class='ind'>from 541.07</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.4%</span></div></div>
+    </div>
+  </div>
+</div><div class='card setup t-'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=LLY' target='_blank'>LLY</a>
+    <div class='ind'>Healthcare · Drug Manufacturers - General</div></div>
+    <span class='pill '>WAITING</span></div>
+  <div class='ind'>PULLBACK</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:16%'></i></div>
+    <div class='range-l'><div>Stop loss<b>1402.9</b></div><div>Pre-market<b>1407.41</b></div>
+      <div>Buy above<b>1430.43</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.0%</span> <span class='ind'>from 1407.69</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.6%</span></div></div>
+    </div>
+  </div>
+</div><div class='card setup t-'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=CRWD' target='_blank'>CRWD</a>
+    <div class='ind'>Technology · Software - Infrastructure</div></div>
+    <span class='pill '>WAITING</span></div>
+  <div class='ind'>PULLBACK</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:14%'></i></div>
+    <div class='range-l'><div>Stop loss<b>244.85</b></div><div>Pre-market<b>246.05</b></div>
+      <div>Buy above<b>253.62</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='neg'>-0.1%</span> <span class='ind'>from 246.37</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-3.0%</span></div></div>
+    </div>
+  </div>
+</div><div class='card setup t-'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=OKTA' target='_blank'>OKTA</a>
+    <div class='ind'>Technology · Software - Infrastructure</div></div>
+    <span class='pill '>WAITING</span></div>
+  <div class='ind'>PULLBACK</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:7%'></i></div>
+    <div class='range-l'><div>Stop loss<b>207.83</b></div><div>Pre-market<b>208.75</b></div>
+      <div>Buy above<b>221.93</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='pos'>+0.1%</span> <span class='ind'>from 208.56</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-5.9%</span></div></div>
+    </div>
+  </div>
+</div><div class='card setup t-'>
+  <div class='top'><div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TOST' target='_blank'>TOST</a>
+    <div class='ind'>Technology · Software - Infrastructure</div></div>
+    <span class='pill '>WAITING</span></div>
+  <div class='ind'>PULLBACK</div>
+  <div class='ticket'>
+    <div class='range-track' title='Pre-market price between the stop and the buy trigger'><i style='left:57%'></i></div>
+    <div class='range-l'><div>Stop loss<b>34.28</b></div><div>Pre-market<b>35.1</b></div>
+      <div>Buy above<b>35.71</b></div></div>
+    <div class='plan'>
+      <div><div class='l'>Gap from close</div><div class='v'><span class='pos'>+0.0%</span> <span class='ind'>from 35.09</span></div></div>
+      <div><div class='l'>Vs buy-stop</div><div class='v'><span class='neg'>-1.7%</span></div></div>
+    </div>
+  </div>
 </div></div><div class='card foot'>Prices include extended-hours trades from Yahoo and can be thin before 8am ET. Not investment advice.</div></div><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});var ip;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e;var b=document.getElementById('install');if(b)b.classList.add('show');});document.addEventListener('click',function(e){if(e.target&&e.target.id==='install'&&ip){ip.prompt();ip.userChoice.then(function(){e.target.classList.remove('show');ip=null;});}});</script></body></html>

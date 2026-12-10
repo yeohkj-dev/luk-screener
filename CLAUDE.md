@@ -112,6 +112,8 @@ Actions, publishes reports to GitHub Pages, and sends Telegram alerts. The adapt
   section headers with counts (`theme.h2()`), gradient sector bars, segmented tabs and an area equity curve on the paper pages.
   Setups the account can't afford now say "One share costs more than 25% of the account. Skip." instead of "0 shares / $0".
   Old report pages keep their old markup; `publish.refresh()` gives them the new CSS, so legacy classes must stay in `theme.CSS`.
+- 2026-12-10: Pre-market page: cards are now grouped by action (TRIGGER, NEAR, GAP ABOVE, WAITING, INVALID; same order as Telegram)
+  under a header row (`.grp`), and sorted by sector then industry inside each group. The owner asked why it wasn't grouped.
 - 2026-12-07: Redesigned the Telegram messages (setup cards with aligned numbers, sector bars, collapsible watchlist per sector).
 
 ## 6. Ideas not built yet (ask the owner before starting)

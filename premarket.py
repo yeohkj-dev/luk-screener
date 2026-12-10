@@ -129,9 +129,17 @@ def main():
     if pm.empty:
         parts.append("<div class='card empty'>No setups from the last close to check.</div>")
     else:
-        cards = []
+        # group by what to do (same order as the Telegram message); inside a group, keep each sector / industry together
+        order = ["TRIGGER", "NEAR", "GAP ABOVE", "WAITING", "INVALID"]
+        pm = pm.assign(_o=pm["Action"].map(order.index)).sort_values(["_o", "Sector", "Industry", "Ticker"])
+        cards, last = [], None
         for _, r in pm.iterrows():
             cls, txt = meaning[r["Action"]]
+            if r["Action"] != last:
+                last = r["Action"]
+                n = int((pm["Action"] == last).sum())
+                cards.append(f"<div class='grp'><span class='pill {cls}'>{last}</span><b>{txt}</b>"
+                             f"<span class='count'>{n} stock{'s' if n != 1 else ''}</span></div>")
             span = float(r["Buy-stop"]) - float(r["Stop"])
             pos = max(4.0, min(96.0, (float(r["Pre-market"]) - float(r["Stop"])) / span * 100)) if span > 0 else 50.0
             cards.append(f"""<div class='card setup t-{cls}'>
@@ -148,7 +156,6 @@ def main():
       <div><div class='l'>Vs buy-stop</div><div class='v'>{signed(r['vs Buy-stop %'])}</div></div>
     </div>
   </div>
-  <div class='verdict'>{txt}</div>
 </div>""")
         parts.append(f"<div class='grid'>{''.join(cards)}</div>")
     parts.append("<div class='card foot'>Prices include extended-hours trades from Yahoo and can be thin before 8am ET. "
