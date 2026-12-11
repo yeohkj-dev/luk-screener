@@ -176,6 +176,22 @@ tbody tr:hover td{background:var(--soft)}
 .empty{padding:22px 18px;color:var(--muted);text-align:center}
 .wrap{overflow-x:auto}
 
+/* ---------- transaction / order history */
+.hist-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px}
+.hist-bar .search{max-width:220px;padding:8px 12px;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;
+  font-size:13px;font-weight:700;cursor:pointer}
+.chip span{font-weight:800;opacity:.7;margin-left:3px}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+details.day{margin-bottom:10px;overflow:hidden}
+details.day summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px}
+details.day summary::-webkit-details-marker{display:none}
+details.day summary::before{content:'›';font-size:20px;line-height:1;color:var(--muted);transition:transform .15s;width:10px}
+details.day[open] summary::before{transform:rotate(90deg)}
+details.day[open] summary{border-bottom:1px solid var(--line)}
+td.why{white-space:normal;min-width:220px;color:var(--muted);font-size:12.5px}
+
 /* ---------- segmented control (paper books) */
 .seg{display:flex;gap:4px;padding:5px;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .seg a{flex:1;text-align:center;padding:9px 12px;border-radius:10px;font-weight:700;color:var(--muted)}
@@ -213,12 +229,13 @@ tbody tr:hover td{background:var(--soft)}
     <div class='eyebrow'>Paper trading · Strict rules</div>
     <div class='big'>$2,000.00<small class=''>+0.00%</small><small class='up'>● Running</small></div>
     <div class='mast-advice'>All strategy rules, including the market filter (RED = cash).</div>
-    <div class='mast-meta'><span>$2,000 simulated</span><span>Risk 1% a trade</span>
+    <div class='mast-meta'><span>📅 Prices to Wed 9 Dec 2026</span><span>Updated Fri 11 Dec 08:25 MYT</span>
+      <span>$2,000 simulated</span><span>Risk 1% a trade</span>
       <span>Max 5 positions</span><span>Whole shares</span><span>Not real money</span></div>
   </div>
   <div class='mast-side'>
-    <div class='score'><b>4<span>/83</span></b> trading days</div>
-    <div class='track' style='margin:10px 0 8px;height:8px'><div class='fill' style='width:5%'></div></div>
+    <div class='score'><b>3<span>/83</span></b> trading days</div>
+    <div class='track' style='margin:10px 0 8px;height:8px'><div class='fill' style='width:4%'></div></div>
     <div class='sub'>Mon 7 Dec 2026 → Wed 31 Mar 2027</div>
   </div>
 </div>
@@ -230,4 +247,34 @@ tbody tr:hover td{background:var(--soft)}
  <div class='card kpi has-ic'><div class='ic a'><svg viewBox='0 0 24 24'><path d='M12 4v16M6 20h12M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z'/></svg></div><div><div class='l'>Avg R / trade</div><div class='v'>–</div></div></div>
  <div class='card kpi has-ic'><div class='ic r'><svg viewBox='0 0 24 24'><path d='M3 7l6 6 4-4 8 8'/><path d='M15 17h6v-6'/></svg></div><div><div class='l'>Max drawdown</div><div class='v'><span class=''>+0.0%</span></div></div></div>
 </div>
-<h2><span>📈 Equity curve</span></h2><div class='card' style='padding:16px 18px'><svg viewBox='0 0 900 220' preserveAspectRatio='none' style='width:100%;height:220px;display:block'><defs><linearGradient id='eqg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='var(--green)' stop-opacity='.28'/><stop offset='1' stop-color='var(--green)' stop-opacity='0'/></linearGradient></defs><polygon points='10,210 10.0,210.0 230.0,210.0 450.0,210.0 670.0,210.0 890.0,210.0 890,210' fill='url(#eqg)'/><line x1='10' x2='890' y1='210.0' y2='210.0' stroke='var(--muted)' stroke-opacity='.5' stroke-dasharray='4 5' vector-effect='non-scaling-stroke'/><polyline points='10.0,210.0 230.0,210.0 450.0,210.0 670.0,210.0 890.0,210.0' fill='none' stroke='var(--green)' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg><div class='sub' style='display:flex;justify-content:space-between;margin-top:6px'><span>Fri 4 Dec 2026</span><span>dashed = $2,000 start</span><span>Thu 10 Dec 2026</span></div></div><h2><span>💼 Open positions</span><span class='count'>0</span></h2><div class='card empty'>No open positions.</div><h2><span>⏳ Orders for next session</span><span class='count'>0</span></h2><div class='card empty'>No pending orders.</div><h2><span>📝 Latest run</span></h2><div class='card wrap'><table><tbody><tr><td>ℹ NOTE</td><td><b></b></td><td>2026-12-10</td><td>Market RED: no new orders (cash)</td></tr></tbody></table></div><h2><span>📚 Closed trades</span><span class='count'>0</span></h2><div class='card empty'>No closed trades yet.</div><div class='card foot'><b>Fill rules:</b> buy-stop fills at max(open, buy-stop) on the next session only; cancelled if it opens more than 3% above. Stops fill at the stop (or the open on a gap). 0.1% slippage each side. A day that touches both buy-stop and stop counts as a loss. Daily bars only, so results are approximate. Not investment advice.</div></div><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});var ip;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e;var b=document.getElementById('install');if(b)b.classList.add('show');});document.addEventListener('click',function(e){if(e.target&&e.target.id==='install'&&ip){ip.prompt();ip.userChoice.then(function(){e.target.classList.remove('show');ip=null;});}});</script></body></html>
+<h2><span>📈 Equity curve</span></h2><div class='card' style='padding:16px 18px'><svg viewBox='0 0 900 220' preserveAspectRatio='none' style='width:100%;height:220px;display:block'><defs><linearGradient id='eqg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='var(--green)' stop-opacity='.28'/><stop offset='1' stop-color='var(--green)' stop-opacity='0'/></linearGradient></defs><polygon points='10,210 10.0,210.0 303.3,210.0 596.7,210.0 890.0,210.0 890,210' fill='url(#eqg)'/><line x1='10' x2='890' y1='210.0' y2='210.0' stroke='var(--muted)' stroke-opacity='.5' stroke-dasharray='4 5' vector-effect='non-scaling-stroke'/><polyline points='10.0,210.0 303.3,210.0 596.7,210.0 890.0,210.0' fill='none' stroke='var(--green)' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg><div class='sub' style='display:flex;justify-content:space-between;margin-top:6px'><span>Fri 4 Dec 2026</span><span>dashed = $2,000 start</span><span>Wed 9 Dec 2026</span></div></div><h2><span>💼 Open positions</span><span class='count'>0</span></h2><div class='card empty'>No open positions.</div><h2><span>⏳ Orders for next session</span><span class='count'>0</span></h2><div class='card empty'>No pending orders.</div><h2><span>📝 Latest run · Wed 9 Dec 2026</span></h2><div class='card wrap'><table><tbody><tr><td>ℹ NOTE</td><td><b></b></td><td>Wed 9 Dec 2026</td><td>Market RED: no new orders (cash)</td></tr></tbody></table></div><h2><span>📚 Closed trades</span><span class='count'>0</span></h2><div class='card empty'>No closed trades yet.</div><h2><span>🗂 Transaction & order history</span><span class='count'>4</span></h2><div class='hist-bar card'>
+  <div class='chips'>
+    <button class='chip on' data-f='tx'>💱 Transactions <span>0</span></button>
+    <button class='chip' data-f='order'>⏳ Orders <span>0</span></button>
+    <button class='chip' data-f='skip'>↷ Skips &amp; notes <span>4</span></button>
+    <button class='chip' data-f='all'>All <span>4</span></button>
+  </div>
+  <input class='search' id='hq' placeholder='Search ticker…' oninput='hf()'>
+  <a class='pill info' href='paper-strict-history.csv' download>⬇ Download CSV</a>
+</div>
+<div class='sub' style='margin:8px 2px 12px'>Bought $0 · sold $0 · realised P&amp;L <span class=''>+0.0</span> ·
+ sessions are US trading days; "Buy-stop placed" rows are dated the close they were placed after.</div><div id='hist'><details class='card day' open><summary><b>Wed 9 Dec 2026</b><span class='row'><span class='pill '>ℹ 1 note</span></span></summary>
+<div class='wrap'><table><thead><tr><th>Event</th><th>Ticker</th><th class='num'>Shares @ price</th><th class='num'>Amount</th>
+<th class='num'>P&amp;L</th><th>Details</th></tr></thead><tbody><tr data-g='skip' data-t=''><td>ℹ Note</td><td></td><td class='num'></td><td class='num'></td><td class='num'></td><td class='why'>Market RED: no new orders (cash)</td></tr></tbody></table></div></details><details class='card day' open><summary><b>Tue 8 Dec 2026</b><span class='row'><span class='pill '>ℹ 1 note</span></span></summary>
+<div class='wrap'><table><thead><tr><th>Event</th><th>Ticker</th><th class='num'>Shares @ price</th><th class='num'>Amount</th>
+<th class='num'>P&amp;L</th><th>Details</th></tr></thead><tbody><tr data-g='skip' data-t=''><td>ℹ Note</td><td></td><td class='num'></td><td class='num'></td><td class='num'></td><td class='why'>Market RED: no new orders (cash)</td></tr></tbody></table></div></details><details class='card day' open><summary><b>Mon 7 Dec 2026</b><span class='row'><span class='pill '>ℹ 1 note</span></span></summary>
+<div class='wrap'><table><thead><tr><th>Event</th><th>Ticker</th><th class='num'>Shares @ price</th><th class='num'>Amount</th>
+<th class='num'>P&amp;L</th><th>Details</th></tr></thead><tbody><tr data-g='skip' data-t=''><td>ℹ Note</td><td></td><td class='num'></td><td class='num'></td><td class='num'></td><td class='why'>Market RED: no new orders (cash)</td></tr></tbody></table></div></details><details class='card day'><summary><b>Fri 4 Dec 2026</b><span class='row'><span class='pill '>ℹ 1 note</span></span></summary>
+<div class='wrap'><table><thead><tr><th>Event</th><th>Ticker</th><th class='num'>Shares @ price</th><th class='num'>Amount</th>
+<th class='num'>P&amp;L</th><th>Details</th></tr></thead><tbody><tr data-g='skip' data-t=''><td>ℹ Note</td><td></td><td class='num'></td><td class='num'></td><td class='num'></td><td class='why'>Market RED: no new orders (cash)</td></tr></tbody></table></div></details></div><script>
+var HF='tx';
+function hf(){var q=(document.getElementById('hq').value||'').toLowerCase();
+ document.querySelectorAll('#hist tr[data-g]').forEach(function(r){
+  var ok=(HF==='all'||r.dataset.g===HF)&&r.dataset.t.indexOf(q)>-1; r.style.display=ok?'':'none';});
+ document.querySelectorAll('#hist details.day').forEach(function(d){
+  var v=[].some.call(d.querySelectorAll('tr[data-g]'),function(r){return r.style.display!=='none'}); d.style.display=v?'':'none';});
+ var e=document.getElementById('hempty'); if(e) e.style.display=[].some.call(document.querySelectorAll('#hist details.day'),function(d){return d.style.display!=='none'})?'none':'';}
+document.querySelectorAll('.chip[data-f]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.chip[data-f]').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); HF=b.dataset.f; hf();});});
+hf();
+</script><div id='hempty' class='card empty' style='display:none'>Nothing of this kind yet. Try another filter.</div><div class='card foot'><b>Fill rules:</b> buy-stop fills at max(open, buy-stop) on the next session only; cancelled if it opens more than 3% above. Stops fill at the stop (or the open on a gap). 0.1% slippage each side. A day that touches both buy-stop and stop counts as a loss. Daily bars only, so results are approximate. Not investment advice.</div></div><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});var ip;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e;var b=document.getElementById('install');if(b)b.classList.add('show');});document.addEventListener('click',function(e){if(e.target&&e.target.id==='install'&&ip){ip.prompt();ip.userChoice.then(function(){e.target.classList.remove('show');ip=null;});}});</script></body></html>

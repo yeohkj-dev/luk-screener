@@ -176,6 +176,22 @@ tbody tr:hover td{background:var(--soft)}
 .empty{padding:22px 18px;color:var(--muted);text-align:center}
 .wrap{overflow-x:auto}
 
+/* ---------- transaction / order history */
+.hist-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px}
+.hist-bar .search{max-width:220px;padding:8px 12px;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;
+  font-size:13px;font-weight:700;cursor:pointer}
+.chip span{font-weight:800;opacity:.7;margin-left:3px}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+details.day{margin-bottom:10px;overflow:hidden}
+details.day summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px}
+details.day summary::-webkit-details-marker{display:none}
+details.day summary::before{content:'›';font-size:20px;line-height:1;color:var(--muted);transition:transform .15s;width:10px}
+details.day[open] summary::before{transform:rotate(90deg)}
+details.day[open] summary{border-bottom:1px solid var(--line)}
+td.why{white-space:normal;min-width:220px;color:var(--muted);font-size:12.5px}
+
 /* ---------- segmented control (paper books) */
 .seg{display:flex;gap:4px;padding:5px;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .seg a{flex:1;text-align:center;padding:9px 12px;border-radius:10px;font-weight:700;color:var(--muted)}

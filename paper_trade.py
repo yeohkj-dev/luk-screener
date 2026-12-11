@@ -372,6 +372,80 @@ def stats(st):
 PARTIAL_PILL = "<span class='pill ok'>partial taken</span>"
 
 
+HIST_KIND = {  # type -> (icon, label, filter group)
+    "BUY": ("🟢", "Bought", "tx"), "PARTIAL": ("🟡", "Sold part", "tx"), "SELL": ("🔴", "Sold", "tx"),
+    "ORDER": ("⏳", "Buy-stop placed", "order"), "EXPIRE": ("⌛", "Expired", "order"), "CANCEL": ("✖", "Cancelled", "order"),
+    "SKIP": ("↷", "Skipped", "skip"), "NOTE": ("ℹ", "Note", "skip"),
+}
+
+
+def history_html(book, E, tv_url, signed, nice_date, h2):
+    """Transaction & order history: every event the book ever logged, one collapsible day per session, newest first.
+    Filter chips (Transactions / Orders / Skips & notes / All) and a ticker search; CSV download (docs/paper-<book>-history.csv)."""
+    h = load_history()
+    csv_name = f"paper-{book}-history.csv"
+    h.to_csv(os.path.join(HERE, "docs", csv_name), index=False)
+    out = [h2("🗂 Transaction & order history", len(h))]
+    if h.empty:
+        out.append("<div class='card empty'>Nothing logged yet.</div>")
+        return "".join(out)
+    tx = h[h["type"].isin(["BUY", "SELL", "PARTIAL"])]
+    num = lambda v: float(v) if str(v) not in ("", "nan") else None
+    bought = sum(num(r.shares) * num(r.price) for r in tx[tx.type == "BUY"].itertuples() if num(r.shares) and num(r.price))
+    sold = sum(num(r.shares) * num(r.price) for r in tx[tx.type != "BUY"].itertuples() if num(r.shares) and num(r.price))
+    pnl = sum(num(v) or 0 for v in tx["pnl"])
+    out.append(f"""<div class='hist-bar card'>
+  <div class='chips'>
+    <button class='chip on' data-f='tx'>💱 Transactions <span>{len(tx)}</span></button>
+    <button class='chip' data-f='order'>⏳ Orders <span>{int(h['type'].isin(['ORDER', 'EXPIRE', 'CANCEL']).sum())}</span></button>
+    <button class='chip' data-f='skip'>↷ Skips &amp; notes <span>{int(h['type'].isin(['SKIP', 'NOTE']).sum())}</span></button>
+    <button class='chip' data-f='all'>All <span>{len(h)}</span></button>
+  </div>
+  <input class='search' id='hq' placeholder='Search ticker…' oninput='hf()'>
+  <a class='pill info' href='{csv_name}' download>⬇ Download CSV</a>
+</div>
+<div class='sub' style='margin:8px 2px 12px'>Bought ${bought:,.0f} · sold ${sold:,.0f} · realised P&amp;L {signed(pnl, '')} ·
+ sessions are US trading days; "Buy-stop placed" rows are dated the close they were placed after.</div>""")
+    days = []
+    for i, (day, g) in enumerate(sorted(h.groupby("session"), key=lambda x: x[0], reverse=True)):
+        rows, counts = [], {}
+        for r in g.itertuples():
+            ic, label, grp = HIST_KIND.get(r.type, ("•", r.type, "skip"))
+            counts[r.type] = counts.get(r.type, 0) + 1
+            sh, px = num(r.shares), num(r.price)
+            amt = f"${sh * px:,.2f}" if sh and px else ""
+            detail = []
+            if sh and px:
+                detail.append(f"{sh:g} @ {px:,.2f}")
+            if num(r.stop) and r.type == "ORDER":
+                detail.append(f"stop {num(r.stop):,.2f}")
+            res = (f"{signed(num(r.pnl), '')} <span class='ind'>({num(r.r):+.2f}R)</span>" if num(r.pnl) is not None else "")
+            tk = (f"<a href='{tv_url(r.ticker)}' target='_blank'><b>{E(r.ticker)}</b></a>" if r.ticker else "")
+            rows.append(f"<tr data-g='{grp}' data-t='{E(str(r.ticker).lower())}'><td>{ic} {label}</td><td>{tk}</td>"
+                        f"<td class='num'>{' · '.join(detail)}</td><td class='num'>{amt}</td><td class='num'>{res}</td>"
+                        f"<td class='why'>{E(str(r.reason))}</td></tr>")
+        chips = " ".join(f"<span class='pill {'ok' if k == 'BUY' else 'no' if k == 'SELL' else 'warn' if k == 'PARTIAL' else ''}'>"
+                         f"{HIST_KIND.get(k, ('', k))[0]} {n} {HIST_KIND.get(k, ('', k))[1].lower()}</span>"
+                         for k, n in sorted(counts.items(), key=lambda kv: list(HIST_KIND).index(kv[0]) if kv[0] in HIST_KIND else 99))
+        days.append(f"""<details class='card day'{' open' if i < 3 else ''}><summary><b>{nice_date(day)}</b><span class='row'>{chips}</span></summary>
+<div class='wrap'><table><thead><tr><th>Event</th><th>Ticker</th><th class='num'>Shares @ price</th><th class='num'>Amount</th>
+<th class='num'>P&amp;L</th><th>Details</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></details>""")
+    out.append("<div id='hist'>" + "".join(days) + "</div>")
+    out.append("""<script>
+var HF='tx';
+function hf(){var q=(document.getElementById('hq').value||'').toLowerCase();
+ document.querySelectorAll('#hist tr[data-g]').forEach(function(r){
+  var ok=(HF==='all'||r.dataset.g===HF)&&r.dataset.t.indexOf(q)>-1; r.style.display=ok?'':'none';});
+ document.querySelectorAll('#hist details.day').forEach(function(d){
+  var v=[].some.call(d.querySelectorAll('tr[data-g]'),function(r){return r.style.display!=='none'}); d.style.display=v?'':'none';});
+ var e=document.getElementById('hempty'); if(e) e.style.display=[].some.call(document.querySelectorAll('#hist details.day'),function(d){return d.style.display!=='none'})?'none':'';}
+document.querySelectorAll('.chip[data-f]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.chip[data-f]').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); HF=b.dataset.f; hf();});});
+hf();
+</script><div id='hempty' class='card empty' style='display:none'>Nothing of this kind yet. Try another filter.</div>""")
+    return "".join(out)
+
+
 def write_page(st, s, events, book):
     sys.path.insert(0, HERE)
     from html import escape as E
@@ -416,6 +490,8 @@ def write_page(st, s, events, book):
     total_days, done_days = wd(d0, d1), max(0, min(wd(d0, last), wd(d0, d1))) if last >= d0 else 0
     pct = done_days / total_days * 100 if total_days else 0
     ret = s["return_pct"] or 0
+    last_data = st["equity"][-1]["date"] if st["equity"] else cfg["start_date"]
+    updated = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%a %d %b %H:%M MYT")
     tone = "GREEN" if ret > 0 else "RED" if ret < 0 else ""
     body = [f"""<div class='seg'>{tabs}</div>
 <div class='mast {tone}'>
@@ -423,7 +499,8 @@ def write_page(st, s, events, book):
     <div class='eyebrow'>Paper trading · {E(BOOKS[book]['title'])}</div>
     <div class='big'>${s['equity']:,.2f}<small class='{'up' if ret > 0 else 'down' if ret < 0 else ''}'>{ret:+.2f}%</small>{status}</div>
     <div class='mast-advice'>{rules}</div>
-    <div class='mast-meta'><span>${cfg['start_cash']:,.0f} simulated</span><span>Risk {cfg['risk_pct']:g}% a trade</span>
+    <div class='mast-meta'><span>📅 Prices to {nice_date(last_data)}</span><span>Updated {updated}</span>
+      <span>${cfg['start_cash']:,.0f} simulated</span><span>Risk {cfg['risk_pct']:g}% a trade</span>
       <span>Max {cfg['max_positions']} positions</span><span>{'Fractional' if cfg['fractional'] else 'Whole'} shares</span><span>Not real money</span></div>
   </div>
   <div class='mast-side'>
@@ -450,12 +527,12 @@ def write_page(st, s, events, book):
             unreal = (p["last_close"] - p["entry"]) * p["shares"]
             r_now = (p["last_close"] - p["entry"]) / p["risk_per_share"]
             rows.append(f"<tr><td><a href='{tv_url(p['ticker'])}' target='_blank'><b>{E(p['ticker'])}</b></a></td>"
-                        f"<td>{E(p.get('industry', ''))}</td><td>{p['entry_date']}</td><td class='num'>{p['shares']}</td>"
+                        f"<td>{E(p.get('industry', ''))}</td><td>{nice_date(p['entry_date'])}</td><td class='num'>{len(p.get('bars_seen', []))}</td><td class='num'>{p['shares']}</td>"
                         f"<td class='num'>{p['entry']:.2f}</td><td class='num'>{p['stop']:.2f}</td>"
                         f"<td class='num'>{p['last_close']:.2f}</td><td class='num'>{signed(unreal, '')}</td>"
                         f"<td class='num'>{signed(r_now, 'R')}</td>"
                         f"<td>{PARTIAL_PILL if p.get('partial_done') else ''}</td></tr>")
-        body.append("<div class='card wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Entry date</th>"
+        body.append("<div class='card wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Bought on</th><th class='num'>Days held</th>"
                     "<th class='num'>Shares</th><th class='num'>Entry</th><th class='num'>Stop</th><th class='num'>Last</th>"
                     "<th class='num'>Unrealized $</th><th class='num'>R now</th><th></th></tr></thead><tbody>"
                     + "".join(rows) + "</tbody></table></div>")
@@ -467,21 +544,23 @@ def write_page(st, s, events, book):
     if st["pending"]:
         rows = "".join(
             f"<tr><td><a href='{tv_url(o['ticker'])}' target='_blank'><b>{E(o['ticker'])}</b></a></td><td>{E(o.get('setup', ''))}</td>"
+            f"<td>{nice_date(o['created'])}</td><td><b>{nice_date(next_session(o['created']))}</b></td>"
             f"<td class='num'>{o['buy_stop']:.2f}</td><td class='num'>{o['stop']:.2f}</td><td class='num'>{o['shares']}</td>"
             f"<td class='num'>${o['shares'] * o['buy_stop']:,.0f}</td><td class='num'>${o['risk']:,.2f}</td></tr>"
             for o in st["pending"])
-        body.append("<div class='card wrap'><table><thead><tr><th>Ticker</th><th>Setup</th><th class='num'>Buy-stop</th>"
+        body.append("<div class='card wrap'><table><thead><tr><th>Ticker</th><th>Setup</th><th>Placed after close of</th><th>Valid for session</th><th class='num'>Buy-stop</th>"
                     "<th class='num'>Stop</th><th class='num'>Shares</th><th class='num'>Cost</th><th class='num'>Risk</th>"
                     f"</tr></thead><tbody>{rows}</tbody></table></div>")
     else:
         body.append("<div class='card empty'>No pending orders.</div>")
 
     # today's events
-    body.append(h2("📝 Latest run"))
+    run_day = max((e.get("date", "") for e in events), default="")
+    body.append(h2("📝 Latest run" + (f" · {nice_date(run_day)}" if run_day else "")))
     if events:
         icon = {"BUY": "🟢", "SELL": "🔴", "PARTIAL": "🟡", "ORDER": "⏳", "CANCEL": "✖", "EXPIRE": "⌛", "SKIP": "↷", "NOTE": "ℹ"}
         items = "".join(f"<tr><td>{icon.get(e['type'], '')} {e['type']}</td><td><b>{E(e.get('ticker', ''))}</b></td>"
-                        f"<td>{e.get('date', '')}</td><td>{E(e.get('reason', ''))}"
+                        f"<td>{nice_date(e.get('date', ''))}</td><td>{E(e.get('reason', ''))}"
                         + (f" · {e['shares']} @ {e['price']}" if 'price' in e and 'shares' in e else "")
                         + (f" · P&L {signed(e['pnl'], '')} ({e['r']:+}R)" if 'pnl' in e else "") + "</td></tr>"
                         for e in events)
@@ -494,7 +573,7 @@ def write_page(st, s, events, book):
     if st["closed"]:
         rows = "".join(
             f"<tr><td><a href='{tv_url(t['ticker'])}' target='_blank'><b>{E(t['ticker'])}</b></a></td><td>{E(t.get('setup', ''))}</td>"
-            f"<td>{t['entry_date']}</td><td>{t['exit_date']}</td><td class='num'>{t['shares']}</td>"
+            f"<td>{nice_date(t['entry_date'])}</td><td>{nice_date(t['exit_date'])}</td><td class='num'>{t['shares']}</td>"
             f"<td class='num'>{t['entry']:.2f}</td><td class='num'>{t['exit']:.2f}</td>"
             f"<td class='num'>{signed(t['pnl'], '')}</td><td class='num'>{signed(t['r'], 'R')}</td><td>{E(t['reason'])}</td></tr>"
             for t in reversed(st["closed"]))
@@ -503,6 +582,8 @@ def write_page(st, s, events, book):
                     f"<th class='num'>R</th><th>Exit reason</th></tr></thead><tbody>{rows}</tbody></table></div>")
     else:
         body.append("<div class='card empty'>No closed trades yet.</div>")
+
+    body.append(history_html(book, E, tv_url, signed, nice_date, h2))
 
     body.append("<div class='card foot'><b>Fill rules:</b> buy-stop fills at max(open, buy-stop) on the next session only; "
                 f"cancelled if it opens more than {cfg['chase_limit_pct']:.0f}% above. Stops fill at the stop (or the open on a gap). "

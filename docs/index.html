@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><title>Luk screener 2026-12-10</title><link rel='manifest' href='manifest.webmanifest'><meta name='theme-color' content='#0f172a'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-title' content='Martin Screener'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><link rel='apple-touch-icon' href='icons/apple-touch-icon.png'><link rel='icon' type='image/png' href='icons/favicon-32.png'><style>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><title>Luk screener 2026-12-09</title><link rel='manifest' href='manifest.webmanifest'><meta name='theme-color' content='#0f172a'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-title' content='Martin Screener'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><link rel='apple-touch-icon' href='icons/apple-touch-icon.png'><link rel='icon' type='image/png' href='icons/favicon-32.png'><style>
 :root{
   --bg:#f2f4f9; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e4e8f1; --soft:#f1f4f9;
   --accent:#2563eb; --accent2:#7c3aed; --green:#15803d; --green-bg:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7;
@@ -176,6 +176,22 @@ tbody tr:hover td{background:var(--soft)}
 .empty{padding:22px 18px;color:var(--muted);text-align:center}
 .wrap{overflow-x:auto}
 
+/* ---------- transaction / order history */
+.hist-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px}
+.hist-bar .search{max-width:220px;padding:8px 12px;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;
+  font-size:13px;font-weight:700;cursor:pointer}
+.chip span{font-weight:800;opacity:.7;margin-left:3px}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+details.day{margin-bottom:10px;overflow:hidden}
+details.day summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px}
+details.day summary::-webkit-details-marker{display:none}
+details.day summary::before{content:'›';font-size:20px;line-height:1;color:var(--muted);transition:transform .15s;width:10px}
+details.day[open] summary::before{transform:rotate(90deg)}
+details.day[open] summary{border-bottom:1px solid var(--line)}
+td.why{white-space:normal;min-width:220px;color:var(--muted);font-size:12.5px}
+
 /* ---------- segmented control (paper books) */
 .seg{display:flex;gap:4px;padding:5px;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .seg a{flex:1;text-align:center;padding:9px 12px;border-radius:10px;font-weight:700;color:var(--muted)}
@@ -210,7 +226,7 @@ tbody tr:hover td{background:var(--soft)}
 </style></head><body><div class='nav'><span class='brand'><img src='icons/icon-192.png' alt=''>Martin Screener</span><a href='index.html' class='on'><svg viewBox='0 0 24 24'><path d='M4 19V5'/><path d='M4 19h16'/><path d='M8 15l3-4 3 2 5-6'/></svg>Close screen</a><a href='premarket.html' class=''><svg viewBox='0 0 24 24'><circle cx='12' cy='13' r='4'/><path d='M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9M3 20h18'/></svg>Pre-market</a><a href='paper.html' class=''><svg viewBox='0 0 24 24'><rect x='3' y='6' width='18' height='13' rx='2'/><path d='M3 10h18M7 15h4'/></svg>Paper trading</a><a href='archive.html' class=''><svg viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='5' rx='1'/><path d='M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4'/></svg>Archive</a><button class='install' id='install' type='button'>📲 Install app</button></div><div class='page'>
 <div class='mast RED'>
   <div>
-    <div class='eyebrow'>Close screen · Thu 10 Dec 2026</div>
+    <div class='eyebrow'>Close screen · Wed 9 Dec 2026</div>
     <div class='regime'><span class='dot'></span>Market RED</div>
     <div class='mast-advice'>Downtrend. Stay in cash; the setups below are for reference only.</div>
     <div class='mast-meta'><span>Account $2,000</span><span>Risk 1% = $20 a trade</span>
@@ -223,299 +239,299 @@ tbody tr:hover td{background:var(--soft)}
   </div>
 </div>
 <div class='kpis'>
-  <div class='card kpi has-ic'><div class='ic '><svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg></div><div><div class='l'>Stocks in trend</div><div class='v'>28</div></div></div>
+  <div class='card kpi has-ic'><div class='ic '><svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg></div><div><div class='l'>Stocks in trend</div><div class='v'>29</div></div></div>
   <div class='card kpi has-ic'><div class='ic g'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3.5'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/></svg></div><div><div class='l'>Actionable setups</div><div class='v'>13</div></div></div>
-  <div class='card kpi has-ic'><div class='ic a'><svg viewBox='0 0 24 24'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg></div><div><div class='l'>On watchlist</div><div class='v'>15</div></div></div>
+  <div class='card kpi has-ic'><div class='ic a'><svg viewBox='0 0 24 24'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg></div><div><div class='l'>On watchlist</div><div class='v'>16</div></div></div>
   <div class='card kpi has-ic'><div class='ic v'><svg viewBox='0 0 24 24'><path d='M4 18h16M4 18 3 8l5 4 4-7 4 7 5-4-1 10'/></svg></div><div><div class='l'>Leading sector</div><div class='v sm'>Technology</div></div></div>
-</div><h2><span>🎯 Actionable setups</span><span class='count'>13</span></h2><div class='note'><span>⛔</span><span>Market filter is RED: don't place these orders. Watch how they behave instead.</span></div><div class='grid'><div class='grp'><b>Technology</b><span class='pill info'>4 setups</span><span class='ind'>3 industries</span><span class='count'>avg RS +34</span></div>
+</div><h2><span>🎯 Actionable setups</span><span class='count'>13</span></h2><div class='note'><span>⛔</span><span>Market filter is RED: don't place these orders. Watch how they behave instead.</span></div><div class='grid'><div class='grp'><b>Technology</b><span class='pill info'>5 setups</span><span class='ind'>3 industries</span><span class='count'>avg RS +41</span></div>
 <div class='card setup'>
   <div class='top'>
-    <div class='tkrow'><span class='rank' title='Rank by score'>6</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=AAPL' target='_blank'>AAPL</a>
-      <div class='ind'>Consumer Electronics</div></div></div>
-    <div class='px'><div class='pxv'>348.41</div><div class='ind'>RS <span class='pos'>+20.0%</span></div></div>
+    <div class='tkrow'><span class='rank' title='Rank by score'>12</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=ANET' target='_blank'>ANET</a>
+      <div class='ind'>Computer Hardware</div></div></div>
+    <div class='px'><div class='pxv'>195.0</div><div class='ind'>RS <span class='pos'>+20.1%</span></div></div>
   </div>
-  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='row'><span class='pill info'>PULLBACK</span><span class='pill info'>UNDERCUT&amp;RECLAIM 21</span><span class='pill info'>INSIDE DAY</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:38%'></i></div>
-    <div class='range-l'><div>Stop loss<b>346.21</b></div><div>Risk<b class='risk'>−1.67%</b></div>
-      <div>Buy above<b>352.07</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$352 <span class='ind'>· 17.6%</span></div></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:76%'></i></div>
+    <div class='range-l'><div>Stop loss<b>189.82</b></div><div>Risk<b class='risk'>−3.45%</b></div>
+      <div>Buy above<b>196.61</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$393 <span class='ind'>· 19.7%</span></div></div></div>
   </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
-  <div class='mini'><div><b>-3.4%</b><span>from 52w high</span></div>
-    <div><b>-0.5%</b><span>vs 21 EMA</span></div>
-    <div><b>-3.1%</b><span>pullback</span></div></div>
-</div>
-<div class='card setup'>
-  <div class='top'>
-    <div class='tkrow'><span class='rank' title='Rank by score'>8</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=DUOL' target='_blank'>DUOL</a>
-      <div class='ind'>Software - Application</div></div></div>
-    <div class='px'><div class='pxv'>160.0</div><div class='ind'>RS <span class='pos'>+28.3%</span></div></div>
-  </div>
-  <div class='row'><span class='pill info'>PULLBACK</span></div>
-  <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:5%'></i></div>
-    <div class='range-l'><div>Stop loss<b>159.59</b></div><div>Risk<b class='risk'>−4.82%</b></div>
-      <div>Buy above<b>167.67</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$335 <span class='ind'>· 16.8%</span></div></div></div>
-  </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
-  <div class='mini'><div><b>-24.0%</b><span>from 52w high</span></div>
-    <div><b>+2.0%</b><span>vs 21 EMA</span></div>
-    <div><b>-7.8%</b><span>pullback</span></div></div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-10.3%</b><span>from 52w high</span></div>
+    <div><b>+3.7%</b><span>vs 21 EMA</span></div>
+    <div><b>-4.7%</b><span>pullback</span></div></div>
 </div>
 <div class='card setup'>
   <div class='top'>
     <div class='tkrow'><span class='rank' title='Rank by score'>2</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=OKTA' target='_blank'>OKTA</a>
-      <div class='ind'>Software - Infrastructure</div></div></div>
-    <div class='px'><div class='pxv'>202.02</div><div class='ind'>RS <span class='pos'>+51.4%</span></div></div>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=U' target='_blank'>U</a>
+      <div class='ind'>Software - Application</div></div></div>
+    <div class='px'><div class='pxv'>54.15</div><div class='ind'>RS <span class='pos'>+65.3%</span></div></div>
   </div>
-  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='row'><span class='pill info'>UNDERCUT&amp;RECLAIM 21</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:8%'></i></div>
-    <div class='range-l'><div>Stop loss<b>201.07</b></div><div>Risk<b class='risk'>−5.7%</b></div>
-      <div>Buy above<b>213.21</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$213 <span class='ind'>· 10.7%</span></div></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:95%'></i></div>
+    <div class='range-l'><div>Stop loss<b>50.1</b></div><div>Risk<b class='risk'>−7.84%</b></div>
+      <div>Buy above<b>54.36</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>4 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$217 <span class='ind'>· 10.9%</span></div></div></div>
   </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing lo)</span></div>
-  <div class='mini'><div><b>-17.5%</b><span>from 52w high</span></div>
-    <div><b>-2.1%</b><span>vs 21 EMA</span></div>
-    <div><b>-17.5%</b><span>pullback</span></div></div>
+  
+  <div class='mini'><div><b>-0.3%</b><span>from 52w high</span></div>
+    <div><b>+8.7%</b><span>vs 21 EMA</span></div>
+    <div><b>-0.3%</b><span>pullback</span></div></div>
 </div>
 <div class='card setup'>
   <div class='top'>
     <div class='tkrow'><span class='rank' title='Rank by score'>3</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=CRWD' target='_blank'>CRWD</a>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=OKTA' target='_blank'>OKTA</a>
       <div class='ind'>Software - Infrastructure</div></div></div>
-    <div class='px'><div class='pxv'>241.3</div><div class='ind'>RS <span class='pos'>+35.7%</span></div></div>
+    <div class='px'><div class='pxv'>208.56</div><div class='ind'>RS <span class='pos'>+52.5%</span></div></div>
   </div>
   <div class='row'><span class='pill info'>PULLBACK</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:10%'></i></div>
-    <div class='range-l'><div>Stop loss<b>240.27</b></div><div>Risk<b class='risk'>−3.94%</b></div>
-      <div>Buy above<b>250.12</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$250 <span class='ind'>· 12.5%</span></div></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:5%'></i></div>
+    <div class='range-l'><div>Stop loss<b>207.83</b></div><div>Risk<b class='risk'>−6.35%</b></div>
+      <div>Buy above<b>221.93</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$222 <span class='ind'>· 11.1%</span></div></div></div>
   </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
-  <div class='mini'><div><b>-15.9%</b><span>from 52w high</span></div>
-    <div><b>+0.5%</b><span>vs 21 EMA</span></div>
-    <div><b>-13.3%</b><span>pullback</span></div></div>
-</div><div class='grp'><b>Consumer Defensive</b><span class='pill info'>3 setups</span><span class='ind'>2 industries</span><span class='count'>avg RS +38</span></div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
+  <div class='mini'><div><b>-14.9%</b><span>from 52w high</span></div>
+    <div><b>+0.9%</b><span>vs 21 EMA</span></div>
+    <div><b>-14.9%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>4</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=CRWD' target='_blank'>CRWD</a>
+      <div class='ind'>Software - Infrastructure</div></div></div>
+    <div class='px'><div class='pxv'>246.37</div><div class='ind'>RS <span class='pos'>+38.5%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:17%'></i></div>
+    <div class='range-l'><div>Stop loss<b>244.85</b></div><div>Risk<b class='risk'>−3.46%</b></div>
+      <div>Buy above<b>253.62</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$254 <span class='ind'>· 12.7%</span></div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-14.2%</b><span>from 52w high</span></div>
+    <div><b>+2.6%</b><span>vs 21 EMA</span></div>
+    <div><b>-11.5%</b><span>pullback</span></div></div>
+</div>
 <div class='card setup'>
   <div class='top'>
     <div class='tkrow'><span class='rank' title='Rank by score'>7</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TGT' target='_blank'>TGT</a>
-      <div class='ind'>Discount Stores</div></div></div>
-    <div class='px'><div class='pxv'>165.64</div><div class='ind'>RS <span class='pos'>+24.8%</span></div></div>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TOST' target='_blank'>TOST</a>
+      <div class='ind'>Software - Infrastructure</div></div></div>
+    <div class='px'><div class='pxv'>35.09</div><div class='ind'>RS <span class='pos'>+30.5%</span></div></div>
   </div>
   <div class='row'><span class='pill info'>PULLBACK</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:27%'></i></div>
-    <div class='range-l'><div>Stop loss<b>164.7</b></div><div>Risk<b class='risk'>−2.06%</b></div>
-      <div>Buy above<b>168.17</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$336 <span class='ind'>· 16.8%</span></div></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:57%'></i></div>
+    <div class='range-l'><div>Stop loss<b>34.28</b></div><div>Risk<b class='risk'>−3.99%</b></div>
+      <div>Buy above<b>35.71</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>14 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$500 <span class='ind'>· 25.0%</span></div></div></div>
   </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing lo)</span></div>
-  <div class='mini'><div><b>-8.4%</b><span>from 52w high</span></div>
-    <div><b>-2.1%</b><span>vs 21 EMA</span></div>
-    <div><b>-8.4%</b><span>pullback</span></div></div>
-</div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span></div>
+  <div class='mini'><div><b>-6.3%</b><span>from 52w high</span></div>
+    <div><b>+2.5%</b><span>vs 21 EMA</span></div>
+    <div><b>-3.7%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Consumer Defensive</b><span class='pill info'>3 setups</span><span class='ind'>2 industries</span><span class='count'>avg RS +41</span></div>
 <div class='card setup na'>
   <div class='top'>
     <div class='tkrow'><span class='rank' title='Rank by score'>9</span>
       <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=COST' target='_blank'>COST</a>
       <div class='ind'>Discount Stores</div></div></div>
-    <div class='px'><div class='pxv'>1069.93</div><div class='ind'>RS <span class='pos'>+28.1%</span></div></div>
+    <div class='px'><div class='pxv'>1081.25</div><div class='ind'>RS <span class='pos'>+26.2%</span></div></div>
   </div>
   <div class='row'><span class='pill info'>PULLBACK</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:16%'></i></div>
-    <div class='range-l'><div>Stop loss<b>1067.32</b></div><div>Risk<b class='risk'>−1.54%</b></div>
-      <div>Buy above<b>1084.05</b></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:56%'></i></div>
+    <div class='range-l'><div>Stop loss<b>1073.21</b></div><div>Risk<b class='risk'>−1.33%</b></div>
+      <div>Buy above<b>1087.68</b></div></div>
     <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
   </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span></div>
+  <div class='mini'><div><b>-3.3%</b><span>from 52w high</span></div>
+    <div><b>+1.0%</b><span>vs 21 EMA</span></div>
+    <div><b>-3.3%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>10</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TGT' target='_blank'>TGT</a>
+      <div class='ind'>Discount Stores</div></div></div>
+    <div class='px'><div class='pxv'>171.77</div><div class='ind'>RS <span class='pos'>+28.0%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:41%'></i></div>
+    <div class='range-l'><div>Stop loss<b>169.64</b></div><div>Risk<b class='risk'>−2.96%</b></div>
+      <div>Buy above<b>174.8</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$350 <span class='ind'>· 17.5%</span></div></div></div>
+  </div>
   <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
-  <div class='mini'><div><b>-4.3%</b><span>from 52w high</span></div>
-    <div><b>-0.0%</b><span>vs 21 EMA</span></div>
-    <div><b>-4.3%</b><span>pullback</span></div></div>
+  <div class='mini'><div><b>-5.0%</b><span>from 52w high</span></div>
+    <div><b>+1.3%</b><span>vs 21 EMA</span></div>
+    <div><b>-5.0%</b><span>pullback</span></div></div>
 </div>
 <div class='card setup'>
   <div class='top'>
     <div class='tkrow'><span class='rank' title='Rank by score'>1</span>
       <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=ELF' target='_blank'>ELF</a>
       <div class='ind'>Household &amp; Personal Products</div></div></div>
-    <div class='px'><div class='pxv'>118.0</div><div class='ind'>RS <span class='pos'>+60.7%</span></div></div>
+    <div class='px'><div class='pxv'>122.66</div><div class='ind'>RS <span class='pos'>+68.1%</span></div></div>
   </div>
   <div class='row'><span class='pill info'>PULLBACK</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:15%'></i></div>
-    <div class='range-l'><div>Stop loss<b>117.27</b></div><div>Risk<b class='risk'>−4.08%</b></div>
-      <div>Buy above<b>122.26</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>4 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$489 <span class='ind'>· 24.5%</span></div></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:71%'></i></div>
+    <div class='range-l'><div>Stop loss<b>118.25</b></div><div>Risk<b class='risk'>−5.01%</b></div>
+      <div>Buy above<b>124.48</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>3 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$373 <span class='ind'>· 18.7%</span></div></div></div>
   </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
-  <div class='mini'><div><b>-8.0%</b><span>from 52w high</span></div>
-    <div><b>+0.9%</b><span>vs 21 EMA</span></div>
-    <div><b>-8.0%</b><span>pullback</span></div></div>
-</div><div class='grp'><b>Industrials</b><span class='pill info'>3 setups</span><span class='ind'>2 industries</span><span class='count'>avg RS +16</span></div>
-<div class='card setup'>
-  <div class='top'>
-    <div class='tkrow'><span class='rank' title='Rank by score'>11</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=RTX' target='_blank'>RTX</a>
-      <div class='ind'>Aerospace &amp; Defense</div></div></div>
-    <div class='px'><div class='pxv'>204.02</div><div class='ind'>RS <span class='pos'>+16.6%</span></div></div>
-  </div>
-  <div class='row'><span class='pill info'>INSIDE DAY</span></div>
-  <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:47%'></i></div>
-    <div class='range-l'><div>Stop loss<b>202.24</b></div><div>Risk<b class='risk'>−1.82%</b></div>
-      <div>Buy above<b>205.99</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>2 shares</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$412 <span class='ind'>· 20.6%</span></div></div></div>
-  </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span></div>
-  <div class='mini'><div><b>-9.5%</b><span>from 52w high</span></div>
-    <div><b>+1.9%</b><span>vs 21 EMA</span></div>
-    <div><b>-2.7%</b><span>pullback</span></div></div>
-</div>
-<div class='card setup'>
-  <div class='top'>
-    <div class='tkrow'><span class='rank' title='Rank by score'>13</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=GE' target='_blank'>GE</a>
-      <div class='ind'>Aerospace &amp; Defense</div></div></div>
-    <div class='px'><div class='pxv'>337.92</div><div class='ind'>RS <span class='pos'>+13.3%</span></div></div>
-  </div>
-  <div class='row'><span class='pill info'>INSIDE DAY</span></div>
-  <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:33%'></i></div>
-    <div class='range-l'><div>Stop loss<b>334.75</b></div><div>Risk<b class='risk'>−2.76%</b></div>
-      <div>Buy above<b>344.24</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$344 <span class='ind'>· 17.2%</span></div></div></div>
-  </div>
-  
-  <div class='mini'><div><b>-13.0%</b><span>from 52w high</span></div>
-    <div><b>+2.3%</b><span>vs 21 EMA</span></div>
-    <div><b>-2.6%</b><span>pullback</span></div></div>
-</div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>AVWAP(swing hi)</span></div>
+  <div class='mini'><div><b>-4.4%</b><span>from 52w high</span></div>
+    <div><b>+5.0%</b><span>vs 21 EMA</span></div>
+    <div><b>-4.4%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Healthcare</b><span class='pill info'>2 setups</span><span class='ind'>2 industries</span><span class='count'>avg RS +26</span></div>
 <div class='card setup na'>
   <div class='top'>
-    <div class='tkrow'><span class='rank' title='Rank by score'>10</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=URI' target='_blank'>URI</a>
-      <div class='ind'>Rental &amp; Leasing Services</div></div></div>
-    <div class='px'><div class='pxv'>1114.81</div><div class='ind'>RS <span class='pos'>+19.5%</span></div></div>
+    <div class='tkrow'><span class='rank' title='Rank by score'>6</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=VRTX' target='_blank'>VRTX</a>
+      <div class='ind'>Biotechnology</div></div></div>
+    <div class='px'><div class='pxv'>541.07</div><div class='ind'>RS <span class='pos'>+19.6%</span></div></div>
   </div>
-  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='row'><span class='pill info'>PULLBACK</span><span class='pill info'>UNDERCUT&amp;RECLAIM 21</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:10%'></i></div>
-    <div class='range-l'><div>Stop loss<b>1110.43</b></div><div>Risk<b class='risk'>−3.75%</b></div>
-      <div>Buy above<b>1153.7</b></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:54%'></i></div>
+    <div class='range-l'><div>Stop loss<b>531.93</b></div><div>Risk<b class='risk'>−3.08%</b></div>
+      <div>Buy above<b>548.84</b></div></div>
     <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
   </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
-  <div class='mini'><div><b>-7.1%</b><span>from 52w high</span></div>
-    <div><b>+0.7%</b><span>vs 21 EMA</span></div>
-    <div><b>-4.9%</b><span>pullback</span></div></div>
-</div><div class='grp'><b>Healthcare</b><span class='pill info'>2 setups</span><span class='ind'>1 industry</span><span class='count'>avg RS +36</span></div>
-<div class='card setup'>
-  <div class='top'>
-    <div class='tkrow'><span class='rank' title='Rank by score'>4</span>
-      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=AMGN' target='_blank'>AMGN</a>
-      <div class='ind'>Drug Manufacturers - General</div></div></div>
-    <div class='px'><div class='pxv'>472.76</div><div class='ind'>RS <span class='pos'>+39.5%</span></div></div>
-  </div>
-  <div class='row'><span class='pill info'>PULLBACK</span></div>
-  <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:22%'></i></div>
-    <div class='range-l'><div>Stop loss<b>470.51</b></div><div>Risk<b class='risk'>−2.1%</b></div>
-      <div>Buy above<b>480.58</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$481 <span class='ind'>· 24.0%</span></div></div></div>
-  </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
-  <div class='mini'><div><b>-3.2%</b><span>from 52w high</span></div>
-    <div><b>+1.0%</b><span>vs 21 EMA</span></div>
-    <div><b>-3.2%</b><span>pullback</span></div></div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-5.4%</b><span>from 52w high</span></div>
+    <div><b>+0.6%</b><span>vs 21 EMA</span></div>
+    <div><b>-5.4%</b><span>pullback</span></div></div>
 </div>
 <div class='card setup na'>
   <div class='top'>
     <div class='tkrow'><span class='rank' title='Rank by score'>5</span>
       <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=LLY' target='_blank'>LLY</a>
       <div class='ind'>Drug Manufacturers - General</div></div></div>
-    <div class='px'><div class='pxv'>1397.78</div><div class='ind'>RS <span class='pos'>+33.4%</span></div></div>
+    <div class='px'><div class='pxv'>1407.69</div><div class='ind'>RS <span class='pos'>+31.8%</span></div></div>
   </div>
   <div class='row'><span class='pill info'>PULLBACK</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:49%'></i></div>
-    <div class='range-l'><div>Stop loss<b>1380.82</b></div><div>Risk<b class='risk'>−2.42%</b></div>
-      <div>Buy above<b>1415.09</b></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:17%'></i></div>
+    <div class='range-l'><div>Stop loss<b>1402.9</b></div><div>Risk<b class='risk'>−1.92%</b></div>
+      <div>Buy above<b>1430.43</b></div></div>
     <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
   </div>
   <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span></div>
-  <div class='mini'><div><b>-5.3%</b><span>from 52w high</span></div>
-    <div><b>+0.3%</b><span>vs 21 EMA</span></div>
-    <div><b>-3.7%</b><span>pullback</span></div></div>
-</div><div class='grp'><b>Utilities</b><span class='pill info'>1 setup</span><span class='ind'>1 industry</span><span class='count'>avg RS +22</span></div>
+  <div class='mini'><div><b>-4.6%</b><span>from 52w high</span></div>
+    <div><b>+1.1%</b><span>vs 21 EMA</span></div>
+    <div><b>-3.0%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Industrials</b><span class='pill info'>2 setups</span><span class='ind'>2 industries</span><span class='count'>avg RS +14</span></div>
+<div class='card setup na'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>13</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=GE' target='_blank'>GE</a>
+      <div class='ind'>Aerospace &amp; Defense</div></div></div>
+    <div class='px'><div class='pxv'>346.12</div><div class='ind'>RS <span class='pos'>+14.5%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>UNDERCUT&amp;RECLAIM 21</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:96%'></i></div>
+    <div class='range-l'><div>Stop loss<b>323.76</b></div><div>Risk<b class='risk'>−6.74%</b></div>
+      <div>Buy above<b>347.16</b></div></div>
+    <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
+  </div>
+  
+  <div class='mini'><div><b>-10.9%</b><span>from 52w high</span></div>
+    <div><b>+5.0%</b><span>vs 21 EMA</span></div>
+    <div><b>-0.2%</b><span>pullback</span></div></div>
+</div>
+<div class='card setup na'>
+  <div class='top'>
+    <div class='tkrow'><span class='rank' title='Rank by score'>8</span>
+      <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=DE' target='_blank'>DE</a>
+      <div class='ind'>Farm &amp; Heavy Construction Machinery</div></div></div>
+    <div class='px'><div class='pxv'>663.88</div><div class='ind'>RS <span class='pos'>+13.4%</span></div></div>
+  </div>
+  <div class='row'><span class='pill info'>UNDERCUT&amp;RECLAIM 21</span></div>
+  <div class='ticket'>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:92%'></i></div>
+    <div class='range-l'><div>Stop loss<b>645.42</b></div><div>Risk<b class='risk'>−3.03%</b></div>
+      <div>Buy above<b>665.57</b></div></div>
+    <div class='plan'><div style='grid-column:1/-1'><div class='l'>Quantity</div><div class='v skip'>One share costs more than 25% of the account. Skip.</div></div></div>
+  </div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>D50</span><span class='pill'>W9</span><span class='pill'>W21</span><span class='pill'>AVWAP(swing hi)</span><span class='pill'>AVWAP(swing lo)</span></div>
+  <div class='mini'><div><b>-7.7%</b><span>from 52w high</span></div>
+    <div><b>+1.4%</b><span>vs 21 EMA</span></div>
+    <div><b>-2.2%</b><span>pullback</span></div></div>
+</div><div class='grp'><b>Utilities</b><span class='pill info'>1 setup</span><span class='ind'>1 industry</span><span class='count'>avg RS +25</span></div>
 <div class='card setup'>
   <div class='top'>
-    <div class='tkrow'><span class='rank' title='Rank by score'>12</span>
+    <div class='tkrow'><span class='rank' title='Rank by score'>11</span>
       <div><a class='tk' href='https://www.tradingview.com/chart/?symbol=TLN' target='_blank'>TLN</a>
       <div class='ind'>Utilities - Independent Power Producers</div></div></div>
-    <div class='px'><div class='pxv'>364.74</div><div class='ind'>RS <span class='pos'>+22.1%</span></div></div>
+    <div class='px'><div class='pxv'>378.56</div><div class='ind'>RS <span class='pos'>+24.7%</span></div></div>
   </div>
-  <div class='row'><span class='pill info'>PULLBACK</span></div>
+  <div class='row'><span class='pill info'>PULLBACK</span><span class='pill info'>UNDERCUT&amp;RECLAIM 21</span></div>
   <div class='ticket'>
-    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:18%'></i></div>
-    <div class='range-l'><div>Stop loss<b>362.24</b></div><div>Risk<b class='risk'>−3.6%</b></div>
-      <div>Buy above<b>375.78</b></div></div>
-    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$376 <span class='ind'>· 18.8%</span></div></div></div>
+    <div class='range-track' title='Last close between the stop and the buy trigger'><i style='left:96%'></i></div>
+    <div class='range-l'><div>Stop loss<b>361.16</b></div><div>Risk<b class='risk'>−4.75%</b></div>
+      <div>Buy above<b>379.16</b></div></div>
+    <div class='plan'><div><div class='l'>Quantity</div><div class='v'>1 share</div></div><div><div class='l'>Cost · % of account</div><div class='v'>$379 <span class='ind'>· 19.0%</span></div></div></div>
   </div>
-  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span></div>
-  <div class='mini'><div><b>-18.9%</b><span>from 52w high</span></div>
-    <div><b>-0.5%</b><span>vs 21 EMA</span></div>
-    <div><b>-9.0%</b><span>pullback</span></div></div>
-</div></div><h2><span>🏆 Sector leadership</span><span class='count'>8</span></h2><div class='card bars'><div class='bar'><div><b>Technology</b><span class='chip'>4 setups</span></div><div class='track'><div class='fill' style='width:100%'></div></div><div class='n'>11 stocks · RS +48</div></div><div class='bar'><div><b>Healthcare</b><span class='chip'>2 setups</span></div><div class='track'><div class='fill' style='width:36%'></div></div><div class='n'>4 stocks · RS +84</div></div><div class='bar'><div><b>Industrials</b><span class='chip'>3 setups</span></div><div class='track'><div class='fill' style='width:36%'></div></div><div class='n'>4 stocks · RS +19</div></div><div class='bar'><div><b>Consumer Defensive</b><span class='chip'>3 setups</span></div><div class='track'><div class='fill' style='width:27%'></div></div><div class='n'>3 stocks · RS +38</div></div><div class='bar'><div><b>Financial Services</b></div><div class='track'><div class='fill' style='width:18%'></div></div><div class='n'>2 stocks · RS +35</div></div><div class='bar'><div><b>Consumer Cyclical</b></div><div class='track'><div class='fill' style='width:18%'></div></div><div class='n'>2 stocks · RS +29</div></div><div class='bar'><div><b>Communication Services</b></div><div class='track'><div class='fill' style='width:9%'></div></div><div class='n'>1 stock · RS +35</div></div><div class='bar'><div><b>Utilities</b><span class='chip'>1 setup</span></div><div class='track'><div class='fill' style='width:9%'></div></div><div class='n'>1 stock · RS +22</div></div></div><h2><span>📋 Watchlist by sector</span><span class='count'>15</span></h2><div class='sub' style='margin-bottom:10px'>Strong trend, no entry yet. <span class='pill warn'>EXTENDED</span> = more than 8% above the daily 21 EMA, wait for a pullback.</div><input class='search' id='q' placeholder='Filter ticker, sector or industry…' oninput='flt()'><div style='height:12px'></div>
+  <div class="row"><span class="ind">Support at</span><span class='pill'>D21</span><span class='pill'>AVWAP(swing hi)</span></div>
+  <div class='mini'><div><b>-15.8%</b><span>from 52w high</span></div>
+    <div><b>+3.2%</b><span>vs 21 EMA</span></div>
+    <div><b>-5.5%</b><span>pullback</span></div></div>
+</div></div><h2><span>🏆 Sector leadership</span><span class='count'>8</span></h2><div class='card bars'><div class='bar'><div><b>Technology</b><span class='chip'>5 setups</span></div><div class='track'><div class='fill' style='width:100%'></div></div><div class='n'>10 stocks · RS +52</div></div><div class='bar'><div><b>Healthcare</b><span class='chip'>2 setups</span></div><div class='track'><div class='fill' style='width:50%'></div></div><div class='n'>5 stocks · RS +77</div></div><div class='bar'><div><b>Industrials</b><span class='chip'>2 setups</span></div><div class='track'><div class='fill' style='width:50%'></div></div><div class='n'>5 stocks · RS +18</div></div><div class='bar'><div><b>Consumer Defensive</b><span class='chip'>3 setups</span></div><div class='track'><div class='fill' style='width:30%'></div></div><div class='n'>3 stocks · RS +41</div></div><div class='bar'><div><b>Financial Services</b></div><div class='track'><div class='fill' style='width:20%'></div></div><div class='n'>2 stocks · RS +34</div></div><div class='bar'><div><b>Consumer Cyclical</b></div><div class='track'><div class='fill' style='width:20%'></div></div><div class='n'>2 stocks · RS +31</div></div><div class='bar'><div><b>Communication Services</b></div><div class='track'><div class='fill' style='width:10%'></div></div><div class='n'>1 stock · RS +33</div></div><div class='bar'><div><b>Utilities</b><span class='chip'>1 setup</span></div><div class='track'><div class='fill' style='width:10%'></div></div><div class='n'>1 stock · RS +25</div></div></div><h2><span>📋 Watchlist by sector</span><span class='count'>16</span></h2><div class='sub' style='margin-bottom:10px'>Strong trend, no entry yet. <span class='pill warn'>EXTENDED</span> = more than 8% above the daily 21 EMA, wait for a pullback.</div><input class='search' id='q' placeholder='Filter ticker, sector or industry…' oninput='flt()'><div style='height:12px'></div>
 <div class='card sector'>
-  <div class='sector-h'><b>Technology</b><span class='sub'>7 stocks · 3 industries</span></div>
+  <div class='sector-h'><b>Technology</b><span class='sub'>5 stocks · 2 industries</span></div>
   <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
   <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
   <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
-  <tbody><tr data-k='anet technology computer hardware'><td><a href='https://www.tradingview.com/chart/?symbol=ANET' target='_blank'><b>ANET</b></a></td><td>Computer Hardware</td><td><span class='pill'>WATCH</span></td><td class='num'>195.09</td><td class='num'><span class='pos'>+18.4%</span><span class='rs'><i style='width:9%'></i></span></td><td class='num'><span class='neg'>-2.3%</span></td><td class='num'><span class='neg'>-10.3%</span></td><td class='num'><span class='pos'>+3.4%</span></td><td class='num'>188.74</td><td class='num'>187.92</td><td class='num'>186.2</td></tr><tr data-k='u technology software - application'><td><a href='https://www.tradingview.com/chart/?symbol=U' target='_blank'><b>U</b></a></td><td>Software - Application</td><td><span class='pill'>WATCH</span></td><td class='num'>54.07</td><td class='num'><span class='pos'>+64.6%</span><span class='rs'><i style='width:31%'></i></span></td><td class='num'><span class='pos'>+23.0%</span></td><td class='num'><span class='neg'>-3.8%</span></td><td class='num'><span class='pos'>+7.7%</span></td><td class='num'>50.2</td><td class='num'>47.15</td><td class='num'>48.26</td></tr><tr data-k='zs technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=ZS' target='_blank'><b>ZS</b></a></td><td>Software - Infrastructure</td><td><span class='pill'>WATCH</span></td><td class='num'>269.15</td><td class='num'><span class='pos'>+93.4%</span><span class='rs'><i style='width:45%'></i></span></td><td class='num'><span class='pos'>+63.6%</span></td><td class='num'><span class='neg'>-13.1%</span></td><td class='num'><span class='pos'>+7.3%</span></td><td class='num'>250.78</td><td class='num'>229.79</td><td class='num'>236.45</td></tr><tr data-k='s technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=S' target='_blank'><b>S</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>32.44</td><td class='num'><span class='pos'>+96.3%</span><span class='rs'><i style='width:47%'></i></span></td><td class='num'><span class='pos'>+64.3%</span></td><td class='num'><span class='neg'>-5.1%</span></td><td class='num'><span class='pos'>+18.3%</span></td><td class='num'>27.43</td><td class='num'>25.19</td><td class='num'>26.5</td></tr><tr data-k='panw technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=PANW' target='_blank'><b>PANW</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>449.77</td><td class='num'><span class='pos'>+55.8%</span><span class='rs'><i style='width:27%'></i></span></td><td class='num'><span class='pos'>+36.0%</span></td><td class='num'><span class='neg'>-6.5%</span></td><td class='num'><span class='pos'>+11.3%</span></td><td class='num'>404.15</td><td class='num'>380.79</td><td class='num'>390.36</td></tr><tr data-k='net technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=NET' target='_blank'><b>NET</b></a></td><td>Software - Infrastructure</td><td><span class='pill'>WATCH</span></td><td class='num'>346.27</td><td class='num'><span class='pos'>+38.5%</span><span class='rs'><i style='width:19%'></i></span></td><td class='num'><span class='pos'>+13.0%</span></td><td class='num'><span class='neg'>-11.0%</span></td><td class='num'><span class='pos'>+4.9%</span></td><td class='num'>330.07</td><td class='num'>317.95</td><td class='num'>321.21</td></tr><tr data-k='ftnt technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=FTNT' target='_blank'><b>FTNT</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>174.43</td><td class='num'><span class='pos'>+25.0%</span><span class='rs'><i style='width:12%'></i></span></td><td class='num'><span class='pos'>+11.8%</span></td><td class='num'><span class='neg'>-11.5%</span></td><td class='num'><span class='pos'>+12.9%</span></td><td class='num'>154.51</td><td class='num'>153.53</td><td class='num'>155.59</td></tr></tbody></table></div>
+  <tbody><tr data-k='duol technology software - application'><td><a href='https://www.tradingview.com/chart/?symbol=DUOL' target='_blank'><b>DUOL</b></a></td><td>Software - Application</td><td><span class='pill'>WATCH</span></td><td class='num'>167.4</td><td class='num'><span class='pos'>+30.9%</span><span class='rs'><i style='width:13%'></i></span></td><td class='num'><span class='pos'>+15.3%</span></td><td class='num'><span class='neg'>-21.5%</span></td><td class='num'><span class='pos'>+7.0%</span></td><td class='num'>156.49</td><td class='num'>151.41</td><td class='num'>154.93</td></tr><tr data-k='zs technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=ZS' target='_blank'><b>ZS</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>275.07</td><td class='num'><span class='pos'>+96.0%</span><span class='rs'><i style='width:41%'></i></span></td><td class='num'><span class='pos'>+68.3%</span></td><td class='num'><span class='neg'>-11.1%</span></td><td class='num'><span class='pos'>+10.5%</span></td><td class='num'>248.94</td><td class='num'>228.18</td><td class='num'>237.64</td></tr><tr data-k='s technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=S' target='_blank'><b>S</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>32.11</td><td class='num'><span class='pos'>+90.9%</span><span class='rs'><i style='width:39%'></i></span></td><td class='num'><span class='pos'>+62.1%</span></td><td class='num'><span class='neg'>-6.1%</span></td><td class='num'><span class='pos'>+19.3%</span></td><td class='num'>26.92</td><td class='num'>24.89</td><td class='num'>26.44</td></tr><tr data-k='panw technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=PANW' target='_blank'><b>PANW</b></a></td><td>Software - Infrastructure</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>455.87</td><td class='num'><span class='pos'>+56.9%</span><span class='rs'><i style='width:24%'></i></span></td><td class='num'><span class='pos'>+34.7%</span></td><td class='num'><span class='neg'>-5.3%</span></td><td class='num'><span class='pos'>+14.1%</span></td><td class='num'>399.59</td><td class='num'>377.98</td><td class='num'>391.58</td></tr><tr data-k='net technology software - infrastructure'><td><a href='https://www.tradingview.com/chart/?symbol=NET' target='_blank'><b>NET</b></a></td><td>Software - Infrastructure</td><td><span class='pill'>WATCH</span></td><td class='num'>349.6</td><td class='num'><span class='pos'>+37.9%</span><span class='rs'><i style='width:16%'></i></span></td><td class='num'><span class='pos'>+12.4%</span></td><td class='num'><span class='neg'>-10.1%</span></td><td class='num'><span class='pos'>+6.4%</span></td><td class='num'>328.45</td><td class='num'>316.8</td><td class='num'>321.87</td></tr></tbody></table></div>
 </div>
 <div class='card sector'>
-  <div class='sector-h'><b>Healthcare</b><span class='sub'>2 stocks · 1 industry</span></div>
+  <div class='sector-h'><b>Healthcare</b><span class='sub'>3 stocks · 2 industries</span></div>
   <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
   <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
   <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
-  <tbody><tr data-k='mrna healthcare biotechnology'><td><a href='https://www.tradingview.com/chart/?symbol=MRNA' target='_blank'><b>MRNA</b></a></td><td>Biotechnology</td><td><span class='pill'>WATCH</span></td><td class='num'>242.24</td><td class='num'><span class='pos'>+206.0%</span><span class='rs'><i style='width:100%'></i></span></td><td class='num'><span class='pos'>+68.3%</span></td><td class='num'><span class='neg'>-13.7%</span></td><td class='num'><span class='pos'>+2.2%</span></td><td class='num'>237.11</td><td class='num'>217.94</td><td class='num'>222.16</td></tr><tr data-k='regn healthcare biotechnology'><td><a href='https://www.tradingview.com/chart/?symbol=REGN' target='_blank'><b>REGN</b></a></td><td>Biotechnology</td><td><span class='pill'>WATCH</span></td><td class='num'>1044.17</td><td class='num'><span class='pos'>+58.6%</span><span class='rs'><i style='width:28%'></i></span></td><td class='num'><span class='pos'>+33.7%</span></td><td class='num'><span class='neg'>-2.2%</span></td><td class='num'><span class='pos'>+6.2%</span></td><td class='num'>983.66</td><td class='num'>916.49</td><td class='num'>941.77</td></tr></tbody></table></div>
+  <tbody><tr data-k='mrna healthcare biotechnology'><td><a href='https://www.tradingview.com/chart/?symbol=MRNA' target='_blank'><b>MRNA</b></a></td><td>Biotechnology</td><td><span class='pill'>WATCH</span></td><td class='num'>250.36</td><td class='num'><span class='pos'>+234.5%</span><span class='rs'><i style='width:100%'></i></span></td><td class='num'><span class='pos'>+83.3%</span></td><td class='num'><span class='neg'>-10.8%</span></td><td class='num'><span class='pos'>+5.8%</span></td><td class='num'>236.6</td><td class='num'>216.95</td><td class='num'>223.78</td></tr><tr data-k='regn healthcare biotechnology'><td><a href='https://www.tradingview.com/chart/?symbol=REGN' target='_blank'><b>REGN</b></a></td><td>Biotechnology</td><td><span class='pill'>WATCH</span></td><td class='num'>1052.01</td><td class='num'><span class='pos'>+56.6%</span><span class='rs'><i style='width:24%'></i></span></td><td class='num'><span class='pos'>+32.8%</span></td><td class='num'><span class='neg'>-1.5%</span></td><td class='num'><span class='pos'>+7.6%</span></td><td class='num'>977.61</td><td class='num'>911.28</td><td class='num'>943.34</td></tr><tr data-k='amgn healthcare drug manufacturers - general'><td><a href='https://www.tradingview.com/chart/?symbol=AMGN' target='_blank'><b>AMGN</b></a></td><td>Drug Manufacturers - General</td><td><span class='pill'>WATCH</span></td><td class='num'>481.92</td><td class='num'><span class='pos'>+40.6%</span><span class='rs'><i style='width:17%'></i></span></td><td class='num'><span class='pos'>+26.7%</span></td><td class='num'><span class='neg'>-1.4%</span></td><td class='num'><span class='pos'>+3.1%</span></td><td class='num'>467.6</td><td class='num'>450.16</td><td class='num'>458.28</td></tr></tbody></table></div>
 </div>
 <div class='card sector'>
-  <div class='sector-h'><b>Industrials</b><span class='sub'>1 stocks · 1 industry</span></div>
+  <div class='sector-h'><b>Industrials</b><span class='sub'>3 stocks · 2 industries</span></div>
   <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
   <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
   <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
-  <tbody><tr data-k='lmt industrials aerospace &amp; defense'><td><a href='https://www.tradingview.com/chart/?symbol=LMT' target='_blank'><b>LMT</b></a></td><td>Aerospace &amp; Defense</td><td><span class='pill'>WATCH</span></td><td class='num'>621.55</td><td class='num'><span class='pos'>+27.3%</span><span class='rs'><i style='width:13%'></i></span></td><td class='num'><span class='pos'>+19.3%</span></td><td class='num'><span class='neg'>-8.5%</span></td><td class='num'><span class='pos'>+3.0%</span></td><td class='num'>603.41</td><td class='num'>584.99</td><td class='num'>592.11</td></tr></tbody></table></div>
+  <tbody><tr data-k='lmt industrials aerospace &amp; defense'><td><a href='https://www.tradingview.com/chart/?symbol=LMT' target='_blank'><b>LMT</b></a></td><td>Aerospace &amp; Defense</td><td><span class='pill'>WATCH</span></td><td class='num'>621.81</td><td class='num'><span class='pos'>+25.6%</span><span class='rs'><i style='width:11%'></i></span></td><td class='num'><span class='pos'>+18.0%</span></td><td class='num'><span class='neg'>-8.5%</span></td><td class='num'><span class='pos'>+3.4%</span></td><td class='num'>601.59</td><td class='num'>583.49</td><td class='num'>592.16</td></tr><tr data-k='rtx industrials aerospace &amp; defense'><td><a href='https://www.tradingview.com/chart/?symbol=RTX' target='_blank'><b>RTX</b></a></td><td>Aerospace &amp; Defense</td><td><span class='pill'>WATCH</span></td><td class='num'>205.62</td><td class='num'><span class='pos'>+16.0%</span><span class='rs'><i style='width:7%'></i></span></td><td class='num'><span class='pos'>+4.2%</span></td><td class='num'><span class='neg'>-8.8%</span></td><td class='num'><span class='pos'>+2.9%</span></td><td class='num'>199.81</td><td class='num'>197.35</td><td class='num'>198.53</td></tr><tr data-k='uri industrials rental &amp; leasing services'><td><a href='https://www.tradingview.com/chart/?symbol=URI' target='_blank'><b>URI</b></a></td><td>Rental &amp; Leasing Services</td><td><span class='pill'>WATCH</span></td><td class='num'>1168.47</td><td class='num'><span class='pos'>+22.2%</span><span class='rs'><i style='width:9%'></i></span></td><td class='num'><span class='pos'>+18.3%</span></td><td class='num'><span class='neg'>-2.6%</span></td><td class='num'><span class='pos'>+5.6%</span></td><td class='num'>1106.18</td><td class='num'>1090.43</td><td class='num'>1092.93</td></tr></tbody></table></div>
 </div>
 <div class='card sector'>
   <div class='sector-h'><b>Financial Services</b><span class='sub'>2 stocks · 1 industry</span></div>
   <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
   <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
   <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
-  <tbody><tr data-k='ma financial services credit services'><td><a href='https://www.tradingview.com/chart/?symbol=MA' target='_blank'><b>MA</b></a></td><td>Credit Services</td><td><span class='pill'>WATCH</span></td><td class='num'>667.69</td><td class='num'><span class='pos'>+35.4%</span><span class='rs'><i style='width:17%'></i></span></td><td class='num'><span class='pos'>+17.5%</span></td><td class='num'><span class='neg'>-2.1%</span></td><td class='num'><span class='pos'>+1.3%</span></td><td class='num'>659.07</td><td class='num'>636.35</td><td class='num'>643.28</td></tr><tr data-k='v financial services credit services'><td><a href='https://www.tradingview.com/chart/?symbol=V' target='_blank'><b>V</b></a></td><td>Credit Services</td><td><span class='pill'>WATCH</span></td><td class='num'>432.73</td><td class='num'><span class='pos'>+34.5%</span><span class='rs'><i style='width:17%'></i></span></td><td class='num'><span class='pos'>+17.0%</span></td><td class='num'><span class='neg'>-2.0%</span></td><td class='num'><span class='pos'>+1.7%</span></td><td class='num'>425.49</td><td class='num'>411.46</td><td class='num'>415.84</td></tr></tbody></table></div>
+  <tbody><tr data-k='ma financial services credit services'><td><a href='https://www.tradingview.com/chart/?symbol=MA' target='_blank'><b>MA</b></a></td><td>Credit Services</td><td><span class='pill'>WATCH</span></td><td class='num'>676.7</td><td class='num'><span class='pos'>+34.3%</span><span class='rs'><i style='width:15%'></i></span></td><td class='num'><span class='pos'>+19.9%</span></td><td class='num'><span class='neg'>-0.8%</span></td><td class='num'><span class='pos'>+2.8%</span></td><td class='num'>658.21</td><td class='num'>635.07</td><td class='num'>645.08</td></tr><tr data-k='v financial services credit services'><td><a href='https://www.tradingview.com/chart/?symbol=V' target='_blank'><b>V</b></a></td><td>Credit Services</td><td><span class='pill'>WATCH</span></td><td class='num'>439.72</td><td class='num'><span class='pos'>+33.5%</span><span class='rs'><i style='width:14%'></i></span></td><td class='num'><span class='pos'>+20.0%</span></td><td class='num'><span class='neg'>-0.4%</span></td><td class='num'><span class='pos'>+3.5%</span></td><td class='num'>424.76</td><td class='num'>410.59</td><td class='num'>417.24</td></tr></tbody></table></div>
 </div>
 <div class='card sector'>
   <div class='sector-h'><b>Consumer Cyclical</b><span class='sub'>2 stocks · 2 industries</span></div>
   <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
   <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
   <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
-  <tbody><tr data-k='cmg consumer cyclical restaurants'><td><a href='https://www.tradingview.com/chart/?symbol=CMG' target='_blank'><b>CMG</b></a></td><td>Restaurants</td><td><span class='pill'>WATCH</span></td><td class='num'>39.28</td><td class='num'><span class='pos'>+25.2%</span><span class='rs'><i style='width:12%'></i></span></td><td class='num'><span class='pos'>+8.5%</span></td><td class='num'><span class='neg'>-5.2%</span></td><td class='num'><span class='pos'>+5.4%</span></td><td class='num'>37.27</td><td class='num'>35.41</td><td class='num'>35.93</td></tr><tr data-k='abnb consumer cyclical travel services'><td><a href='https://www.tradingview.com/chart/?symbol=ABNB' target='_blank'><b>ABNB</b></a></td><td>Travel Services</td><td><span class='pill'>WATCH</span></td><td class='num'>186.73</td><td class='num'><span class='pos'>+32.8%</span><span class='rs'><i style='width:16%'></i></span></td><td class='num'><span class='pos'>+9.7%</span></td><td class='num'><span class='neg'>-5.6%</span></td><td class='num'><span class='pos'>+3.2%</span></td><td class='num'>181.0</td><td class='num'>176.35</td><td class='num'>178.35</td></tr></tbody></table></div>
+  <tbody><tr data-k='cmg consumer cyclical restaurants'><td><a href='https://www.tradingview.com/chart/?symbol=CMG' target='_blank'><b>CMG</b></a></td><td>Restaurants</td><td><span class='pill warn'>EXTENDED</span></td><td class='num'>40.8</td><td class='num'><span class='pos'>+28.2%</span><span class='rs'><i style='width:12%'></i></span></td><td class='num'><span class='pos'>+12.9%</span></td><td class='num'><span class='neg'>-1.5%</span></td><td class='num'><span class='pos'>+10.1%</span></td><td class='num'>37.07</td><td class='num'>35.25</td><td class='num'>36.24</td></tr><tr data-k='abnb consumer cyclical travel services'><td><a href='https://www.tradingview.com/chart/?symbol=ABNB' target='_blank'><b>ABNB</b></a></td><td>Travel Services</td><td><span class='pill'>WATCH</span></td><td class='num'>189.58</td><td class='num'><span class='pos'>+33.4%</span><span class='rs'><i style='width:14%'></i></span></td><td class='num'><span class='pos'>+13.1%</span></td><td class='num'><span class='neg'>-4.2%</span></td><td class='num'><span class='pos'>+5.1%</span></td><td class='num'>180.42</td><td class='num'>175.93</td><td class='num'>178.92</td></tr></tbody></table></div>
 </div>
 <div class='card sector'>
   <div class='sector-h'><b>Communication Services</b><span class='sub'>1 stocks · 1 industry</span></div>
   <div class='wrap'><table><thead><tr><th>Ticker</th><th>Industry</th><th>Status</th><th class='num'>Price</th>
   <th class='num'>RS vs QQQ</th><th class='num'>3M</th><th class='num'>From 52w high</th><th class='num'>vs 21 EMA</th>
   <th class='num'>21 EMA</th><th class='num'>50 EMA</th><th class='num'>Wk 9 EMA</th></tr></thead>
-  <tbody><tr data-k='spot communication services internet content &amp; information'><td><a href='https://www.tradingview.com/chart/?symbol=SPOT' target='_blank'><b>SPOT</b></a></td><td>Internet Content &amp; Information</td><td><span class='pill'>WATCH</span></td><td class='num'>635.41</td><td class='num'><span class='pos'>+34.7%</span><span class='rs'><i style='width:17%'></i></span></td><td class='num'><span class='pos'>+20.9%</span></td><td class='num'><span class='neg'>-3.4%</span></td><td class='num'><span class='pos'>+2.8%</span></td><td class='num'>618.13</td><td class='num'>588.69</td><td class='num'>598.16</td></tr></tbody></table></div>
+  <tbody><tr data-k='spot communication services internet content &amp; information'><td><a href='https://www.tradingview.com/chart/?symbol=SPOT' target='_blank'><b>SPOT</b></a></td><td>Internet Content &amp; Information</td><td><span class='pill'>WATCH</span></td><td class='num'>648.36</td><td class='num'><span class='pos'>+32.9%</span><span class='rs'><i style='width:14%'></i></span></td><td class='num'><span class='pos'>+24.3%</span></td><td class='num'><span class='neg'>-1.4%</span></td><td class='num'><span class='pos'>+5.2%</span></td><td class='num'>616.4</td><td class='num'>586.79</td><td class='num'>600.75</td></tr></tbody></table></div>
 </div>
 <div class='card foot'><b>How to use:</b> place a buy-stop at "Buy above" for the next session and cancel it if it doesn't trigger.
 Check the pre-market page first: don't chase gaps more than 3% above the buy-stop.
