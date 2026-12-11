@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-from tv_fill import fill_latest
+from tv_fill import drop_partial, fill_latest
 
 TV_FILLED = 0   # tickers whose latest bar came from TradingView (set by download())
 
@@ -113,6 +113,7 @@ def download(tickers):
             pass
     # Yahoo's daily bars can lag the latest session by hours: add that day from TradingView if it is missing
     global TV_FILLED
+    drop_partial(frames)          # never screen on a half-finished session (late or manual run during US hours)
     TV_FILLED, _ = fill_latest(frames)
     return frames
 

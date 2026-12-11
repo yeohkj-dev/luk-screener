@@ -21,7 +21,7 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1237.6218,
+ "cash": 758.7406,
  "positions": [
   {
    "id": 3,
@@ -35,13 +35,12 @@
    "risk_per_share": 3.3417,
    "shares": 8,
    "initial_shares": 8,
-   "last_bar": "2026-12-10",
+   "last_bar": "2026-12-09",
    "bars_seen": [
     "2026-12-08",
-    "2026-12-09",
-    "2026-12-10"
+    "2026-12-09"
    ],
-   "last_close": 54.060001373291016,
+   "last_close": 54.15,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -57,55 +56,14 @@
    "risk_per_share": 8.3172,
    "shares": 2,
    "initial_shares": 2,
-   "last_bar": "2026-12-10",
+   "last_bar": "2026-12-09",
    "bars_seen": [
-    "2026-12-09",
-    "2026-12-10"
+    "2026-12-09"
    ],
-   "last_close": 160.0,
+   "last_close": 167.4,
    "realized": -0.0,
    "fee_booked": false
-  }
- ],
- "pending": [
-  {
-   "id": 13,
-   "ticker": "ELF",
-   "created": "2026-12-10",
-   "buy_stop": 122.26,
-   "stop": 117.27,
-   "shares": 3,
-   "setup": "PULLBACK",
-   "sector": "Consumer Defensive",
-   "industry": "Household & Personal Products",
-   "risk": 14.97
   },
-  {
-   "id": 14,
-   "ticker": "OKTA",
-   "created": "2026-12-10",
-   "buy_stop": 213.21,
-   "stop": 201.07,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Infrastructure",
-   "risk": 12.14
-  },
-  {
-   "id": 15,
-   "ticker": "CRWD",
-   "created": "2026-12-10",
-   "buy_stop": 250.12,
-   "stop": 240.27,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Infrastructure",
-   "risk": 9.85
-  }
- ],
- "closed": [
   {
    "id": 10,
    "ticker": "TOST",
@@ -114,16 +72,46 @@
    "setup": "PULLBACK",
    "entry_date": "2026-12-09",
    "entry": 35.1751,
-   "exit_date": "2026-12-10",
-   "exit": 34.21,
-   "shares": 14,
    "stop": 34.28,
-   "pnl": -13.57,
-   "r": -1.08,
-   "reason": "Stop (gap down)",
-   "days": 2
+   "risk_per_share": 0.8951,
+   "shares": 14,
+   "initial_shares": 14,
+   "last_bar": "2026-12-09",
+   "bars_seen": [
+    "2026-12-09"
+   ],
+   "last_close": 35.09,
+   "realized": -0.0,
+   "fee_booked": false
   }
  ],
+ "pending": [
+  {
+   "id": 11,
+   "ticker": "ELF",
+   "created": "2026-12-09",
+   "buy_stop": 124.48,
+   "stop": 118.25,
+   "shares": 3,
+   "setup": "PULLBACK",
+   "sector": "Consumer Defensive",
+   "industry": "Household & Personal Products",
+   "risk": 18.69
+  },
+  {
+   "id": 12,
+   "ticker": "OKTA",
+   "created": "2026-12-09",
+   "buy_stop": 221.93,
+   "stop": 207.83,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "risk": 14.1
+  }
+ ],
+ "closed": [],
  "equity": [
   {
    "date": "2026-12-04",
@@ -148,15 +136,9 @@
    "equity": 2018.0,
    "cash": 758.74,
    "positions": 3
-  },
-  {
-   "date": "2026-12-10",
-   "equity": 1990.1,
-   "cash": 1237.62,
-   "positions": 2
   }
  ],
- "last_screen": "2026-12-10",
- "loss_streak": 1,
- "next_id": 16
+ "last_screen": "2026-12-09",
+ "loss_streak": 0,
+ "next_id": 13
 }

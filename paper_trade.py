@@ -31,7 +31,7 @@ import warnings
 import pandas as pd
 import yfinance as yf
 
-from tv_fill import fill_latest
+from tv_fill import drop_partial, fill_latest
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -97,6 +97,47 @@ def save_state(st):
     pd.DataFrame(st["equity"]).to_csv(os.path.join(PAPER, "equity.csv"), index=False)
 
 
+HISTORY_COLS = ["session", "type", "ticker", "shares", "price", "stop", "pnl", "r", "reason", "logged_utc"]
+
+
+def history_path(book_dir=None):
+    return os.path.join(book_dir or PAPER, "history.csv")
+
+
+def load_history(book_dir=None):
+    """Every event the book has ever logged (orders, fills, exits, expiries, skips, notes), oldest first."""
+    f = history_path(book_dir)
+    if not os.path.exists(f):
+        return pd.DataFrame(columns=HISTORY_COLS)
+    return pd.read_csv(f, dtype={"ticker": str, "reason": str}, keep_default_na=False)
+
+
+def append_history(events, logged_utc=None, book_dir=None):
+    """Append this run's events to history.csv (permanent order history). A re-run of the same session doesn't duplicate rows."""
+    if not events:
+        return
+    logged_utc = logged_utc or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
+    new = pd.DataFrame([{"session": e.get("date", ""), "type": e["type"], "ticker": e.get("ticker", ""),
+                         "shares": e.get("shares", ""), "price": e.get("price", ""), "stop": e.get("stop", ""),
+                         "pnl": e.get("pnl", ""), "r": e.get("r", ""), "reason": e.get("reason", ""),
+                         "logged_utc": logged_utc} for e in events], columns=HISTORY_COLS)
+    old = load_history(book_dir)
+    allh = pd.concat([old.astype(str), new.astype(str)], ignore_index=True)
+    allh = allh.drop_duplicates(subset=["session", "type", "ticker", "reason"], keep="first")
+    allh = allh.sort_values(["session", "logged_utc"], kind="stable")
+    os.makedirs(os.path.dirname(history_path(book_dir)), exist_ok=True)
+    allh.to_csv(history_path(book_dir), index=False)
+
+
+def next_session(d):
+    """Next US trading day after date string d (weekends and NYSE holidays skipped)."""
+    from tv_fill import HOLIDAYS
+    x = dt.date.fromisoformat(d) + dt.timedelta(days=1)
+    while x.weekday() >= 5 or x in HOLIDAYS:
+        x += dt.timedelta(days=1)
+    return x.isoformat()
+
+
 def qty(x, cfg):
     return round(x, 4) if cfg["fractional"] else math.floor(x)
 
@@ -114,6 +155,7 @@ def bars_for(tickers):
             raw[t] = (data[t] if len(tickers) > 1 else data).dropna(subset=["Close"]).copy()
         except Exception:
             continue
+    drop_partial(raw)     # never act on a half-finished session (late or manual run during US hours)
     fill_latest(raw)      # add the latest session from TradingView where Yahoo is behind (tv_fill.py)
     for t, df in raw.items():
         df["EMA21"] = df["Close"].ewm(span=21, adjust=False).mean()
@@ -499,6 +541,7 @@ def run_book(book, screen, summary):
                 st["equity"].append(point)
     s = stats(st)
     save_state(st)
+    append_history(events)
     with open(os.path.join(PAPER, "events.json"), "w", encoding="utf-8") as f:
         json.dump({"book": book, "title": BOOKS[book]["title"], "asof": summary["asof"], "regime": summary["regime"],
                    "events": events, "stats": s, "cash": round(st["cash"], 2), "positions": st["positions"],

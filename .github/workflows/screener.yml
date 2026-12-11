@@ -45,13 +45,13 @@ jobs:
         with:
           ref: main             # always the latest main (a Re-run would otherwise use the old commit and the push fails)
 
-      # GitHub's cron is the backup: skip if this mode already ran successfully, or is running/queued, in the last 10 hours
+      # GitHub's cron is the backup: skip if this mode already ran successfully, or is running/queued, in the last 20 hours
       - name: Skip if this mode already ran
         if: github.event_name == 'schedule'
         run: |
-          since=$(date -u -d '10 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)   # 2026-12-10 a backup cron ran 14 h late
           n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/screener.yml/runs?per_page=30&created=%3E%3D$since" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and (.display_title | endswith(\"$MODE\")) and (.conclusion == \"success\" or .status != \"completed\"))] | length")
-          if [ "${n:-0}" -gt 0 ]; then echo "$MODE already ran (or is running) in the last 10 hours; skipping this cron run."; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+          if [ "${n:-0}" -gt 0 ]; then echo "$MODE already ran (or is running) in the last 20 hours; skipping this cron run."; echo "SKIP=1" >> "$GITHUB_ENV"; fi
 
       - uses: actions/setup-python@v5
         if: env.SKIP != '1'

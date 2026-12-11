@@ -1,2 +1,1 @@
-id,ticker,sector,industry,setup,entry_date,entry,exit_date,exit,shares,stop,pnl,r,reason,days
-10,TOST,Technology,Software - Infrastructure,PULLBACK,2026-12-09,35.1751,2026-12-10,34.21,14,34.28,-13.57,-1.08,Stop (gap down),2
+

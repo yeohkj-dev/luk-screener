@@ -49,6 +49,32 @@ def session_date(now=None):
     return d
 
 
+def last_complete_session(now=None):
+    """The latest session whose 16:00 ET close has passed (during a session: the previous trading day)."""
+    d = session_date(now)
+    if d is not None:
+        return d
+    now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(ET)
+    d = now.date() - dt.timedelta(days=1)
+    while d.weekday() >= 5 or d in HOLIDAYS:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def drop_partial(frames, now=None, log=print):
+    """Remove an unfinished bar (today's session still trading). 2026-12-10: GitHub's backup cron ran the close screen
+    14 h late, 1 h into the US session; Yahoo's half-day bar was treated as the 12-10 close and the paper books acted on it."""
+    last = last_complete_session(now)
+    n = 0
+    for t, df in list(frames.items()):
+        if len(df) and df.index[-1].date() > last:
+            frames[t] = df[[d.date() <= last for d in df.index]]
+            n += 1
+    if n:
+        log(f"Dropped an unfinished session bar (after {last}) for {n} tickers: the US market is still open.")
+    return n
+
+
 def tv_symbol(t):
     return t.replace("-", ".")
 
