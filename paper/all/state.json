@@ -21,7 +21,7 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 758.7406,
+ "cash": 1555.4636,
  "positions": [
   {
    "id": 3,
@@ -35,15 +35,68 @@
    "risk_per_share": 3.3417,
    "shares": 8,
    "initial_shares": 8,
-   "last_bar": "2026-12-09",
+   "last_bar": "2026-12-10",
    "bars_seen": [
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
    ],
-   "last_close": 54.15,
+   "last_close": 52.49,
    "realized": -0.0,
    "fee_booked": false
+  }
+ ],
+ "pending": [
+  {
+   "id": 13,
+   "ticker": "MRNA",
+   "created": "2026-12-10",
+   "buy_stop": 252.55,
+   "stop": 235.03,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
+   "risk": 17.52
   },
+  {
+   "id": 14,
+   "ticker": "AMGN",
+   "created": "2026-12-10",
+   "buy_stop": 480.58,
+   "stop": 468.84,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Healthcare",
+   "industry": "Drug Manufacturers - General",
+   "risk": 11.74
+  },
+  {
+   "id": 15,
+   "ticker": "TGT",
+   "created": "2026-12-10",
+   "buy_stop": 168.17,
+   "stop": 164.22,
+   "shares": 2,
+   "setup": "PULLBACK",
+   "sector": "Consumer Defensive",
+   "industry": "Discount Stores",
+   "risk": 7.9
+  },
+  {
+   "id": 16,
+   "ticker": "RTX",
+   "created": "2026-12-10",
+   "buy_stop": 205.99,
+   "stop": 202.24,
+   "shares": 2,
+   "setup": "INSIDE DAY",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "risk": 7.5
+  }
+ ],
+ "closed": [
   {
    "id": 8,
    "ticker": "DUOL",
@@ -52,17 +105,14 @@
    "setup": "PULLBACK",
    "entry_date": "2026-12-09",
    "entry": 167.3972,
-   "stop": 159.08,
-   "risk_per_share": 8.3172,
+   "exit_date": "2026-12-10",
+   "exit": 158.92,
    "shares": 2,
-   "initial_shares": 2,
-   "last_bar": "2026-12-09",
-   "bars_seen": [
-    "2026-12-09"
-   ],
-   "last_close": 167.4,
-   "realized": -0.0,
-   "fee_booked": false
+   "stop": 159.08,
+   "pnl": -16.95,
+   "r": -1.02,
+   "reason": "Stop hit",
+   "days": 2
   },
   {
    "id": 10,
@@ -72,46 +122,16 @@
    "setup": "PULLBACK",
    "entry_date": "2026-12-09",
    "entry": 35.1751,
-   "stop": 34.28,
-   "risk_per_share": 0.8951,
+   "exit_date": "2026-12-10",
+   "exit": 34.21,
    "shares": 14,
-   "initial_shares": 14,
-   "last_bar": "2026-12-09",
-   "bars_seen": [
-    "2026-12-09"
-   ],
-   "last_close": 35.09,
-   "realized": -0.0,
-   "fee_booked": false
+   "stop": 34.28,
+   "pnl": -13.57,
+   "r": -1.08,
+   "reason": "Stop (gap down)",
+   "days": 2
   }
  ],
- "pending": [
-  {
-   "id": 11,
-   "ticker": "ELF",
-   "created": "2026-12-09",
-   "buy_stop": 124.48,
-   "stop": 118.25,
-   "shares": 3,
-   "setup": "PULLBACK",
-   "sector": "Consumer Defensive",
-   "industry": "Household & Personal Products",
-   "risk": 18.69
-  },
-  {
-   "id": 12,
-   "ticker": "OKTA",
-   "created": "2026-12-09",
-   "buy_stop": 221.93,
-   "stop": 207.83,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Infrastructure",
-   "risk": 14.1
-  }
- ],
- "closed": [],
  "equity": [
   {
    "date": "2026-12-04",
@@ -136,9 +156,15 @@
    "equity": 2018.0,
    "cash": 758.74,
    "positions": 3
+  },
+  {
+   "date": "2026-12-10",
+   "equity": 1975.38,
+   "cash": 1555.46,
+   "positions": 1
   }
  ],
- "last_screen": "2026-12-09",
- "loss_streak": 0,
- "next_id": 13
+ "last_screen": "2026-12-10",
+ "loss_streak": 2,
+ "next_id": 17
 }

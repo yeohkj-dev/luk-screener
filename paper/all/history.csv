@@ -27,3 +27,15 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-09,BUY,TOST,14,35.18,34.28,,,PULLBACK,2026-12-10 01:00
 2026-12-09,ORDER,ELF,3,124.48,118.25,,,PULLBACK · risk $18.69,2026-12-10 01:00
 2026-12-09,ORDER,OKTA,1,221.93,207.83,,,PULLBACK · risk $14.10,2026-12-10 01:00
+2026-12-10,EXPIRE,ELF,,,,,,High 122.14 never reached buy-stop 124.48,2026-12-11 01:00
+2026-12-10,EXPIRE,OKTA,,,,,,High 213.48 never reached buy-stop 221.93,2026-12-11 01:00
+2026-12-10,SELL,DUOL,2,158.92,,-16.95,-1.02,Stop hit,2026-12-11 01:00
+2026-12-10,SELL,TOST,14,34.21,,-13.57,-1.08,Stop (gap down),2026-12-11 01:00
+2026-12-10,ORDER,MRNA,1,252.55,235.03,,,PULLBACK · risk $17.52,2026-12-11 01:00
+2026-12-10,ORDER,AMGN,1,480.58,468.84,,,PULLBACK · risk $11.74,2026-12-11 01:00
+2026-12-10,SKIP,LLY,,,,,,"Too expensive for the account ($1,415.29 a share)",2026-12-11 01:00
+2026-12-10,SKIP,SPOT,,,,,,Too expensive for the account ($647.74 a share),2026-12-11 01:00
+2026-12-10,ORDER,TGT,2,168.17,164.22,,,PULLBACK · risk $7.90,2026-12-11 01:00
+2026-12-10,SKIP,COST,,,,,,"Too expensive for the account ($1,084.05 a share)",2026-12-11 01:00
+2026-12-10,SKIP,LMT,,,,,,Too expensive for the account ($625.61 a share),2026-12-11 01:00
+2026-12-10,ORDER,RTX,2,205.99,202.24,,,INSIDE DAY · risk $7.50,2026-12-11 01:00
