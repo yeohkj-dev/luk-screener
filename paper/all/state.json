@@ -21,7 +21,7 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1555.4636,
+ "cash": 806.3552,
  "positions": [
   {
    "id": 3,
@@ -35,65 +35,82 @@
    "risk_per_share": 3.3417,
    "shares": 8,
    "initial_shares": 8,
-   "last_bar": "2026-12-10",
+   "last_bar": "2026-12-11",
    "bars_seen": [
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
-   "last_close": 52.49,
+   "last_close": 52.69,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 15,
+   "ticker": "TGT",
+   "sector": "Consumer Defensive",
+   "industry": "Discount Stores",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-11",
+   "entry": 168.3382,
+   "stop": 164.22,
+   "risk_per_share": 4.1182,
+   "shares": 2,
+   "initial_shares": 2,
+   "last_bar": "2026-12-11",
+   "bars_seen": [
+    "2026-12-11"
+   ],
+   "last_close": 164.3,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 16,
+   "ticker": "RTX",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "setup": "INSIDE DAY",
+   "entry_date": "2026-12-11",
+   "entry": 206.216,
+   "stop": 202.24,
+   "risk_per_share": 3.976,
+   "shares": 2,
+   "initial_shares": 2,
+   "last_bar": "2026-12-11",
+   "bars_seen": [
+    "2026-12-11"
+   ],
+   "last_close": 206.04,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 13,
+   "id": 17,
    "ticker": "MRNA",
-   "created": "2026-12-10",
-   "buy_stop": 252.55,
-   "stop": 235.03,
+   "created": "2026-12-11",
+   "buy_stop": 245.45,
+   "stop": 232.59,
    "shares": 1,
    "setup": "PULLBACK",
    "sector": "Healthcare",
    "industry": "Biotechnology",
-   "risk": 17.52
+   "risk": 12.86
   },
   {
-   "id": 14,
-   "ticker": "AMGN",
-   "created": "2026-12-10",
-   "buy_stop": 480.58,
-   "stop": 468.84,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Healthcare",
-   "industry": "Drug Manufacturers - General",
-   "risk": 11.74
-  },
-  {
-   "id": 15,
-   "ticker": "TGT",
-   "created": "2026-12-10",
-   "buy_stop": 168.17,
-   "stop": 164.22,
+   "id": 18,
+   "ticker": "ELF",
+   "created": "2026-12-11",
+   "buy_stop": 119.37,
+   "stop": 112.15,
    "shares": 2,
-   "setup": "PULLBACK",
+   "setup": "PULLBACK, INSIDE DAY",
    "sector": "Consumer Defensive",
-   "industry": "Discount Stores",
-   "risk": 7.9
-  },
-  {
-   "id": 16,
-   "ticker": "RTX",
-   "created": "2026-12-10",
-   "buy_stop": 205.99,
-   "stop": 202.24,
-   "shares": 2,
-   "setup": "INSIDE DAY",
-   "sector": "Industrials",
-   "industry": "Aerospace & Defense",
-   "risk": 7.5
+   "industry": "Household & Personal Products",
+   "risk": 14.44
   }
  ],
  "closed": [
@@ -162,9 +179,15 @@
    "equity": 1975.38,
    "cash": 1555.46,
    "positions": 1
+  },
+  {
+   "date": "2026-12-11",
+   "equity": 1968.56,
+   "cash": 806.36,
+   "positions": 3
   }
  ],
- "last_screen": "2026-12-10",
+ "last_screen": "2026-12-11",
  "loss_streak": 2,
- "next_id": 17
+ "next_id": 19
 }
