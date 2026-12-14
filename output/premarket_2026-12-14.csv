@@ -1,0 +1,11 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+MRNA,Healthcare,Biotechnology,PULLBACK,235.11,234.01,-0.47,245.45,232.59,-4.66,WAITING,1
+ELF,Consumer Defensive,Household & Personal Products,"PULLBACK, INSIDE DAY",114.96,116.5,1.34,119.37,112.15,-2.4,WAITING,2
+LLY,Healthcare,Drug Manufacturers - General,PULLBACK,1374.86,1373.52,-0.1,1390.72,1358.28,-1.24,WAITING,0
+AMGN,Healthcare,Drug Manufacturers - General,"PULLBACK, INSIDE DAY",472.32,472.0,-0.07,479.38,468.84,-1.54,WAITING,1
+TLN,Utilities,Utilities - Independent Power Producers,"PULLBACK, UNDERCUT&RECLAIM 50",360.81,365.0,1.16,368.61,351.94,-0.98,NEAR,1
+MA,Financial Services,Credit Services,PULLBACK,661.33,663.04,0.26,667.83,655.24,-0.72,NEAR,0
+ANET,Technology,Computer Hardware,"PULLBACK, UNDERCUT&RECLAIM 21",189.56,191.07,0.8,192.19,184.22,-0.58,NEAR,2
+TGT,Consumer Defensive,Discount Stores,PULLBACK,164.3,165.05,0.46,168.72,163.91,-2.18,WAITING,2
+COST,Consumer Defensive,Discount Stores,PULLBACK,1048.88,1046.0,-0.27,1074.05,1045.92,-2.61,WAITING,0
+DUOL,Technology,Software - Application,UNDERCUT&RECLAIM 21,166.38,167.9,0.91,171.16,155.25,-1.9,WAITING,1
