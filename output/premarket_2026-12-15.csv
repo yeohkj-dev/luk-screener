@@ -1,0 +1,12 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+ZS,Technology,Software - Infrastructure,PULLBACK,253.71,256.82,1.23,270.26,252.32,-4.97,WAITING,1
+ELF,Consumer Defensive,Household & Personal Products,PULLBACK,113.06,113.0,-0.05,118.52,112.65,-4.66,WAITING,3
+REGN,Healthcare,Biotechnology,PULLBACK,1034.47,1038.0,0.34,1049.47,1022.19,-1.09,WAITING,0
+AMGN,Healthcare,Drug Manufacturers - General,UNDERCUT&RECLAIM 21,474.83,477.52,0.57,477.85,467.06,-0.07,NEAR,1
+V,Financial Services,Credit Services,INSIDE DAY,428.69,431.97,0.77,432.37,424.95,-0.09,NEAR,1
+TLN,Utilities,Utilities - Independent Power Producers,"PULLBACK, UNDERCUT&RECLAIM 21",367.98,367.98,-0.0,377.59,351.94,-2.55,WAITING,0
+MA,Financial Services,Credit Services,PULLBACK,656.65,662.1,0.83,663.94,653.7,-0.28,NEAR,0
+SPOT,Communication Services,Internet Content & Information,PULLBACK,619.63,610.0,-1.55,638.82,612.42,-4.51,INVALID,0
+CMG,Consumer Cyclical,Restaurants,PULLBACK,37.69,38.33,1.7,39.24,36.67,-2.32,WAITING,7
+DUOL,Technology,Software - Application,PULLBACK,161.4,166.71,3.29,169.07,160.83,-1.4,WAITING,2
+ANET,Technology,Computer Hardware,PULLBACK,189.23,192.9,1.94,204.25,184.22,-5.56,WAITING,0
