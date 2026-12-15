@@ -1,114 +1,127 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-11",
+ "asof": "2026-12-14",
  "regime": "RED",
  "events": [
   {
-   "type": "EXPIRE",
+   "type": "CANCEL",
    "ticker": "MRNA",
-   "date": "2026-12-11",
-   "reason": "High 245.20 never reached buy-stop 252.55"
+   "date": "2026-12-14",
+   "reason": "Opened below stop"
   },
   {
    "type": "EXPIRE",
-   "ticker": "AMGN",
-   "date": "2026-12-11",
-   "reason": "High 478.90 never reached buy-stop 480.58"
+   "ticker": "ELF",
+   "date": "2026-12-14",
+   "reason": "High 118.40 never reached buy-stop 119.37"
   },
   {
-   "type": "BUY",
+   "type": "SELL",
+   "ticker": "U",
+   "date": "2026-12-14",
+   "shares": 8,
+   "price": 49.6,
+   "reason": "Close below 21 EMA",
+   "pnl": -17.21,
+   "r": -0.64
+  },
+  {
+   "type": "SELL",
    "ticker": "TGT",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "shares": 2,
-   "price": 168.34,
-   "stop": 164.22,
-   "reason": "PULLBACK"
+   "price": 164.06,
+   "reason": "Stop hit",
+   "pnl": -8.56,
+   "r": -1.04
   },
   {
-   "type": "BUY",
-   "ticker": "RTX",
-   "date": "2026-12-11",
-   "shares": 2,
-   "price": 206.22,
-   "stop": 202.24,
-   "reason": "INSIDE DAY"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "MRNA",
-   "date": "2026-12-11",
-   "shares": 1,
-   "price": 245.45,
-   "stop": 232.59,
-   "reason": "PULLBACK \u00b7 risk $12.86"
+   "type": "SKIP",
+   "ticker": "ZS",
+   "date": "2026-12-14",
+   "reason": "Too expensive for the account ($270.26 a share)"
   },
   {
    "type": "ORDER",
    "ticker": "ELF",
-   "date": "2026-12-11",
-   "shares": 2,
-   "price": 119.37,
-   "stop": 112.15,
-   "reason": "PULLBACK, INSIDE DAY \u00b7 risk $14.44"
+   "date": "2026-12-14",
+   "shares": 1,
+   "price": 118.52,
+   "stop": 112.65,
+   "reason": "PULLBACK \u00b7 risk $5.87"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "REGN",
+   "date": "2026-12-14",
+   "reason": "Too expensive for the account ($1,049.47 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "AMGN",
+   "date": "2026-12-14",
+   "reason": "Too expensive for the account ($477.85 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "V",
+   "date": "2026-12-14",
+   "shares": 1,
+   "price": 432.37,
+   "stop": 424.95,
+   "reason": "INSIDE DAY \u00b7 risk $7.42"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "TLN",
+   "date": "2026-12-14",
+   "reason": "Too expensive for the account ($377.59 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "MA",
+   "date": "2026-12-14",
+   "reason": "Too expensive for the account ($663.94 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "SPOT",
+   "date": "2026-12-14",
+   "reason": "Too expensive for the account ($638.82 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "CMG",
+   "date": "2026-12-14",
+   "shares": 3,
+   "price": 39.24,
+   "stop": 36.67,
+   "reason": "PULLBACK \u00b7 risk $7.71"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "DUOL",
+   "date": "2026-12-14",
+   "shares": 1,
+   "price": 169.07,
+   "stop": 160.83,
+   "reason": "PULLBACK \u00b7 risk $8.24"
   }
  ],
  "stats": {
-  "equity": 1968.56,
-  "return_pct": -1.57,
-  "max_dd_pct": -2.45,
-  "trades": 2,
+  "equity": 1941.53,
+  "return_pct": -2.92,
+  "max_dd_pct": -3.79,
+  "trades": 4,
   "win_rate": 0.0,
-  "avg_r": -1.05,
-  "best_r": -1.02,
+  "avg_r": -0.94,
+  "best_r": -0.64,
   "worst_r": -1.08,
-  "realized": -30.52
+  "realized": -56.29
  },
- "cash": 806.36,
+ "cash": 1531.27,
  "positions": [
-  {
-   "id": 3,
-   "ticker": "U",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
-   "entry_date": "2026-12-08",
-   "entry": 51.7517,
-   "stop": 48.41,
-   "risk_per_share": 3.3417,
-   "shares": 8,
-   "initial_shares": 8,
-   "last_bar": "2026-12-11",
-   "bars_seen": [
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11"
-   ],
-   "last_close": 52.69,
-   "realized": -0.0,
-   "fee_booked": false
-  },
-  {
-   "id": 15,
-   "ticker": "TGT",
-   "sector": "Consumer Defensive",
-   "industry": "Discount Stores",
-   "setup": "PULLBACK",
-   "entry_date": "2026-12-11",
-   "entry": 168.3382,
-   "stop": 164.22,
-   "risk_per_share": 4.1182,
-   "shares": 2,
-   "initial_shares": 2,
-   "last_bar": "2026-12-11",
-   "bars_seen": [
-    "2026-12-11"
-   ],
-   "last_close": 164.3,
-   "realized": -0.0,
-   "fee_booked": false
-  },
   {
    "id": 16,
    "ticker": "RTX",
@@ -121,39 +134,64 @@
    "risk_per_share": 3.976,
    "shares": 2,
    "initial_shares": 2,
-   "last_bar": "2026-12-11",
+   "last_bar": "2026-12-14",
    "bars_seen": [
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
    ],
-   "last_close": 206.04,
+   "last_close": 205.13,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 17,
-   "ticker": "MRNA",
-   "created": "2026-12-11",
-   "buy_stop": 245.45,
-   "stop": 232.59,
+   "id": 19,
+   "ticker": "ELF",
+   "created": "2026-12-14",
+   "buy_stop": 118.52,
+   "stop": 112.65,
    "shares": 1,
    "setup": "PULLBACK",
-   "sector": "Healthcare",
-   "industry": "Biotechnology",
-   "risk": 12.86
-  },
-  {
-   "id": 18,
-   "ticker": "ELF",
-   "created": "2026-12-11",
-   "buy_stop": 119.37,
-   "stop": 112.15,
-   "shares": 2,
-   "setup": "PULLBACK, INSIDE DAY",
    "sector": "Consumer Defensive",
    "industry": "Household & Personal Products",
-   "risk": 14.44
+   "risk": 5.87
+  },
+  {
+   "id": 20,
+   "ticker": "V",
+   "created": "2026-12-14",
+   "buy_stop": 432.37,
+   "stop": 424.95,
+   "shares": 1,
+   "setup": "INSIDE DAY",
+   "sector": "Financial Services",
+   "industry": "Credit Services",
+   "risk": 7.42
+  },
+  {
+   "id": 21,
+   "ticker": "CMG",
+   "created": "2026-12-14",
+   "buy_stop": 39.24,
+   "stop": 36.67,
+   "shares": 3,
+   "setup": "PULLBACK",
+   "sector": "Consumer Cyclical",
+   "industry": "Restaurants",
+   "risk": 7.71
+  },
+  {
+   "id": 22,
+   "ticker": "DUOL",
+   "created": "2026-12-14",
+   "buy_stop": 169.07,
+   "stop": 160.83,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 8.24
   }
  ],
  "start_cash": 2000.0,

@@ -45,3 +45,17 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-11,BUY,RTX,2,206.22,202.24,,,INSIDE DAY,2026-12-12 01:00
 2026-12-11,ORDER,MRNA,1,245.45,232.59,,,PULLBACK · risk $12.86,2026-12-12 01:00
 2026-12-11,ORDER,ELF,2,119.37,112.15,,,"PULLBACK, INSIDE DAY · risk $14.44",2026-12-12 01:00
+2026-12-14,CANCEL,MRNA,,,,,,Opened below stop,2026-12-15 01:00
+2026-12-14,EXPIRE,ELF,,,,,,High 118.40 never reached buy-stop 119.37,2026-12-15 01:00
+2026-12-14,SELL,U,8,49.6,,-17.21,-0.64,Close below 21 EMA,2026-12-15 01:00
+2026-12-14,SELL,TGT,2,164.06,,-8.56,-1.04,Stop hit,2026-12-15 01:00
+2026-12-14,SKIP,ZS,,,,,,Too expensive for the account ($270.26 a share),2026-12-15 01:00
+2026-12-14,ORDER,ELF,1,118.52,112.65,,,PULLBACK · risk $5.87,2026-12-15 01:00
+2026-12-14,SKIP,REGN,,,,,,"Too expensive for the account ($1,049.47 a share)",2026-12-15 01:00
+2026-12-14,SKIP,AMGN,,,,,,Too expensive for the account ($477.85 a share),2026-12-15 01:00
+2026-12-14,ORDER,V,1,432.37,424.95,,,INSIDE DAY · risk $7.42,2026-12-15 01:00
+2026-12-14,SKIP,TLN,,,,,,Too expensive for the account ($377.59 a share),2026-12-15 01:00
+2026-12-14,SKIP,MA,,,,,,Too expensive for the account ($663.94 a share),2026-12-15 01:00
+2026-12-14,SKIP,SPOT,,,,,,Too expensive for the account ($638.82 a share),2026-12-15 01:00
+2026-12-14,ORDER,CMG,3,39.24,36.67,,,PULLBACK · risk $7.71,2026-12-15 01:00
+2026-12-14,ORDER,DUOL,1,169.07,160.83,,,PULLBACK · risk $8.24,2026-12-15 01:00

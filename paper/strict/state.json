@@ -61,9 +61,15 @@
    "equity": 2000.0,
    "cash": 2000.0,
    "positions": 0
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 2000.0,
+   "cash": 2000.0,
+   "positions": 0
   }
  ],
- "last_screen": "2026-12-11",
+ "last_screen": "2026-12-14",
  "loss_streak": 0,
  "next_id": 1
 }

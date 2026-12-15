@@ -21,51 +21,8 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 806.3552,
+ "cash": 1531.2692,
  "positions": [
-  {
-   "id": 3,
-   "ticker": "U",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
-   "entry_date": "2026-12-08",
-   "entry": 51.7517,
-   "stop": 48.41,
-   "risk_per_share": 3.3417,
-   "shares": 8,
-   "initial_shares": 8,
-   "last_bar": "2026-12-11",
-   "bars_seen": [
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11"
-   ],
-   "last_close": 52.69,
-   "realized": -0.0,
-   "fee_booked": false
-  },
-  {
-   "id": 15,
-   "ticker": "TGT",
-   "sector": "Consumer Defensive",
-   "industry": "Discount Stores",
-   "setup": "PULLBACK",
-   "entry_date": "2026-12-11",
-   "entry": 168.3382,
-   "stop": 164.22,
-   "risk_per_share": 4.1182,
-   "shares": 2,
-   "initial_shares": 2,
-   "last_bar": "2026-12-11",
-   "bars_seen": [
-    "2026-12-11"
-   ],
-   "last_close": 164.3,
-   "realized": -0.0,
-   "fee_booked": false
-  },
   {
    "id": 16,
    "ticker": "RTX",
@@ -78,39 +35,64 @@
    "risk_per_share": 3.976,
    "shares": 2,
    "initial_shares": 2,
-   "last_bar": "2026-12-11",
+   "last_bar": "2026-12-14",
    "bars_seen": [
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
    ],
-   "last_close": 206.04,
+   "last_close": 205.13,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 17,
-   "ticker": "MRNA",
-   "created": "2026-12-11",
-   "buy_stop": 245.45,
-   "stop": 232.59,
+   "id": 19,
+   "ticker": "ELF",
+   "created": "2026-12-14",
+   "buy_stop": 118.52,
+   "stop": 112.65,
    "shares": 1,
    "setup": "PULLBACK",
-   "sector": "Healthcare",
-   "industry": "Biotechnology",
-   "risk": 12.86
-  },
-  {
-   "id": 18,
-   "ticker": "ELF",
-   "created": "2026-12-11",
-   "buy_stop": 119.37,
-   "stop": 112.15,
-   "shares": 2,
-   "setup": "PULLBACK, INSIDE DAY",
    "sector": "Consumer Defensive",
    "industry": "Household & Personal Products",
-   "risk": 14.44
+   "risk": 5.87
+  },
+  {
+   "id": 20,
+   "ticker": "V",
+   "created": "2026-12-14",
+   "buy_stop": 432.37,
+   "stop": 424.95,
+   "shares": 1,
+   "setup": "INSIDE DAY",
+   "sector": "Financial Services",
+   "industry": "Credit Services",
+   "risk": 7.42
+  },
+  {
+   "id": 21,
+   "ticker": "CMG",
+   "created": "2026-12-14",
+   "buy_stop": 39.24,
+   "stop": 36.67,
+   "shares": 3,
+   "setup": "PULLBACK",
+   "sector": "Consumer Cyclical",
+   "industry": "Restaurants",
+   "risk": 7.71
+  },
+  {
+   "id": 22,
+   "ticker": "DUOL",
+   "created": "2026-12-14",
+   "buy_stop": 169.07,
+   "stop": 160.83,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 8.24
   }
  ],
  "closed": [
@@ -146,6 +128,40 @@
    "pnl": -13.57,
    "r": -1.08,
    "reason": "Stop (gap down)",
+   "days": 2
+  },
+  {
+   "id": 3,
+   "ticker": "U",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
+   "entry_date": "2026-12-08",
+   "entry": 51.7517,
+   "exit_date": "2026-12-14",
+   "exit": 49.6,
+   "shares": 8,
+   "stop": 48.41,
+   "pnl": -17.21,
+   "r": -0.64,
+   "reason": "Close below 21 EMA",
+   "days": 5
+  },
+  {
+   "id": 15,
+   "ticker": "TGT",
+   "sector": "Consumer Defensive",
+   "industry": "Discount Stores",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-11",
+   "entry": 168.3382,
+   "exit_date": "2026-12-14",
+   "exit": 164.06,
+   "shares": 2,
+   "stop": 164.22,
+   "pnl": -8.56,
+   "r": -1.04,
+   "reason": "Stop hit",
    "days": 2
   }
  ],
@@ -185,9 +201,15 @@
    "equity": 1968.56,
    "cash": 806.36,
    "positions": 3
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 1941.53,
+   "cash": 1531.27,
+   "positions": 1
   }
  ],
- "last_screen": "2026-12-11",
- "loss_streak": 2,
- "next_id": 19
+ "last_screen": "2026-12-14",
+ "loss_streak": 4,
+ "next_id": 23
 }

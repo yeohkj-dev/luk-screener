@@ -1,0 +1,22 @@
+Ticker,Sector,Industry,Status,Setup,Supports touched,Score,Close,RS vs QQQ %,3M %,Off 52w high %,Ext. from D21 %,Pullback %,$Vol 20d (M),Buy-stop,Stop,Stop %,Shares,Position %,Size capped,D21,D50,W9
+ZS,Technology,Software - Infrastructure,SETUP,PULLBACK,D21,74.8,253.71,68.4,30.9,-18.0,1.0,-18.0,989.2,270.26,252.32,6.64,1,13.5,,251.13,231.54,238.12
+ELF,Consumer Defensive,Household & Personal Products,SETUP,PULLBACK,"D50, W9, AVWAP(swing lo)",69.4,113.06,53.8,18.4,-11.9,-2.6,-11.9,144.2,118.52,112.65,4.95,3,17.8,,116.14,112.26,112.96
+REGN,Healthcare,Biotechnology,SETUP,PULLBACK,AVWAP(swing hi),69.2,1034.47,59.8,33.8,-3.1,4.2,-3.1,850.6,1049.47,1022.19,2.6,0,0.0,,992.39,925.5,959.82
+AMGN,Healthcare,Drug Manufacturers - General,SETUP,UNDERCUT&RECLAIM 21,"D21, AVWAP(swing hi)",56.6,474.83,43.2,27.1,-2.8,1.3,-2.8,1262.8,477.85,467.06,2.26,1,23.9,,468.95,452.75,460.05
+V,Financial Services,Credit Services,SETUP,INSIDE DAY,"D21, AVWAP(swing hi)",50.3,428.69,33.9,14.3,-2.9,0.6,-2.9,2789.5,432.37,424.95,1.72,1,21.6,yes,425.93,412.73,417.88
+TLN,Utilities,Utilities - Independent Power Producers,SETUP,"PULLBACK, UNDERCUT&RECLAIM 21","D21, D50, W9, AVWAP(swing hi)",46.8,367.98,28.5,30.4,-18.2,0.6,-8.2,344.3,377.59,351.94,6.79,0,0.0,,365.67,356.45,357.12
+MA,Financial Services,Credit Services,SETUP,PULLBACK,D21,43.9,656.65,34.6,14.7,-3.7,-0.3,-3.7,1850.8,663.94,653.7,1.54,0,0.0,yes,658.71,637.93,644.93
+SPOT,Communication Services,Internet Content & Information,SETUP,PULLBACK,D21,39.2,619.63,30.3,11.0,-5.8,0.0,-5.8,776.0,638.82,612.42,4.13,0,0.0,,619.6,591.63,602.22
+CMG,Consumer Cyclical,Restaurants,SETUP,PULLBACK,"D21, W9",35.3,37.69,23.1,8.2,-9.0,0.4,-8.1,579.7,39.24,36.67,6.54,7,13.7,,37.54,35.67,36.4
+DUOL,Technology,Software - Application,SETUP,PULLBACK,AVWAP(swing hi),31.3,161.4,25.8,4.9,-22.7,2.3,-7.0,166.9,169.07,160.83,4.87,2,16.9,,157.83,152.59,156.06
+ANET,Technology,Computer Hardware,SETUP (stop too wide),PULLBACK,"D21, D50, AVWAP(swing lo)",31.1,189.23,15.7,-1.9,-13.0,0.5,-7.5,1424.6,204.25,184.22,9.81,0,0.0,,188.33,187.78,185.92
+MRNA,Healthcare,Biotechnology,WATCH,,,177.4,227.18,181.2,58.0,-19.1,-3.6,-16.3,2040.0,238.94,226.19,5.34,1,11.9,,235.78,218.82,222.02
+U,Technology,Software - Application,WATCH,,D21,52.7,49.65,51.1,15.4,-11.7,-1.2,-11.7,462.5,54.19,49.51,8.64,4,10.8,,50.24,47.4,48.32
+PANW,Technology,Software - Infrastructure,WATCH,,,39.2,430.13,41.4,14.7,-10.6,5.3,-10.6,3849.1,452.78,424.55,6.24,0,0.0,,408.66,384.57,396.72
+LMT,Industrials,Aerospace & Defense,WATCH,,"D21, W9, AVWAP(swing hi)",37.7,610.31,27.7,15.1,-10.1,1.0,-2.9,650.3,612.77,599.41,2.18,0,0.0,yes,604.37,586.82,593.95
+ABNB,Consumer Cyclical,Travel Services,WATCH,,,30.6,185.78,31.8,10.4,-6.1,2.1,-3.0,854.5,191.01,185.38,2.95,2,19.1,yes,181.94,177.13,180.29
+RTX,Industrials,Aerospace & Defense,WATCH,,"D21, AVWAP(swing hi)",26.5,205.13,20.3,5.3,-9.1,2.0,-2.2,809.0,207.23,203.65,1.73,2,20.7,yes,201.18,198.25,199.92
+GE,Industrials,Aerospace & Defense,WATCH,,,15.4,338.4,18.0,10.4,-12.8,1.9,-3.1,1341.7,346.67,336.43,2.96,1,17.3,,332.11,326.64,329.06
+FTNT,Technology,Software - Infrastructure,WATCH,,,12.8,168.37,15.8,-2.3,-14.6,7.2,-9.7,946.2,177.91,168.0,5.57,2,17.8,,157.07,154.74,157.93
+S,Technology,Software - Infrastructure,EXTENDED,,,67.0,30.33,69.5,29.2,-11.3,8.5,-11.3,400.2,32.29,30.2,6.48,9,14.5,,27.95,25.59,27.05
+RBLX,Communication Services,Electronic Gaming & Multimedia,EXTENDED,,,49.0,70.5,58.1,40.3,-23.3,16.9,-5.2,665.0,74.44,69.89,6.12,4,14.9,,60.31,54.54,58.51
