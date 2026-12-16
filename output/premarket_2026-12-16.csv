@@ -1,0 +1,19 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+S,Technology,Software - Infrastructure,PULLBACK,,32.49,,32.07,29.64,1.32,TRIGGER,8
+ZS,Technology,Software - Infrastructure,"PULLBACK, UNDERCUT&RECLAIM 21",,264.67,,264.81,247.21,-0.05,NEAR,1
+U,Technology,Software - Application,PULLBACK,,48.35,,49.43,46.54,-2.18,WAITING,6
+AMGN,Healthcare,Drug Manufacturers - General,PULLBACK,,463.82,,476.21,462.28,-2.6,WAITING,1
+SHOP,Technology,Software - Application,UNDERCUT&RECLAIM 50,,170.02,,172.22,159.87,-1.28,WAITING,1
+SPOT,Communication Services,Internet Content & Information,PULLBACK,,607.99,,618.91,593.83,-1.76,WAITING,0
+MA,Financial Services,Credit Services,PULLBACK,,639.0,,657.51,638.44,-2.82,WAITING,0
+V,Financial Services,Credit Services,PULLBACK,,415.62,,429.42,415.46,-3.21,WAITING,1
+PLTR,Technology,Software - Infrastructure,"PULLBACK, UNDERCUT&RECLAIM 21",,179.58,,182.6,175.15,-1.65,WAITING,2
+ABNB,Consumer Cyclical,Travel Services,PULLBACK,,181.19,,188.02,179.67,-3.63,WAITING,2
+DUOL,Technology,Software - Application,PULLBACK,,159.74,,164.9,158.69,-3.13,WAITING,3
+LMT,Industrials,Aerospace & Defense,PULLBACK,,584.5,,613.7,586.04,-4.76,INVALID,0
+TLN,Utilities,Utilities - Independent Power Producers,"PULLBACK, UNDERCUT&RECLAIM 21",,372.35,,380.84,359.94,-2.23,WAITING,0
+RTX,Industrials,Aerospace & Defense,PULLBACK,,198.5,,206.68,199.01,-3.96,INVALID,2
+ANET,Technology,Computer Hardware,"PULLBACK, UNDERCUT&RECLAIM 21",,197.0,,196.46,187.16,0.27,TRIGGER,2
+CMG,Consumer Cyclical,Restaurants,"PULLBACK, INSIDE DAY",,37.01,,38.53,36.68,-3.95,WAITING,10
+GE,Industrials,Aerospace & Defense,PULLBACK,,330.3,,338.78,328.1,-2.5,WAITING,1
+NET,Technology,Software - Infrastructure,"PULLBACK, UNDERCUT&RECLAIM 21",,348.1,,350.11,310.82,-0.57,NEAR,0
