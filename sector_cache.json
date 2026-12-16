@@ -83,6 +83,10 @@
   "sector": "Technology",
   "industry": "Software - Infrastructure"
  },
+ "PLTR": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure"
+ },
  "PYPL": {
   "sector": "Financial Services",
   "industry": "Credit Services"
@@ -102,6 +106,10 @@
  "S": {
   "sector": "Technology",
   "industry": "Software - Infrastructure"
+ },
+ "SHOP": {
+  "sector": "Technology",
+  "industry": "Software - Application"
  },
  "SPOT": {
   "sector": "Communication Services",

@@ -21,78 +21,68 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1531.2692,
- "positions": [
-  {
-   "id": 16,
-   "ticker": "RTX",
-   "sector": "Industrials",
-   "industry": "Aerospace & Defense",
-   "setup": "INSIDE DAY",
-   "entry_date": "2026-12-11",
-   "entry": 206.216,
-   "stop": 202.24,
-   "risk_per_share": 3.976,
-   "shares": 2,
-   "initial_shares": 2,
-   "last_bar": "2026-12-14",
-   "bars_seen": [
-    "2026-12-11",
-    "2026-12-14"
-   ],
-   "last_close": 205.13,
-   "realized": -0.0,
-   "fee_booked": false
-  }
- ],
+ "cash": 1935.3447999999999,
+ "positions": [],
  "pending": [
   {
-   "id": 19,
-   "ticker": "ELF",
-   "created": "2026-12-14",
-   "buy_stop": 118.52,
-   "stop": 112.65,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Consumer Defensive",
-   "industry": "Household & Personal Products",
-   "risk": 5.87
-  },
-  {
-   "id": 20,
-   "ticker": "V",
-   "created": "2026-12-14",
-   "buy_stop": 432.37,
-   "stop": 424.95,
-   "shares": 1,
-   "setup": "INSIDE DAY",
-   "sector": "Financial Services",
-   "industry": "Credit Services",
-   "risk": 7.42
-  },
-  {
-   "id": 21,
-   "ticker": "CMG",
-   "created": "2026-12-14",
-   "buy_stop": 39.24,
-   "stop": 36.67,
+   "id": 23,
+   "ticker": "S",
+   "created": "2026-12-15",
+   "buy_stop": 32.07,
+   "stop": 29.64,
    "shares": 3,
    "setup": "PULLBACK",
-   "sector": "Consumer Cyclical",
-   "industry": "Restaurants",
-   "risk": 7.71
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "risk": 7.29
   },
   {
-   "id": 22,
+   "id": 24,
+   "ticker": "U",
+   "created": "2026-12-15",
+   "buy_stop": 49.43,
+   "stop": 46.54,
+   "shares": 3,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 8.67
+  },
+  {
+   "id": 25,
+   "ticker": "PLTR",
+   "created": "2026-12-15",
+   "buy_stop": 182.6,
+   "stop": 175.15,
+   "shares": 1,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "risk": 7.45
+  },
+  {
+   "id": 26,
+   "ticker": "ABNB",
+   "created": "2026-12-15",
+   "buy_stop": 188.02,
+   "stop": 179.67,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "risk": 8.35
+  },
+  {
+   "id": 27,
    "ticker": "DUOL",
-   "created": "2026-12-14",
-   "buy_stop": 169.07,
-   "stop": 160.83,
+   "created": "2026-12-15",
+   "buy_stop": 164.9,
+   "stop": 158.69,
    "shares": 1,
    "setup": "PULLBACK",
    "sector": "Technology",
    "industry": "Software - Application",
-   "risk": 8.24
+   "risk": 6.21
   }
  ],
  "closed": [
@@ -163,6 +153,23 @@
    "r": -1.04,
    "reason": "Stop hit",
    "days": 2
+  },
+  {
+   "id": 16,
+   "ticker": "RTX",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "setup": "INSIDE DAY",
+   "entry_date": "2026-12-11",
+   "entry": 206.216,
+   "exit_date": "2026-12-15",
+   "exit": 202.04,
+   "shares": 2,
+   "stop": 202.24,
+   "pnl": -8.36,
+   "r": -1.05,
+   "reason": "Stop hit",
+   "days": 3
   }
  ],
  "equity": [
@@ -207,9 +214,15 @@
    "equity": 1941.53,
    "cash": 1531.27,
    "positions": 1
+  },
+  {
+   "date": "2026-12-15",
+   "equity": 1935.34,
+   "cash": 1935.34,
+   "positions": 0
   }
  ],
- "last_screen": "2026-12-14",
- "loss_streak": 4,
- "next_id": 23
+ "last_screen": "2026-12-15",
+ "loss_streak": 5,
+ "next_id": 28
 }

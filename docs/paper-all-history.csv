@@ -59,3 +59,19 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-14,SKIP,SPOT,,,,,,Too expensive for the account ($638.82 a share),2026-12-15 01:00
 2026-12-14,ORDER,CMG,3,39.24,36.67,,,PULLBACK · risk $7.71,2026-12-15 01:00
 2026-12-14,ORDER,DUOL,1,169.07,160.83,,,PULLBACK · risk $8.24,2026-12-15 01:00
+2026-12-15,EXPIRE,ELF,,,,,,High 114.70 never reached buy-stop 118.52,2026-12-16 01:00
+2026-12-15,EXPIRE,V,,,,,,High 428.99 never reached buy-stop 432.37,2026-12-16 01:00
+2026-12-15,EXPIRE,CMG,,,,,,High 38.49 never reached buy-stop 39.24,2026-12-16 01:00
+2026-12-15,EXPIRE,DUOL,,,,,,High 164.74 never reached buy-stop 169.07,2026-12-16 01:00
+2026-12-15,SELL,RTX,2,202.04,,-8.36,-1.05,Stop hit,2026-12-16 01:00
+2026-12-15,ORDER,S,3,32.07,29.64,,,PULLBACK · risk $7.29,2026-12-16 01:00
+2026-12-15,SKIP,ZS,,,,,,Too expensive for the account ($264.81 a share),2026-12-16 01:00
+2026-12-15,ORDER,U,3,49.43,46.54,,,PULLBACK · risk $8.67,2026-12-16 01:00
+2026-12-15,SKIP,AMGN,,,,,,Too expensive for the account ($476.21 a share),2026-12-16 01:00
+2026-12-15,SKIP,SHOP,,,,,,Too expensive for the account ($172.22 a share),2026-12-16 01:00
+2026-12-15,SKIP,SPOT,,,,,,Too expensive for the account ($618.91 a share),2026-12-16 01:00
+2026-12-15,SKIP,MA,,,,,,Too expensive for the account ($657.51 a share),2026-12-16 01:00
+2026-12-15,SKIP,V,,,,,,Too expensive for the account ($429.42 a share),2026-12-16 01:00
+2026-12-15,ORDER,PLTR,1,182.6,175.15,,,"PULLBACK, UNDERCUT&RECLAIM 21 · risk $7.45",2026-12-16 01:00
+2026-12-15,ORDER,ABNB,1,188.02,179.67,,,PULLBACK · risk $8.35,2026-12-16 01:00
+2026-12-15,ORDER,DUOL,1,164.9,158.69,,,PULLBACK · risk $6.21,2026-12-16 01:00
