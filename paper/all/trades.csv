@@ -4,3 +4,5 @@ id,ticker,sector,industry,setup,entry_date,entry,exit_date,exit,shares,stop,pnl,
 3,U,Technology,Software - Application,"PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",2026-12-08,51.7517,2026-12-14,49.6,8,48.41,-17.21,-0.64,Close below 21 EMA,5
 15,TGT,Consumer Defensive,Discount Stores,PULLBACK,2026-12-11,168.3382,2026-12-14,164.06,2,164.22,-8.56,-1.04,Stop hit,2
 16,RTX,Industrials,Aerospace & Defense,INSIDE DAY,2026-12-11,206.216,2026-12-15,202.04,2,202.24,-8.36,-1.05,Stop hit,3
+24,U,Technology,Software - Application,PULLBACK,2026-12-16,49.4794,2026-12-16,46.49,3,46.54,-8.96,-1.02,Stop hit on entry day,1
+27,DUOL,Technology,Software - Application,PULLBACK,2026-12-16,165.0649,2026-12-16,158.53,1,158.69,-6.53,-1.02,Stop hit on entry day,1

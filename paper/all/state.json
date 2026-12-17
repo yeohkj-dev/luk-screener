@@ -21,68 +21,61 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1935.3447999999999,
- "positions": [],
- "pending": [
+ "cash": 1640.0439999999994,
+ "positions": [
   {
    "id": 23,
    "ticker": "S",
-   "created": "2026-12-15",
-   "buy_stop": 32.07,
-   "stop": 29.64,
-   "shares": 3,
-   "setup": "PULLBACK",
    "sector": "Technology",
    "industry": "Software - Infrastructure",
-   "risk": 7.29
-  },
-  {
-   "id": 24,
-   "ticker": "U",
-   "created": "2026-12-15",
-   "buy_stop": 49.43,
-   "stop": 46.54,
-   "shares": 3,
    "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "risk": 8.67
+   "entry_date": "2026-12-16",
+   "entry": 32.3423,
+   "stop": 29.64,
+   "risk_per_share": 2.7023,
+   "shares": 3,
+   "initial_shares": 3,
+   "last_bar": "2026-12-16",
+   "bars_seen": [
+    "2026-12-16"
+   ],
+   "last_close": 31.85,
+   "realized": -0.0,
+   "fee_booked": false
   },
   {
    "id": 25,
    "ticker": "PLTR",
-   "created": "2026-12-15",
-   "buy_stop": 182.6,
-   "stop": 175.15,
-   "shares": 1,
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
    "sector": "Technology",
    "industry": "Software - Infrastructure",
-   "risk": 7.45
-  },
-  {
-   "id": 26,
-   "ticker": "ABNB",
-   "created": "2026-12-15",
-   "buy_stop": 188.02,
-   "stop": 179.67,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "entry_date": "2026-12-16",
+   "entry": 182.7826,
+   "stop": 175.15,
+   "risk_per_share": 7.6326,
    "shares": 1,
-   "setup": "PULLBACK",
+   "initial_shares": 1,
+   "last_bar": "2026-12-16",
+   "bars_seen": [
+    "2026-12-16"
+   ],
+   "last_close": 182.96,
+   "realized": -0.0,
+   "fee_booked": false
+  }
+ ],
+ "pending": [
+  {
+   "id": 28,
+   "ticker": "ABNB",
+   "created": "2026-12-16",
+   "buy_stop": 184.16,
+   "stop": 177.61,
+   "shares": 1,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
    "sector": "Consumer Cyclical",
    "industry": "Travel Services",
-   "risk": 8.35
-  },
-  {
-   "id": 27,
-   "ticker": "DUOL",
-   "created": "2026-12-15",
-   "buy_stop": 164.9,
-   "stop": 158.69,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "risk": 6.21
+   "risk": 6.55
   }
  ],
  "closed": [
@@ -170,6 +163,40 @@
    "r": -1.05,
    "reason": "Stop hit",
    "days": 3
+  },
+  {
+   "id": 24,
+   "ticker": "U",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-16",
+   "entry": 49.4794,
+   "exit_date": "2026-12-16",
+   "exit": 46.49,
+   "shares": 3,
+   "stop": 46.54,
+   "pnl": -8.96,
+   "r": -1.02,
+   "reason": "Stop hit on entry day",
+   "days": 1
+  },
+  {
+   "id": 27,
+   "ticker": "DUOL",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-16",
+   "entry": 165.0649,
+   "exit_date": "2026-12-16",
+   "exit": 158.53,
+   "shares": 1,
+   "stop": 158.69,
+   "pnl": -6.53,
+   "r": -1.02,
+   "reason": "Stop hit on entry day",
+   "days": 1
   }
  ],
  "equity": [
@@ -220,9 +247,15 @@
    "equity": 1935.34,
    "cash": 1935.34,
    "positions": 0
+  },
+  {
+   "date": "2026-12-16",
+   "equity": 1918.55,
+   "cash": 1640.04,
+   "positions": 2
   }
  ],
- "last_screen": "2026-12-15",
- "loss_streak": 5,
- "next_id": 28
+ "last_screen": "2026-12-16",
+ "loss_streak": 7,
+ "next_id": 29
 }

@@ -67,6 +67,14 @@
   "sector": "Financial Services",
   "industry": "Credit Services"
  },
+ "META": {
+  "sector": "Communication Services",
+  "industry": "Internet Content & Information"
+ },
+ "MPWR": {
+  "sector": "Technology",
+  "industry": "Semiconductors"
+ },
  "MRNA": {
   "sector": "Healthcare",
   "industry": "Biotechnology"
