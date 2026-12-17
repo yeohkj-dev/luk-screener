@@ -1,0 +1,14 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+ZS,Technology,Software - Infrastructure,"PULLBACK, UNDERCUT&RECLAIM 21",262.15,270.25,3.09,266.17,247.21,1.53,TRIGGER,1
+REGN,Healthcare,Biotechnology,PULLBACK,1022.52,1023.0,0.05,1033.03,995.48,-0.97,NEAR,0
+AMGN,Healthcare,Drug Manufacturers - General,PULLBACK,466.91,466.05,-0.18,472.3,458.52,-1.32,WAITING,1
+DUOL,Technology,Software - Application,"PULLBACK, UNDERCUT&RECLAIM 21",164.4,168.0,2.19,165.26,154.31,1.66,TRIGGER,1
+SPOT,Communication Services,Internet Content & Information,"PULLBACK, INSIDE DAY",612.5,605.48,-1.15,615.2,593.83,-1.58,WAITING,0
+ABNB,Consumer Cyclical,Travel Services,"PULLBACK, UNDERCUT&RECLAIM 21",182.21,182.65,0.24,184.16,177.61,-0.82,NEAR,2
+PLTR,Technology,Software - Infrastructure,"PULLBACK, UNDERCUT&RECLAIM 21",182.96,187.1,2.26,184.22,175.15,1.56,TRIGGER,2
+TLN,Utilities,Utilities - Independent Power Producers,"PULLBACK, UNDERCUT&RECLAIM 21",375.3,375.3,0.0,380.73,363.64,-1.43,WAITING,1
+S,Technology,Software - Infrastructure,PULLBACK,31.85,32.7,2.67,32.66,29.64,0.12,TRIGGER,6
+PANW,Technology,Software - Infrastructure,PULLBACK,455.27,465.51,2.25,459.72,419.65,1.26,TRIGGER,0
+NET,Technology,Software - Infrastructure,"PULLBACK, UNDERCUT&RECLAIM 21",348.51,357.66,2.63,357.86,312.74,-0.06,NEAR,0
+MPWR,Technology,Semiconductors,"PULLBACK, UNDERCUT&RECLAIM 21",1382.66,1440.0,4.15,1403.58,1277.32,2.59,TRIGGER,0
+ANET,Technology,Computer Hardware,UNDERCUT&RECLAIM 21,204.11,210.01,2.89,206.43,187.16,1.73,TRIGGER,1
