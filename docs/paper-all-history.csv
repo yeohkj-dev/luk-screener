@@ -89,3 +89,13 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-16,SKIP,SPOT,,,,,,Too expensive for the account ($615.20 a share),2026-12-17 01:00
 2026-12-16,ORDER,ABNB,1,184.16,177.61,,,"PULLBACK, UNDERCUT&RECLAIM 21 · risk $6.55",2026-12-17 01:00
 2026-12-16,SKIP,TLN,,,,,,Too expensive for the account ($380.73 a share),2026-12-17 01:00
+2026-12-17,EXPIRE,ABNB,,,,,,High 183.86 never reached buy-stop 184.16,2026-12-18 01:00
+2026-12-17,SKIP,ZS,,,,,,Too expensive for the account ($270.90 a share),2026-12-18 01:00
+2026-12-17,SKIP,REGN,,,,,,"Too expensive for the account ($1,038.89 a share)",2026-12-18 01:00
+2026-12-17,SKIP,PANW,,,,,,Too expensive for the account ($467.36 a share),2026-12-18 01:00
+2026-12-17,ORDER,RBLX,2,72.95,68.2,,,PULLBACK · risk $9.50,2026-12-18 01:00
+2026-12-17,SKIP,AMGN,,,,,,Too expensive for the account ($474.86 a share),2026-12-18 01:00
+2026-12-17,SKIP,SHOP,,,,,,Too expensive for the account ($167.68 a share),2026-12-18 01:00
+2026-12-17,SKIP,NET,,,,,,Too expensive for the account ($367.25 a share),2026-12-18 01:00
+2026-12-17,ORDER,ABNB,1,184.04,177.61,,,"PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY · risk $6.43",2026-12-18 01:00
+2026-12-17,SKIP,GE,,,,,,Too expensive for the account ($332.93 a share),2026-12-18 01:00

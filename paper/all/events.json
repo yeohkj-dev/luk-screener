@@ -1,120 +1,79 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-16",
+ "asof": "2026-12-17",
  "regime": "RED",
  "events": [
   {
-   "type": "BUY",
-   "ticker": "S",
-   "date": "2026-12-16",
-   "shares": 3,
-   "price": 32.34,
-   "stop": 29.64,
-   "reason": "PULLBACK"
-  },
-  {
-   "type": "BUY",
-   "ticker": "U",
-   "date": "2026-12-16",
-   "shares": 3,
-   "price": 49.48,
-   "stop": 46.54,
-   "reason": "PULLBACK"
-  },
-  {
-   "type": "SELL",
-   "ticker": "U",
-   "date": "2026-12-16",
-   "shares": 3,
-   "price": 46.49,
-   "reason": "Stop hit on entry day",
-   "pnl": -8.96,
-   "r": -1.02
-  },
-  {
-   "type": "BUY",
-   "ticker": "PLTR",
-   "date": "2026-12-16",
-   "shares": 1,
-   "price": 182.78,
-   "stop": 175.15,
-   "reason": "PULLBACK, UNDERCUT&RECLAIM 21"
-  },
-  {
-   "type": "CANCEL",
+   "type": "EXPIRE",
    "ticker": "ABNB",
-   "date": "2026-12-16",
-   "reason": "Opened below stop"
-  },
-  {
-   "type": "BUY",
-   "ticker": "DUOL",
-   "date": "2026-12-16",
-   "shares": 1,
-   "price": 165.06,
-   "stop": 158.69,
-   "reason": "PULLBACK"
-  },
-  {
-   "type": "SELL",
-   "ticker": "DUOL",
-   "date": "2026-12-16",
-   "shares": 1,
-   "price": 158.53,
-   "reason": "Stop hit on entry day",
-   "pnl": -6.53,
-   "r": -1.02
+   "date": "2026-12-17",
+   "reason": "High 183.86 never reached buy-stop 184.16"
   },
   {
    "type": "SKIP",
    "ticker": "ZS",
-   "date": "2026-12-16",
-   "reason": "Too expensive for the account ($266.17 a share)"
+   "date": "2026-12-17",
+   "reason": "Too expensive for the account ($270.90 a share)"
   },
   {
    "type": "SKIP",
    "ticker": "REGN",
-   "date": "2026-12-16",
-   "reason": "Too expensive for the account ($1,033.03 a share)"
+   "date": "2026-12-17",
+   "reason": "Too expensive for the account ($1,038.89 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "PANW",
+   "date": "2026-12-17",
+   "reason": "Too expensive for the account ($467.36 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "RBLX",
+   "date": "2026-12-17",
+   "shares": 2,
+   "price": 72.95,
+   "stop": 68.2,
+   "reason": "PULLBACK \u00b7 risk $9.50"
   },
   {
    "type": "SKIP",
    "ticker": "AMGN",
-   "date": "2026-12-16",
-   "reason": "Too expensive for the account ($472.30 a share)"
+   "date": "2026-12-17",
+   "reason": "Too expensive for the account ($474.86 a share)"
   },
   {
    "type": "SKIP",
-   "ticker": "DUOL",
-   "date": "2026-12-16",
-   "reason": "Too expensive for the account ($165.26 a share)"
+   "ticker": "SHOP",
+   "date": "2026-12-17",
+   "reason": "Too expensive for the account ($167.68 a share)"
   },
   {
    "type": "SKIP",
-   "ticker": "SPOT",
-   "date": "2026-12-16",
-   "reason": "Too expensive for the account ($615.20 a share)"
+   "ticker": "NET",
+   "date": "2026-12-17",
+   "reason": "Too expensive for the account ($367.25 a share)"
   },
   {
    "type": "ORDER",
    "ticker": "ABNB",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "shares": 1,
-   "price": 184.16,
+   "price": 184.04,
    "stop": 177.61,
-   "reason": "PULLBACK, UNDERCUT&RECLAIM 21 \u00b7 risk $6.55"
+   "reason": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY \u00b7 risk $6.43"
   },
   {
    "type": "SKIP",
-   "ticker": "TLN",
-   "date": "2026-12-16",
-   "reason": "Too expensive for the account ($380.73 a share)"
+   "ticker": "GE",
+   "date": "2026-12-17",
+   "reason": "Too expensive for the account ($332.93 a share)"
   }
  ],
  "stats": {
-  "equity": 1918.55,
-  "return_pct": -4.07,
+  "equity": 1931.02,
+  "return_pct": -3.45,
   "max_dd_pct": -4.93,
   "trades": 7,
   "win_rate": 0.0,
@@ -137,11 +96,12 @@
    "risk_per_share": 2.7023,
    "shares": 3,
    "initial_shares": 3,
-   "last_bar": "2026-12-16",
+   "last_bar": "2026-12-17",
    "bars_seen": [
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
    ],
-   "last_close": 31.85,
+   "last_close": 32.06,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -157,27 +117,40 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-16",
+   "last_bar": "2026-12-17",
    "bars_seen": [
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
    ],
-   "last_close": 182.96,
+   "last_close": 194.8,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 28,
+   "id": 29,
+   "ticker": "RBLX",
+   "created": "2026-12-17",
+   "buy_stop": 72.95,
+   "stop": 68.2,
+   "shares": 2,
+   "setup": "PULLBACK",
+   "sector": "Communication Services",
+   "industry": "Electronic Gaming & Multimedia",
+   "risk": 9.5
+  },
+  {
+   "id": 30,
    "ticker": "ABNB",
-   "created": "2026-12-16",
-   "buy_stop": 184.16,
+   "created": "2026-12-17",
+   "buy_stop": 184.04,
    "stop": 177.61,
    "shares": 1,
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
    "sector": "Consumer Cyclical",
    "industry": "Travel Services",
-   "risk": 6.55
+   "risk": 6.43
   }
  ],
  "start_cash": 2000.0,

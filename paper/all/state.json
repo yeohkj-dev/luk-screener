@@ -35,11 +35,12 @@
    "risk_per_share": 2.7023,
    "shares": 3,
    "initial_shares": 3,
-   "last_bar": "2026-12-16",
+   "last_bar": "2026-12-17",
    "bars_seen": [
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
    ],
-   "last_close": 31.85,
+   "last_close": 32.06,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -55,27 +56,40 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-16",
+   "last_bar": "2026-12-17",
    "bars_seen": [
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
    ],
-   "last_close": 182.96,
+   "last_close": 194.8,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 28,
+   "id": 29,
+   "ticker": "RBLX",
+   "created": "2026-12-17",
+   "buy_stop": 72.95,
+   "stop": 68.2,
+   "shares": 2,
+   "setup": "PULLBACK",
+   "sector": "Communication Services",
+   "industry": "Electronic Gaming & Multimedia",
+   "risk": 9.5
+  },
+  {
+   "id": 30,
    "ticker": "ABNB",
-   "created": "2026-12-16",
-   "buy_stop": 184.16,
+   "created": "2026-12-17",
+   "buy_stop": 184.04,
    "stop": 177.61,
    "shares": 1,
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
    "sector": "Consumer Cyclical",
    "industry": "Travel Services",
-   "risk": 6.55
+   "risk": 6.43
   }
  ],
  "closed": [
@@ -253,9 +267,15 @@
    "equity": 1918.55,
    "cash": 1640.04,
    "positions": 2
+  },
+  {
+   "date": "2026-12-17",
+   "equity": 1931.02,
+   "cash": 1640.04,
+   "positions": 2
   }
  ],
- "last_screen": "2026-12-16",
+ "last_screen": "2026-12-17",
  "loss_streak": 7,
- "next_id": 29
+ "next_id": 31
 }
