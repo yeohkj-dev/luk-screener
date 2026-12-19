@@ -21,7 +21,7 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1640.0439999999994,
+ "cash": 1455.8199999999995,
  "positions": [
   {
    "id": 23,
@@ -35,12 +35,13 @@
    "risk_per_share": 2.7023,
    "shares": 3,
    "initial_shares": 3,
-   "last_bar": "2026-12-17",
+   "last_bar": "2026-12-18",
    "bars_seen": [
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
    ],
-   "last_close": 32.06,
+   "last_close": 34.01,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -56,40 +57,50 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-17",
+   "last_bar": "2026-12-18",
    "bars_seen": [
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
    ],
-   "last_close": 194.8,
+   "last_close": 204.26,
+   "realized": -0.0,
+   "fee_booked": false,
+   "partial_done": true
+  },
+  {
+   "id": 30,
+   "ticker": "ABNB",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
+   "entry_date": "2026-12-18",
+   "entry": 184.224,
+   "stop": 177.61,
+   "risk_per_share": 6.614,
+   "shares": 1,
+   "initial_shares": 1,
+   "last_bar": "2026-12-18",
+   "bars_seen": [
+    "2026-12-18"
+   ],
+   "last_close": 184.37,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 29,
+   "id": 31,
    "ticker": "RBLX",
-   "created": "2026-12-17",
-   "buy_stop": 72.95,
-   "stop": 68.2,
+   "created": "2026-12-18",
+   "buy_stop": 72.9,
+   "stop": 69.6,
    "shares": 2,
-   "setup": "PULLBACK",
+   "setup": "PULLBACK, INSIDE DAY",
    "sector": "Communication Services",
    "industry": "Electronic Gaming & Multimedia",
-   "risk": 9.5
-  },
-  {
-   "id": 30,
-   "ticker": "ABNB",
-   "created": "2026-12-17",
-   "buy_stop": 184.04,
-   "stop": 177.61,
-   "shares": 1,
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",
-   "sector": "Consumer Cyclical",
-   "industry": "Travel Services",
-   "risk": 6.43
+   "risk": 6.6
   }
  ],
  "closed": [
@@ -273,9 +284,15 @@
    "equity": 1931.02,
    "cash": 1640.04,
    "positions": 2
+  },
+  {
+   "date": "2026-12-18",
+   "equity": 1946.48,
+   "cash": 1455.82,
+   "positions": 3
   }
  ],
- "last_screen": "2026-12-17",
+ "last_screen": "2026-12-18",
  "loss_streak": 7,
- "next_id": 31
+ "next_id": 32
 }

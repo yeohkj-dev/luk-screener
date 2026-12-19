@@ -1,0 +1,20 @@
+Ticker,Sector,Industry,Status,Setup,Supports touched,Score,Close,RS vs QQQ %,3M %,Off 52w high %,Ext. from D21 %,Pullback %,$Vol 20d (M),Buy-stop,Stop,Stop %,Shares,Position %,Size capped,D21,D50,W9
+REGN,Healthcare,Biotechnology,SETUP,PULLBACK,"D21, AVWAP(swing hi)",66.6,1029.9,53.3,29.2,-3.6,2.8,-3.6,905.2,1036.41,1010.27,2.52,0,0.0,,1001.88,939.76,958.91
+RBLX,Communication Services,Electronic Gaming & Multimedia,SETUP,"PULLBACK, INSIDE DAY",AVWAP(swing hi),59.7,71.85,53.3,40.2,-21.1,12.7,-3.4,729.9,72.9,69.6,4.53,6,21.9,,63.75,56.99,58.78
+AMGN,Healthcare,Drug Manufacturers - General,SETUP,UNDERCUT&RECLAIM 21,"D21, W9, AVWAP(swing hi)",54.6,475.54,37.2,21.7,-2.7,1.3,-2.5,1511.8,478.72,462.36,3.42,1,23.9,,469.31,455.27,460.19
+ABNB,Consumer Cyclical,Travel Services,SETUP,"PULLBACK, UNDERCUT&RECLAIM 21","D21, W9, AVWAP(swing hi)",44.3,184.37,27.6,10.5,-6.8,1.2,-3.8,904.6,186.45,180.31,3.29,2,18.6,yes,182.1,177.9,180.01
+GE,Industrials,Aerospace & Defense,SETUP,UNDERCUT&RECLAIM 21,"D21, D50, W9, W21, AVWAP(swing hi)",34.1,339.44,10.6,6.6,-12.6,2.3,-2.8,1555.8,340.23,320.33,5.85,1,17.0,,331.66,327.2,329.27
+TLN,Utilities,Utilities - Independent Power Producers,SETUP,UNDERCUT&RECLAIM 21,,30.9,409.15,27.6,36.4,-9.0,9.8,-0.5,374.9,411.47,382.73,6.98,0,0.0,,372.78,361.0,365.36
+OKTA,Technology,Software - Infrastructure,SETUP (stop too wide),UNDERCUT&RECLAIM 21,AVWAP(swing hi),64.1,223.88,55.8,17.0,-8.6,8.1,-3.6,853.5,229.23,209.13,8.77,0,0.0,,207.18,200.59,203.94
+DUOL,Technology,Software - Application,SETUP (stop too wide),UNDERCUT&RECLAIM 21,,38.4,176.68,34.8,18.2,-8.4,9.4,-2.9,168.5,182.18,164.14,9.91,1,9.1,,161.46,155.0,159.12
+CRWD,Technology,Software - Infrastructure,SETUP (stop too wide),UNDERCUT&RECLAIM 21,,34.0,255.14,30.2,2.3,-11.1,6.8,-5.0,3368.4,263.16,234.14,11.03,0,0.0,,239.0,237.18,240.29
+SHOP,Technology,Software - Application,WATCH,,,40.2,165.71,41.8,20.1,-8.4,7.6,-3.7,2521.2,171.47,155.57,9.27,1,8.6,,154.03,151.04,151.66
+ZS,Technology,Software - Infrastructure,EXTENDED,,AVWAP(swing hi),83.5,284.45,82.5,37.3,-8.1,10.7,-4.9,1009.5,293.79,261.48,11.0,0,0.0,,256.96,237.07,244.26
+S,Technology,Software - Infrastructure,EXTENDED,,,82.1,34.01,86.4,42.9,-2.0,15.7,-2.0,433.6,34.75,31.42,9.59,6,10.4,,29.4,26.61,27.79
+PANW,Technology,Software - Infrastructure,EXTENDED,,,51.3,487.45,55.1,31.1,-3.2,14.4,-3.2,3830.3,504.0,450.83,10.55,0,0.0,,426.18,396.14,408.18
+PLTR,Technology,Software - Infrastructure,EXTENDED,,,40.3,204.26,43.7,11.6,-4.1,13.1,-1.0,3753.6,206.53,186.37,9.76,0,0.0,,180.65,178.04,179.97
+NET,Technology,Software - Infrastructure,EXTENDED,,,38.5,374.83,41.0,6.6,-3.6,11.5,-3.5,2084.1,388.99,353.14,9.22,0,0.0,,336.31,323.03,326.04
+ANET,Technology,Computer Hardware,EXTENDED,,,22.2,226.2,26.3,10.1,-1.5,15.6,-1.5,1602.1,229.91,208.21,9.44,0,0.0,,195.69,191.18,193.32
+FTNT,Technology,Software - Infrastructure,EXTENDED,,,21.0,189.82,25.6,8.3,-3.7,15.6,-3.4,1127.3,196.78,172.92,12.12,0,0.0,,164.18,158.33,162.22
+MPWR,Technology,Semiconductors,EXTENDED,,,16.2,1537.67,20.8,20.5,-10.0,13.2,-0.5,1225.3,1547.48,1437.92,7.08,0,0.0,,1358.05,1326.67,1339.21
+META,Communication Services,Internet Content & Information,EXTENDED,,,14.7,712.46,16.7,-3.8,-8.6,8.5,-0.5,10216.5,717.1,686.12,4.32,0,0.0,,656.63,649.51,655.03
