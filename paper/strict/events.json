@@ -1,14 +1,53 @@
 {
  "book": "strict",
  "title": "Strict rules",
- "asof": "2026-12-18",
- "regime": "RED",
+ "asof": "2026-12-21",
+ "regime": "YELLOW",
  "events": [
   {
-   "type": "NOTE",
-   "date": "2026-12-18",
-   "ticker": "",
-   "reason": "Market RED: no new orders (cash)"
+   "type": "SKIP",
+   "ticker": "ZS",
+   "date": "2026-12-21",
+   "reason": "Too expensive for the account ($290.57 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "REGN",
+   "date": "2026-12-21",
+   "reason": "Too expensive for the account ($1,038.64 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "AMGN",
+   "date": "2026-12-21",
+   "reason": "Too expensive for the account ($475.72 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "ABNB",
+   "date": "2026-12-21",
+   "shares": 1,
+   "price": 186.6,
+   "stop": 180.78,
+   "reason": "PULLBACK, UNDERCUT&RECLAIM 21 \u00b7 risk $5.82"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "CRWD",
+   "date": "2026-12-21",
+   "reason": "Too expensive for the account ($260.69 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "AMZN",
+   "date": "2026-12-21",
+   "reason": "Too expensive for the account ($270.47 a share)"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "GE",
+   "date": "2026-12-21",
+   "reason": "Too expensive for the account ($350.23 a share)"
   }
  ],
  "stats": {
@@ -24,7 +63,20 @@
  },
  "cash": 2000.0,
  "positions": [],
- "pending": [],
+ "pending": [
+  {
+   "id": 1,
+   "ticker": "ABNB",
+   "created": "2026-12-21",
+   "buy_stop": 186.6,
+   "stop": 180.78,
+   "shares": 1,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "risk": 5.82
+  }
+ ],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",

@@ -21,7 +21,7 @@
  "book": "all",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1455.8199999999995,
+ "cash": 1309.8541999999995,
  "positions": [
   {
    "id": 23,
@@ -35,13 +35,14 @@
    "risk_per_share": 2.7023,
    "shares": 3,
    "initial_shares": 3,
-   "last_bar": "2026-12-18",
+   "last_bar": "2026-12-21",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
    ],
-   "last_close": 34.01,
+   "last_close": 34.05,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -57,13 +58,14 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-18",
+   "last_bar": "2026-12-21",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
    ],
-   "last_close": 204.26,
+   "last_close": 207.04,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -80,29 +82,37 @@
    "risk_per_share": 6.614,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-18",
+   "last_bar": "2026-12-21",
    "bars_seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
    ],
-   "last_close": 184.37,
+   "last_close": 185.18,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 31,
+   "ticker": "RBLX",
+   "sector": "Communication Services",
+   "industry": "Electronic Gaming & Multimedia",
+   "setup": "PULLBACK, INSIDE DAY",
+   "entry_date": "2026-12-21",
+   "entry": 72.9829,
+   "stop": 69.6,
+   "risk_per_share": 3.3829,
+   "shares": 2,
+   "initial_shares": 2,
+   "last_bar": "2026-12-21",
+   "bars_seen": [
+    "2026-12-21"
+   ],
+   "last_close": 78.08,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [
-  {
-   "id": 31,
-   "ticker": "RBLX",
-   "created": "2026-12-18",
-   "buy_stop": 72.9,
-   "stop": 69.6,
-   "shares": 2,
-   "setup": "PULLBACK, INSIDE DAY",
-   "sector": "Communication Services",
-   "industry": "Electronic Gaming & Multimedia",
-   "risk": 6.6
-  }
- ],
+ "pending": [],
  "closed": [
   {
    "id": 8,
@@ -290,9 +300,15 @@
    "equity": 1946.48,
    "cash": 1455.82,
    "positions": 3
+  },
+  {
+   "date": "2026-12-21",
+   "equity": 1960.38,
+   "cash": 1309.85,
+   "positions": 4
   }
  ],
- "last_screen": "2026-12-18",
+ "last_screen": "2026-12-21",
  "loss_streak": 7,
  "next_id": 32
 }

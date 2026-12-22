@@ -23,7 +23,20 @@
  "finished": false,
  "cash": 2000.0,
  "positions": [],
- "pending": [],
+ "pending": [
+  {
+   "id": 1,
+   "ticker": "ABNB",
+   "created": "2026-12-21",
+   "buy_stop": 186.6,
+   "stop": 180.78,
+   "shares": 1,
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "risk": 5.82
+  }
+ ],
  "closed": [],
  "equity": [
   {
@@ -91,9 +104,15 @@
    "equity": 2000.0,
    "cash": 2000.0,
    "positions": 0
+  },
+  {
+   "date": "2026-12-21",
+   "equity": 2000.0,
+   "cash": 2000.0,
+   "positions": 0
   }
  ],
- "last_screen": "2026-12-18",
+ "last_screen": "2026-12-21",
  "loss_streak": 0,
- "next_id": 1
+ "next_id": 2
 }
