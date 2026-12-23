@@ -35,6 +35,42 @@
    "sector": "Consumer Cyclical",
    "industry": "Travel Services",
    "risk": 5.82
+  },
+  {
+   "id": 2,
+   "ticker": "ZS",
+   "created": "2026-12-22",
+   "buy_stop": 287.05,
+   "stop": 278.81,
+   "shares": 1,
+   "setup": "PULLBACK, INSIDE DAY",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "risk": 8.24
+  },
+  {
+   "id": 3,
+   "ticker": "U",
+   "created": "2026-12-22",
+   "buy_stop": 53.77,
+   "stop": 50.34,
+   "shares": 2,
+   "setup": "INSIDE DAY",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 6.86
+  },
+  {
+   "id": 4,
+   "ticker": "ABNB",
+   "created": "2026-12-22",
+   "buy_stop": 187.73,
+   "stop": 182.89,
+   "shares": 2,
+   "setup": "PULLBACK",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "risk": 9.68
   }
  ],
  "closed": [],
@@ -110,9 +146,15 @@
    "equity": 2000.0,
    "cash": 2000.0,
    "positions": 0
+  },
+  {
+   "date": "2026-12-22",
+   "equity": 2000.0,
+   "cash": 2000.0,
+   "positions": 0
   }
  ],
- "last_screen": "2026-12-21",
+ "last_screen": "2026-12-22",
  "loss_streak": 0,
- "next_id": 2
+ "next_id": 5
 }

@@ -1,58 +1,22 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-21",
+ "asof": "2026-12-22",
  "regime": "YELLOW",
  "events": [
   {
-   "type": "BUY",
-   "ticker": "RBLX",
-   "date": "2026-12-21",
-   "shares": 2,
-   "price": 72.98,
-   "stop": 69.6,
-   "reason": "PULLBACK, INSIDE DAY"
-  },
-  {
-   "type": "SKIP",
+   "type": "ORDER",
    "ticker": "ZS",
-   "date": "2026-12-21",
-   "reason": "Too expensive for the account ($290.57 a share)"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "REGN",
-   "date": "2026-12-21",
-   "reason": "Too expensive for the account ($1,038.64 a share)"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "AMGN",
-   "date": "2026-12-21",
-   "reason": "Too expensive for the account ($475.72 a share)"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "CRWD",
-   "date": "2026-12-21",
-   "reason": "Too expensive for the account ($260.69 a share)"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "AMZN",
-   "date": "2026-12-21",
-   "reason": "Too expensive for the account ($270.47 a share)"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "GE",
-   "date": "2026-12-21",
-   "reason": "Too expensive for the account ($350.23 a share)"
+   "date": "2026-12-22",
+   "shares": 1,
+   "price": 287.05,
+   "stop": 278.81,
+   "reason": "PULLBACK, INSIDE DAY \u00b7 risk $8.24"
   }
  ],
  "stats": {
-  "equity": 1960.38,
-  "return_pct": -1.98,
+  "equity": 1953.13,
+  "return_pct": -2.34,
   "max_dd_pct": -4.93,
   "trades": 7,
   "win_rate": 0.0,
@@ -75,14 +39,15 @@
    "risk_per_share": 2.7023,
    "shares": 3,
    "initial_shares": 3,
-   "last_bar": "2026-12-21",
+   "last_bar": "2026-12-22",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
    ],
-   "last_close": 34.05,
+   "last_close": 34.02,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -98,14 +63,15 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-21",
+   "last_bar": "2026-12-22",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
    ],
-   "last_close": 207.04,
+   "last_close": 205.75,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -122,12 +88,13 @@
    "risk_per_share": 6.614,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-21",
+   "last_bar": "2026-12-22",
    "bars_seen": [
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
    ],
-   "last_close": 185.18,
+   "last_close": 184.61,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -143,16 +110,30 @@
    "risk_per_share": 3.3829,
    "shares": 2,
    "initial_shares": 2,
-   "last_bar": "2026-12-21",
+   "last_bar": "2026-12-22",
    "bars_seen": [
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
    ],
-   "last_close": 78.08,
+   "last_close": 75.43,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [],
+ "pending": [
+  {
+   "id": 32,
+   "ticker": "ZS",
+   "created": "2026-12-22",
+   "buy_stop": 287.05,
+   "stop": 278.81,
+   "shares": 1,
+   "setup": "PULLBACK, INSIDE DAY",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "risk": 8.24
+  }
+ ],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",

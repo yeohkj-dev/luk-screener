@@ -114,3 +114,4 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-21,SKIP,CRWD,,,,,,Too expensive for the account ($260.69 a share),2026-12-22 01:00
 2026-12-21,SKIP,AMZN,,,,,,Too expensive for the account ($270.47 a share),2026-12-22 01:00
 2026-12-21,SKIP,GE,,,,,,Too expensive for the account ($350.23 a share),2026-12-22 01:00
+2026-12-22,ORDER,ZS,1,287.05,278.81,,,"PULLBACK, INSIDE DAY · risk $8.24",2026-12-23 01:00
