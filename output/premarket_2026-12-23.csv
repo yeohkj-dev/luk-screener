@@ -1,0 +1,11 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+ZS,Technology,Software - Infrastructure,"PULLBACK, INSIDE DAY",,283.25,,287.05,278.81,-1.32,WAITING,1
+U,Technology,Software - Application,INSIDE DAY,,51.9,,53.77,50.34,-3.48,WAITING,5
+REGN,Healthcare,Biotechnology,PULLBACK,,1028.36,,1053.74,1022.95,-2.41,WAITING,0
+ABNB,Consumer Cyclical,Travel Services,PULLBACK,,183.96,,187.73,182.89,-2.01,WAITING,2
+AMGN,Healthcare,Drug Manufacturers - General,PULLBACK,,466.51,,479.16,465.29,-2.64,WAITING,1
+V,Financial Services,Credit Services,UNDERCUT&RECLAIM 21,,441.0,,439.88,426.06,0.25,TRIGGER,1
+TSLA,Consumer Cyclical,Auto Manufacturers,"PULLBACK, UNDERCUT&RECLAIM 21",,390.62,,393.52,381.91,-0.74,NEAR,1
+RTX,Industrials,Aerospace & Defense,UNDERCUT&RECLAIM 21,,206.5,,207.78,200.69,-0.62,NEAR,2
+MPWR,Technology,Semiconductors,PULLBACK,,1399.5,,1459.27,1379.08,-4.1,WAITING,0
+MRNA,Healthcare,Biotechnology,"PULLBACK, UNDERCUT&RECLAIM 21",,249.22,,257.87,232.04,-3.35,WAITING,0
