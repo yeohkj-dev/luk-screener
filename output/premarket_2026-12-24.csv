@@ -1,0 +1,8 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+MRNA,Healthcare,Biotechnology,"PULLBACK, UNDERCUT&RECLAIM 21",252.12,250.22,-0.75,252.68,238.77,-0.97,NEAR,1
+U,Technology,Software - Application,PULLBACK,51.38,51.3,-0.16,52.57,50.37,-2.42,WAITING,9
+REGN,Healthcare,Biotechnology,INSIDE DAY,1043.34,1046.33,0.29,1046.12,1027.39,0.02,TRIGGER,0
+AMGN,Healthcare,Drug Manufacturers - General,"UNDERCUT&RECLAIM 21, INSIDE DAY",473.88,474.0,0.03,475.21,465.29,-0.25,NEAR,1
+ABNB,Consumer Cyclical,Travel Services,PULLBACK,183.6,183.51,-0.05,185.67,182.51,-1.16,WAITING,2
+MA,Financial Services,Credit Services,UNDERCUT&RECLAIM 21,673.37,674.11,0.11,675.52,660.72,-0.21,NEAR,0
+MPWR,Technology,Semiconductors,"PULLBACK, INSIDE DAY",1449.62,1441.98,-0.53,1456.82,1379.08,-1.02,WAITING,0
