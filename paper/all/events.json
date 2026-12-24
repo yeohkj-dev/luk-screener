@@ -1,22 +1,22 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "regime": "YELLOW",
  "events": [
   {
-   "type": "ORDER",
+   "type": "BUY",
    "ticker": "ZS",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "shares": 1,
-   "price": 287.05,
+   "price": 287.34,
    "stop": 278.81,
-   "reason": "PULLBACK, INSIDE DAY \u00b7 risk $8.24"
+   "reason": "PULLBACK, INSIDE DAY"
   }
  ],
  "stats": {
-  "equity": 1953.13,
-  "return_pct": -2.34,
+  "equity": 1957.65,
+  "return_pct": -2.12,
   "max_dd_pct": -4.93,
   "trades": 7,
   "win_rate": 0.0,
@@ -25,7 +25,7 @@
   "worst_r": -1.08,
   "realized": -80.14
  },
- "cash": 1309.85,
+ "cash": 1022.52,
  "positions": [
   {
    "id": 23,
@@ -39,15 +39,16 @@
    "risk_per_share": 2.7023,
    "shares": 3,
    "initial_shares": 3,
-   "last_bar": "2026-12-22",
+   "last_bar": "2026-12-23",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
-   "last_close": 34.02,
+   "last_close": 34.32,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -63,15 +64,16 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-22",
+   "last_bar": "2026-12-23",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
-   "last_close": 205.75,
+   "last_close": 207.83,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -88,13 +90,14 @@
    "risk_per_share": 6.614,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-22",
+   "last_bar": "2026-12-23",
    "bars_seen": [
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
-   "last_close": 184.61,
+   "last_close": 183.6,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -110,30 +113,38 @@
    "risk_per_share": 3.3829,
    "shares": 2,
    "initial_shares": 2,
-   "last_bar": "2026-12-22",
+   "last_bar": "2026-12-23",
    "bars_seen": [
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
-   "last_close": 75.43,
+   "last_close": 76.75,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 32,
+   "ticker": "ZS",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "setup": "PULLBACK, INSIDE DAY",
+   "entry_date": "2026-12-23",
+   "entry": 287.337,
+   "stop": 278.81,
+   "risk_per_share": 8.527,
+   "shares": 1,
+   "initial_shares": 1,
+   "last_bar": "2026-12-23",
+   "bars_seen": [
+    "2026-12-23"
+   ],
+   "last_close": 287.24,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [
-  {
-   "id": 32,
-   "ticker": "ZS",
-   "created": "2026-12-22",
-   "buy_stop": 287.05,
-   "stop": 278.81,
-   "shares": 1,
-   "setup": "PULLBACK, INSIDE DAY",
-   "sector": "Technology",
-   "industry": "Software - Infrastructure",
-   "risk": 8.24
-  }
- ],
+ "pending": [],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",

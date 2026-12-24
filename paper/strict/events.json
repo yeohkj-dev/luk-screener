@@ -1,47 +1,59 @@
 {
  "book": "strict",
  "title": "Strict rules",
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "regime": "YELLOW",
  "events": [
   {
-   "type": "ORDER",
-   "ticker": "ZS",
+   "type": "BUY",
+   "ticker": "ABNB",
    "date": "2026-12-22",
    "shares": 1,
-   "price": 287.05,
+   "price": 187.24,
+   "stop": 180.78,
+   "reason": "PULLBACK, UNDERCUT&RECLAIM 21"
+  },
+  {
+   "type": "BUY",
+   "ticker": "ZS",
+   "date": "2026-12-23",
+   "shares": 1,
+   "price": 287.34,
    "stop": 278.81,
-   "reason": "PULLBACK, INSIDE DAY \u00b7 risk $8.24"
+   "reason": "PULLBACK, INSIDE DAY"
+  },
+  {
+   "type": "EXPIRE",
+   "ticker": "U",
+   "date": "2026-12-23",
+   "reason": "High 52.52 never reached buy-stop 53.77"
+  },
+  {
+   "type": "EXPIRE",
+   "ticker": "ABNB",
+   "date": "2026-12-23",
+   "reason": "High 185.48 never reached buy-stop 187.73"
+  },
+  {
+   "type": "SKIP",
+   "ticker": "MRNA",
+   "date": "2026-12-23",
+   "reason": "Too expensive for the account ($252.68 a share)"
   },
   {
    "type": "ORDER",
    "ticker": "U",
-   "date": "2026-12-22",
-   "shares": 2,
-   "price": 53.77,
-   "stop": 50.34,
-   "reason": "INSIDE DAY \u00b7 risk $6.86"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "REGN",
-   "date": "2026-12-22",
-   "reason": "Too expensive for the account ($1,053.74 a share)"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "ABNB",
-   "date": "2026-12-22",
-   "shares": 2,
-   "price": 187.73,
-   "stop": 182.89,
-   "reason": "PULLBACK \u00b7 risk $9.68"
+   "date": "2026-12-23",
+   "shares": 4,
+   "price": 52.57,
+   "stop": 50.37,
+   "reason": "PULLBACK \u00b7 risk $8.80"
   }
  ],
  "stats": {
-  "equity": 2000.0,
-  "return_pct": 0.0,
-  "max_dd_pct": 0.0,
+  "equity": 1996.27,
+  "return_pct": -0.19,
+  "max_dd_pct": -0.19,
   "trades": 0,
   "win_rate": null,
   "avg_r": null,
@@ -49,56 +61,62 @@
   "worst_r": null,
   "realized": 0.0
  },
- "cash": 2000.0,
- "positions": [],
- "pending": [
+ "cash": 1525.43,
+ "positions": [
   {
    "id": 1,
    "ticker": "ABNB",
-   "created": "2026-12-21",
-   "buy_stop": 186.6,
-   "stop": 180.78,
-   "shares": 1,
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
    "sector": "Consumer Cyclical",
    "industry": "Travel Services",
-   "risk": 5.82
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "entry_date": "2026-12-22",
+   "entry": 187.2371,
+   "stop": 180.78,
+   "risk_per_share": 6.4571,
+   "shares": 1,
+   "initial_shares": 1,
+   "last_bar": "2026-12-23",
+   "bars_seen": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "last_close": 183.6,
+   "realized": -0.0,
+   "fee_booked": false
   },
   {
    "id": 2,
    "ticker": "ZS",
-   "created": "2026-12-22",
-   "buy_stop": 287.05,
-   "stop": 278.81,
-   "shares": 1,
-   "setup": "PULLBACK, INSIDE DAY",
    "sector": "Technology",
    "industry": "Software - Infrastructure",
-   "risk": 8.24
-  },
+   "setup": "PULLBACK, INSIDE DAY",
+   "entry_date": "2026-12-23",
+   "entry": 287.337,
+   "stop": 278.81,
+   "risk_per_share": 8.527,
+   "shares": 1,
+   "initial_shares": 1,
+   "last_bar": "2026-12-23",
+   "bars_seen": [
+    "2026-12-23"
+   ],
+   "last_close": 287.24,
+   "realized": -0.0,
+   "fee_booked": false
+  }
+ ],
+ "pending": [
   {
-   "id": 3,
+   "id": 5,
    "ticker": "U",
-   "created": "2026-12-22",
-   "buy_stop": 53.77,
-   "stop": 50.34,
-   "shares": 2,
-   "setup": "INSIDE DAY",
+   "created": "2026-12-23",
+   "buy_stop": 52.57,
+   "stop": 50.37,
+   "shares": 4,
+   "setup": "PULLBACK",
    "sector": "Technology",
    "industry": "Software - Application",
-   "risk": 6.86
-  },
-  {
-   "id": 4,
-   "ticker": "ABNB",
-   "created": "2026-12-22",
-   "buy_stop": 187.73,
-   "stop": 182.89,
-   "shares": 2,
-   "setup": "PULLBACK",
-   "sector": "Consumer Cyclical",
-   "industry": "Travel Services",
-   "risk": 9.68
+   "risk": 8.8
   }
  ],
  "start_cash": 2000.0,

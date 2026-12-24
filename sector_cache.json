@@ -83,6 +83,10 @@
   "sector": "Technology",
   "industry": "Software - Infrastructure"
  },
+ "NOC": {
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense"
+ },
  "OKTA": {
   "sector": "Technology",
   "industry": "Software - Infrastructure"
@@ -94,6 +98,10 @@
  "PLTR": {
   "sector": "Technology",
   "industry": "Software - Infrastructure"
+ },
+ "PWR": {
+  "sector": "Industrials",
+  "industry": "Engineering & Construction"
  },
  "PYPL": {
   "sector": "Financial Services",
