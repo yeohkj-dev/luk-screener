@@ -21,7 +21,7 @@
  "book": "strict",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1525.4259,
+ "cash": 1314.9355,
  "positions": [
   {
    "id": 1,
@@ -35,12 +35,13 @@
    "risk_per_share": 6.4571,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 183.6,
+   "last_close": 184.62,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -56,29 +57,37 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 287.24,
+   "last_close": 289.42,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 5,
+   "ticker": "U",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-24",
+   "entry": 52.6226,
+   "stop": 50.37,
+   "risk_per_share": 2.2526,
+   "shares": 4,
+   "initial_shares": 4,
+   "last_bar": "2026-12-24",
+   "bars_seen": [
+    "2026-12-24"
+   ],
+   "last_close": 53.49,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [
-  {
-   "id": 5,
-   "ticker": "U",
-   "created": "2026-12-23",
-   "buy_stop": 52.57,
-   "stop": 50.37,
-   "shares": 4,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "risk": 8.8
-  }
- ],
+ "pending": [],
  "closed": [],
  "equity": [
   {
@@ -164,9 +173,15 @@
    "equity": 1996.27,
    "cash": 1525.43,
    "positions": 2
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 2002.94,
+   "cash": 1314.94,
+   "positions": 3
   }
  ],
- "last_screen": "2026-12-23",
+ "last_screen": "2026-12-24",
  "loss_streak": 0,
  "next_id": 6
 }

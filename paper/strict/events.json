@@ -1,58 +1,22 @@
 {
  "book": "strict",
  "title": "Strict rules",
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "regime": "YELLOW",
  "events": [
   {
    "type": "BUY",
-   "ticker": "ABNB",
-   "date": "2026-12-22",
-   "shares": 1,
-   "price": 187.24,
-   "stop": 180.78,
-   "reason": "PULLBACK, UNDERCUT&RECLAIM 21"
-  },
-  {
-   "type": "BUY",
-   "ticker": "ZS",
-   "date": "2026-12-23",
-   "shares": 1,
-   "price": 287.34,
-   "stop": 278.81,
-   "reason": "PULLBACK, INSIDE DAY"
-  },
-  {
-   "type": "EXPIRE",
    "ticker": "U",
-   "date": "2026-12-23",
-   "reason": "High 52.52 never reached buy-stop 53.77"
-  },
-  {
-   "type": "EXPIRE",
-   "ticker": "ABNB",
-   "date": "2026-12-23",
-   "reason": "High 185.48 never reached buy-stop 187.73"
-  },
-  {
-   "type": "SKIP",
-   "ticker": "MRNA",
-   "date": "2026-12-23",
-   "reason": "Too expensive for the account ($252.68 a share)"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "U",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "shares": 4,
-   "price": 52.57,
+   "price": 52.62,
    "stop": 50.37,
-   "reason": "PULLBACK \u00b7 risk $8.80"
+   "reason": "PULLBACK"
   }
  ],
  "stats": {
-  "equity": 1996.27,
-  "return_pct": -0.19,
+  "equity": 2002.94,
+  "return_pct": 0.15,
   "max_dd_pct": -0.19,
   "trades": 0,
   "win_rate": null,
@@ -61,7 +25,7 @@
   "worst_r": null,
   "realized": 0.0
  },
- "cash": 1525.43,
+ "cash": 1314.94,
  "positions": [
   {
    "id": 1,
@@ -75,12 +39,13 @@
    "risk_per_share": 6.4571,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 183.6,
+   "last_close": 184.62,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -96,29 +61,37 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 287.24,
+   "last_close": 289.42,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 5,
+   "ticker": "U",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "setup": "PULLBACK",
+   "entry_date": "2026-12-24",
+   "entry": 52.6226,
+   "stop": 50.37,
+   "risk_per_share": 2.2526,
+   "shares": 4,
+   "initial_shares": 4,
+   "last_bar": "2026-12-24",
+   "bars_seen": [
+    "2026-12-24"
+   ],
+   "last_close": 53.49,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [
-  {
-   "id": 5,
-   "ticker": "U",
-   "created": "2026-12-23",
-   "buy_stop": 52.57,
-   "stop": 50.37,
-   "shares": 4,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "risk": 8.8
-  }
- ],
+ "pending": [],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",

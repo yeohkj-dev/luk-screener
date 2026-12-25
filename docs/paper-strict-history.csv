@@ -27,3 +27,4 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-23,EXPIRE,ABNB,,,,,,High 185.48 never reached buy-stop 187.73,2026-12-24 01:00
 2026-12-23,SKIP,MRNA,,,,,,Too expensive for the account ($252.68 a share),2026-12-24 01:00
 2026-12-23,ORDER,U,4,52.57,50.37,,,PULLBACK · risk $8.80,2026-12-24 01:00
+2026-12-24,BUY,U,4,52.62,50.37,,,PULLBACK,2026-12-25 01:00

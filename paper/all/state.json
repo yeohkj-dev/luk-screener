@@ -35,16 +35,17 @@
    "risk_per_share": 2.7023,
    "shares": 3,
    "initial_shares": 3,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 34.32,
+   "last_close": 34.57,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -60,16 +61,17 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 207.83,
+   "last_close": 208.16,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -86,14 +88,15 @@
    "risk_per_share": 6.614,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 183.6,
+   "last_close": 184.62,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -109,13 +112,14 @@
    "risk_per_share": 3.3829,
    "shares": 2,
    "initial_shares": 2,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 76.75,
+   "last_close": 77.61,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -131,11 +135,12 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "bars_seen": [
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
-   "last_close": 287.24,
+   "last_close": 289.42,
    "realized": -0.0,
    "fee_booked": false
   }
@@ -346,9 +351,15 @@
    "equity": 1957.65,
    "cash": 1022.52,
    "positions": 5
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 1963.65,
+   "cash": 1022.52,
+   "positions": 5
   }
  ],
- "last_screen": "2026-12-23",
+ "last_screen": "2026-12-24",
  "loss_streak": 7,
  "next_id": 33
 }
