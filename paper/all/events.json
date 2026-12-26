@@ -39,7 +39,7 @@
     "2026-12-23",
     "2026-12-24"
    ],
-   "last_close": 34.57,
+   "last_close": 34.56999969482422,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -65,7 +65,7 @@
     "2026-12-23",
     "2026-12-24"
    ],
-   "last_close": 208.16,
+   "last_close": 208.16000366210938,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -90,7 +90,7 @@
     "2026-12-23",
     "2026-12-24"
    ],
-   "last_close": 184.62,
+   "last_close": 184.6199951171875,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -113,7 +113,7 @@
     "2026-12-23",
     "2026-12-24"
    ],
-   "last_close": 77.61,
+   "last_close": 77.61000061035156,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -134,7 +134,7 @@
     "2026-12-23",
     "2026-12-24"
    ],
-   "last_close": 289.42,
+   "last_close": 289.4200134277344,
    "realized": -0.0,
    "fee_booked": false
   }

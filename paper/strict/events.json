@@ -3,17 +3,7 @@
  "title": "Strict rules",
  "asof": "2026-12-24",
  "regime": "YELLOW",
- "events": [
-  {
-   "type": "BUY",
-   "ticker": "U",
-   "date": "2026-12-24",
-   "shares": 4,
-   "price": 52.62,
-   "stop": 50.37,
-   "reason": "PULLBACK"
-  }
- ],
+ "events": [],
  "stats": {
   "equity": 2002.94,
   "return_pct": 0.15,
@@ -45,7 +35,7 @@
     "2026-12-23",
     "2026-12-24"
    ],
-   "last_close": 184.62,
+   "last_close": 184.6199951171875,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -66,7 +56,7 @@
     "2026-12-23",
     "2026-12-24"
    ],
-   "last_close": 289.42,
+   "last_close": 289.4200134277344,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -86,7 +76,7 @@
    "bars_seen": [
     "2026-12-24"
    ],
-   "last_close": 53.49,
+   "last_close": 53.4900016784668,
    "realized": -0.0,
    "fee_booked": false
   }
