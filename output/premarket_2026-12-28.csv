@@ -1,0 +1,6 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+MRNA,Healthcare,Biotechnology,PULLBACK,250.86,244.34,-2.6,255.34,238.77,-4.31,WAITING,1
+U,Technology,Software - Application,PULLBACK,53.49,52.88,-1.14,53.7,50.37,-1.53,WAITING,5
+AMGN,Healthcare,Drug Manufacturers - General,UNDERCUT&RECLAIM 21,476.44,479.39,0.62,478.16,467.26,0.26,TRIGGER,1
+AAPL,Technology,Consumer Electronics,UNDERCUT&RECLAIM 21,345.67,346.37,0.2,346.18,339.7,0.06,TRIGGER,1
+TOST,Technology,Software - Infrastructure,UNDERCUT&RECLAIM 21,34.37,34.29,-0.23,34.6,32.92,-0.9,NEAR,11
