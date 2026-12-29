@@ -1,0 +1,7 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+MRNA,Healthcare,Biotechnology,PULLBACK,234.82,234.7,-0.05,242.5,227.79,-3.22,WAITING,1
+DUOL,Technology,Software - Application,PULLBACK,172.68,172.07,-0.35,173.15,165.93,-0.62,NEAR,2
+ABNB,Consumer Cyclical,Travel Services,PULLBACK,182.44,182.44,-0.0,184.22,179.97,-0.97,NEAR,2
+SPOT,Communication Services,Internet Content & Information,INSIDE DAY,619.51,619.51,-0.0,622.16,610.73,-0.43,NEAR,0
+TSLA,Consumer Cyclical,Auto Manufacturers,PULLBACK,385.83,385.3,-0.14,391.64,379.02,-1.62,WAITING,1
+MPWR,Technology,Semiconductors,PULLBACK,1444.68,1428.0,-1.15,1457.31,1404.2,-2.01,WAITING,0
