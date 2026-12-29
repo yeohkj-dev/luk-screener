@@ -1,1 +1,2 @@
-
+id,ticker,sector,industry,setup,entry_date,entry,exit_date,exit,shares,stop,pnl,r,reason,days
+1,ABNB,Consumer Cyclical,Travel Services,"PULLBACK, UNDERCUT&RECLAIM 21",2026-12-22,187.2371,2026-12-28,180.6,1,180.78,-6.64,-1.03,Stop hit,4

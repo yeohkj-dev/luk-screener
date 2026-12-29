@@ -6,3 +6,4 @@ id,ticker,sector,industry,setup,entry_date,entry,exit_date,exit,shares,stop,pnl,
 16,RTX,Industrials,Aerospace & Defense,INSIDE DAY,2026-12-11,206.216,2026-12-15,202.04,2,202.24,-8.36,-1.05,Stop hit,3
 24,U,Technology,Software - Application,PULLBACK,2026-12-16,49.4794,2026-12-16,46.49,3,46.54,-8.96,-1.02,Stop hit on entry day,1
 27,DUOL,Technology,Software - Application,PULLBACK,2026-12-16,165.0649,2026-12-16,158.53,1,158.69,-6.53,-1.02,Stop hit on entry day,1
+30,ABNB,Consumer Cyclical,Travel Services,"PULLBACK, UNDERCUT&RECLAIM 21, INSIDE DAY",2026-12-18,184.224,2026-12-28,182.26,1,177.61,-1.97,-0.3,Close below 21 EMA,6

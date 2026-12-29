@@ -1,44 +1,48 @@
 {
  "book": "strict",
  "title": "Strict rules",
- "asof": "2026-12-24",
+ "asof": "2026-12-28",
  "regime": "YELLOW",
- "events": [],
- "stats": {
-  "equity": 2002.94,
-  "return_pct": 0.15,
-  "max_dd_pct": -0.19,
-  "trades": 0,
-  "win_rate": null,
-  "avg_r": null,
-  "best_r": null,
-  "worst_r": null,
-  "realized": 0.0
- },
- "cash": 1314.94,
- "positions": [
+ "events": [
   {
-   "id": 1,
+   "type": "SELL",
    "ticker": "ABNB",
-   "sector": "Consumer Cyclical",
-   "industry": "Travel Services",
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
-   "entry_date": "2026-12-22",
-   "entry": 187.2371,
-   "stop": 180.78,
-   "risk_per_share": 6.4571,
+   "date": "2026-12-28",
    "shares": 1,
-   "initial_shares": 1,
-   "last_bar": "2026-12-24",
-   "bars_seen": [
-    "2026-12-22",
-    "2026-12-23",
-    "2026-12-24"
-   ],
-   "last_close": 184.6199951171875,
-   "realized": -0.0,
-   "fee_booked": false
+   "price": 180.6,
+   "reason": "Stop hit",
+   "pnl": -6.64,
+   "r": -1.03
   },
+  {
+   "type": "SKIP",
+   "ticker": "MRNA",
+   "date": "2026-12-28",
+   "reason": "Too expensive for the account ($242.50 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "DUOL",
+   "date": "2026-12-28",
+   "shares": 1,
+   "price": 173.15,
+   "stop": 165.93,
+   "reason": "PULLBACK \u00b7 risk $7.22"
+  }
+ ],
+ "stats": {
+  "equity": 2000.54,
+  "return_pct": 0.03,
+  "max_dd_pct": -0.19,
+  "trades": 1,
+  "win_rate": 0.0,
+  "avg_r": -1.03,
+  "best_r": -1.03,
+  "worst_r": -1.03,
+  "realized": -6.64
+ },
+ "cash": 1495.53,
+ "positions": [
   {
    "id": 2,
    "ticker": "ZS",
@@ -51,12 +55,13 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-24",
+   "last_bar": "2026-12-28",
    "bars_seen": [
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
-   "last_close": 289.4200134277344,
+   "last_close": 289.85,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -72,16 +77,30 @@
    "risk_per_share": 2.2526,
    "shares": 4,
    "initial_shares": 4,
-   "last_bar": "2026-12-24",
+   "last_bar": "2026-12-28",
    "bars_seen": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
-   "last_close": 53.4900016784668,
+   "last_close": 53.79,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [],
+ "pending": [
+  {
+   "id": 6,
+   "ticker": "DUOL",
+   "created": "2026-12-28",
+   "buy_stop": 173.15,
+   "stop": 165.93,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 7.22
+  }
+ ],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",

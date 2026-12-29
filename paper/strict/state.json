@@ -21,30 +21,8 @@
  "book": "strict",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1314.9355,
+ "cash": 1495.5347000000002,
  "positions": [
-  {
-   "id": 1,
-   "ticker": "ABNB",
-   "sector": "Consumer Cyclical",
-   "industry": "Travel Services",
-   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
-   "entry_date": "2026-12-22",
-   "entry": 187.2371,
-   "stop": 180.78,
-   "risk_per_share": 6.4571,
-   "shares": 1,
-   "initial_shares": 1,
-   "last_bar": "2026-12-24",
-   "bars_seen": [
-    "2026-12-22",
-    "2026-12-23",
-    "2026-12-24"
-   ],
-   "last_close": 184.6199951171875,
-   "realized": -0.0,
-   "fee_booked": false
-  },
   {
    "id": 2,
    "ticker": "ZS",
@@ -57,12 +35,13 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-24",
+   "last_bar": "2026-12-28",
    "bars_seen": [
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
-   "last_close": 289.4200134277344,
+   "last_close": 289.85,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -78,17 +57,49 @@
    "risk_per_share": 2.2526,
    "shares": 4,
    "initial_shares": 4,
-   "last_bar": "2026-12-24",
+   "last_bar": "2026-12-28",
    "bars_seen": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
-   "last_close": 53.4900016784668,
+   "last_close": 53.79,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [],
- "closed": [],
+ "pending": [
+  {
+   "id": 6,
+   "ticker": "DUOL",
+   "created": "2026-12-28",
+   "buy_stop": 173.15,
+   "stop": 165.93,
+   "shares": 1,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 7.22
+  }
+ ],
+ "closed": [
+  {
+   "id": 1,
+   "ticker": "ABNB",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "setup": "PULLBACK, UNDERCUT&RECLAIM 21",
+   "entry_date": "2026-12-22",
+   "entry": 187.2371,
+   "exit_date": "2026-12-28",
+   "exit": 180.6,
+   "shares": 1,
+   "stop": 180.78,
+   "pnl": -6.64,
+   "r": -1.03,
+   "reason": "Stop hit",
+   "days": 4
+  }
+ ],
  "equity": [
   {
    "date": "2026-12-04",
@@ -179,9 +190,15 @@
    "equity": 2002.94,
    "cash": 1314.94,
    "positions": 3
+  },
+  {
+   "date": "2026-12-28",
+   "equity": 2000.54,
+   "cash": 1495.53,
+   "positions": 2
   }
  ],
- "last_screen": "2026-12-24",
- "loss_streak": 0,
- "next_id": 6
+ "last_screen": "2026-12-28",
+ "loss_streak": 1,
+ "next_id": 7
 }

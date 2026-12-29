@@ -28,3 +28,6 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-23,SKIP,MRNA,,,,,,Too expensive for the account ($252.68 a share),2026-12-24 01:00
 2026-12-23,ORDER,U,4,52.57,50.37,,,PULLBACK · risk $8.80,2026-12-24 01:00
 2026-12-24,BUY,U,4,52.62,50.37,,,PULLBACK,2026-12-25 01:00
+2026-12-28,SELL,ABNB,1,180.6,,-6.64,-1.03,Stop hit,2026-12-29 01:00
+2026-12-28,SKIP,MRNA,,,,,,Too expensive for the account ($242.50 a share),2026-12-29 01:00
+2026-12-28,ORDER,DUOL,1,173.15,165.93,,,PULLBACK · risk $7.22,2026-12-29 01:00
