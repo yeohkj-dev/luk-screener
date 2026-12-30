@@ -31,3 +31,5 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-28,SELL,ABNB,1,180.6,,-6.64,-1.03,Stop hit,2026-12-29 01:00
 2026-12-28,SKIP,MRNA,,,,,,Too expensive for the account ($242.50 a share),2026-12-29 01:00
 2026-12-28,ORDER,DUOL,1,173.15,165.93,,,PULLBACK · risk $7.22,2026-12-29 01:00
+2026-12-29,EXPIRE,DUOL,,,,,,High 172.53 never reached buy-stop 173.15,2026-12-30 01:00
+2026-12-29,ORDER,ABNB,2,182.54,179.97,,,"PULLBACK, INSIDE DAY · risk $5.14",2026-12-30 01:00

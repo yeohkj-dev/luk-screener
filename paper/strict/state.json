@@ -35,13 +35,14 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-28",
+   "last_bar": "2026-12-29",
    "bars_seen": [
     "2026-12-23",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29"
    ],
-   "last_close": 289.85,
+   "last_close": 293.71,
    "realized": -0.0,
    "fee_booked": false
   },
@@ -57,28 +58,29 @@
    "risk_per_share": 2.2526,
    "shares": 4,
    "initial_shares": 4,
-   "last_bar": "2026-12-28",
+   "last_bar": "2026-12-29",
    "bars_seen": [
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29"
    ],
-   "last_close": 53.79,
+   "last_close": 53.56,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
  "pending": [
   {
-   "id": 6,
-   "ticker": "DUOL",
-   "created": "2026-12-28",
-   "buy_stop": 173.15,
-   "stop": 165.93,
-   "shares": 1,
-   "setup": "PULLBACK",
-   "sector": "Technology",
-   "industry": "Software - Application",
-   "risk": 7.22
+   "id": 7,
+   "ticker": "ABNB",
+   "created": "2026-12-29",
+   "buy_stop": 182.54,
+   "stop": 179.97,
+   "shares": 2,
+   "setup": "PULLBACK, INSIDE DAY",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "risk": 5.14
   }
  ],
  "closed": [
@@ -196,9 +198,15 @@
    "equity": 2000.54,
    "cash": 1495.53,
    "positions": 2
+  },
+  {
+   "date": "2026-12-29",
+   "equity": 2003.48,
+   "cash": 1495.53,
+   "positions": 2
   }
  ],
- "last_screen": "2026-12-28",
+ "last_screen": "2026-12-29",
  "loss_streak": 1,
- "next_id": 7
+ "next_id": 8
 }
