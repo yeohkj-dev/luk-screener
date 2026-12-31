@@ -1,28 +1,22 @@
 {
  "book": "strict",
  "title": "Strict rules",
- "asof": "2026-12-29",
+ "asof": "2026-12-30",
  "regime": "YELLOW",
  "events": [
   {
-   "type": "EXPIRE",
-   "ticker": "DUOL",
-   "date": "2026-12-29",
-   "reason": "High 172.53 never reached buy-stop 173.15"
-  },
-  {
-   "type": "ORDER",
+   "type": "BUY",
    "ticker": "ABNB",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "shares": 2,
-   "price": 182.54,
+   "price": 182.72,
    "stop": 179.97,
-   "reason": "PULLBACK, INSIDE DAY \u00b7 risk $5.14"
+   "reason": "PULLBACK, INSIDE DAY"
   }
  ],
  "stats": {
-  "equity": 2003.48,
-  "return_pct": 0.17,
+  "equity": 2010.7,
+  "return_pct": 0.53,
   "max_dd_pct": -0.19,
   "trades": 1,
   "win_rate": 0.0,
@@ -31,7 +25,7 @@
   "worst_r": -1.03,
   "realized": -6.64
  },
- "cash": 1495.53,
+ "cash": 1130.09,
  "positions": [
   {
    "id": 2,
@@ -45,16 +39,18 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-29",
+   "last_bar": "2026-12-30",
    "bars_seen": [
     "2026-12-23",
     "2026-12-24",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
    ],
-   "last_close": 293.71,
+   "last_close": 304.39,
    "realized": -0.0,
-   "fee_booked": false
+   "fee_booked": false,
+   "partial_done": true
   },
   {
    "id": 5,
@@ -68,31 +64,39 @@
    "risk_per_share": 2.2526,
    "shares": 4,
    "initial_shares": 4,
-   "last_bar": "2026-12-29",
+   "last_bar": "2026-12-30",
    "bars_seen": [
     "2026-12-24",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
    ],
-   "last_close": 53.56,
+   "last_close": 53.2,
+   "realized": -0.0,
+   "fee_booked": false
+  },
+  {
+   "id": 7,
+   "ticker": "ABNB",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "setup": "PULLBACK, INSIDE DAY",
+   "entry_date": "2026-12-30",
+   "entry": 182.7225,
+   "stop": 179.97,
+   "risk_per_share": 2.7525,
+   "shares": 2,
+   "initial_shares": 2,
+   "last_bar": "2026-12-30",
+   "bars_seen": [
+    "2026-12-30"
+   ],
+   "last_close": 181.71,
    "realized": -0.0,
    "fee_booked": false
   }
  ],
- "pending": [
-  {
-   "id": 7,
-   "ticker": "ABNB",
-   "created": "2026-12-29",
-   "buy_stop": 182.54,
-   "stop": 179.97,
-   "shares": 2,
-   "setup": "PULLBACK, INSIDE DAY",
-   "sector": "Consumer Cyclical",
-   "industry": "Travel Services",
-   "risk": 5.14
-  }
- ],
+ "pending": [],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",
