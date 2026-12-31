@@ -1,0 +1,8 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+ABNB,Consumer Cyclical,Travel Services,PULLBACK,181.71,181.71,-0.0,183.69,179.74,-1.08,WAITING,2
+TOST,Technology,Software - Infrastructure,UNDERCUT&RECLAIM 21,33.72,33.65,-0.21,33.83,33.26,-0.53,NEAR,14
+SHOP,Technology,Software - Application,PULLBACK,176.06,173.54,-1.43,180.61,172.77,-3.91,WAITING,2
+TSLA,Consumer Cyclical,Auto Manufacturers,"PULLBACK, UNDERCUT&RECLAIM 21",387.54,384.89,-0.68,390.89,381.57,-1.53,WAITING,1
+MPWR,Technology,Semiconductors,PULLBACK,1405.98,1394.5,-0.82,1447.56,1388.04,-3.67,WAITING,0
+META,Communication Services,Internet Content & Information,PULLBACK,705.19,700.17,-0.71,722.12,697.8,-3.04,WAITING,0
+MRNA,Healthcare,Biotechnology,"PULLBACK, UNDERCUT&RECLAIM 21",259.88,260.3,0.16,265.89,233.52,-2.1,WAITING,0
