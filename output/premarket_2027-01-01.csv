@@ -1,0 +1,13 @@
+Ticker,Sector,Industry,Setup,Prev close,Pre-market,Gap %,Buy-stop,Stop,vs Buy-stop %,Action,Shares
+MRNA,Healthcare,Biotechnology,PULLBACK,255.01,254.71,-0.12,262.95,247.72,-3.13,WAITING,1
+U,Technology,Software - Application,PULLBACK,52.75,52.37,-0.72,53.51,51.67,-2.13,WAITING,9
+SPOT,Communication Services,Internet Content & Information,INSIDE DAY,624.02,624.02,-0.0,625.07,615.98,-0.17,NEAR,0
+TOST,Technology,Software - Infrastructure,PULLBACK,33.43,33.28,-0.45,33.68,32.93,-1.19,WAITING,14
+DUOL,Technology,Software - Application,PULLBACK,173.78,173.78,0.0,175.17,168.01,-0.79,NEAR,2
+MA,Financial Services,Credit Services,PULLBACK,663.6,664.0,0.06,676.79,661.67,-1.89,WAITING,0
+V,Financial Services,Credit Services,PULLBACK,434.24,434.24,0.0,443.31,432.72,-2.05,WAITING,1
+TSLA,Consumer Cyclical,Auto Manufacturers,"PULLBACK, UNDERCUT&RECLAIM 21",389.99,389.6,-0.1,393.58,381.57,-1.01,WAITING,1
+MPWR,Technology,Semiconductors,PULLBACK,1383.47,1385.0,0.11,1409.7,1361.19,-1.75,WAITING,0
+NOC,Industrials,Aerospace & Defense,INSIDE DAY,586.22,586.22,0.0,588.67,578.73,-0.42,NEAR,0
+GE,Industrials,Aerospace & Defense,PULLBACK,340.96,340.73,-0.07,348.56,337.92,-2.25,WAITING,1
+META,Communication Services,Internet Content & Information,PULLBACK,703.13,701.78,-0.19,705.76,691.86,-0.56,NEAR,0
