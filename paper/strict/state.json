@@ -21,7 +21,7 @@
  "book": "strict",
  "started": "2026-12-07",
  "finished": false,
- "cash": 1130.0897000000002,
+ "cash": 1489.6697000000001,
  "positions": [
   {
    "id": 2,
@@ -35,15 +35,16 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-30",
+   "last_bar": "2026-12-31",
    "bars_seen": [
     "2026-12-23",
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "last_close": 304.39,
+   "last_close": 301.12,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -60,34 +61,15 @@
    "risk_per_share": 2.2526,
    "shares": 4,
    "initial_shares": 4,
-   "last_bar": "2026-12-30",
+   "last_bar": "2026-12-31",
    "bars_seen": [
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "last_close": 53.2,
-   "realized": -0.0,
-   "fee_booked": false
-  },
-  {
-   "id": 7,
-   "ticker": "ABNB",
-   "sector": "Consumer Cyclical",
-   "industry": "Travel Services",
-   "setup": "PULLBACK, INSIDE DAY",
-   "entry_date": "2026-12-30",
-   "entry": 182.7225,
-   "stop": 179.97,
-   "risk_per_share": 2.7525,
-   "shares": 2,
-   "initial_shares": 2,
-   "last_bar": "2026-12-30",
-   "bars_seen": [
-    "2026-12-30"
-   ],
-   "last_close": 181.71,
+   "last_close": 52.75,
    "realized": -0.0,
    "fee_booked": false
   }
@@ -110,6 +92,23 @@
    "r": -1.03,
    "reason": "Stop hit",
    "days": 4
+  },
+  {
+   "id": 7,
+   "ticker": "ABNB",
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "setup": "PULLBACK, INSIDE DAY",
+   "entry_date": "2026-12-30",
+   "entry": 182.7225,
+   "exit_date": "2026-12-31",
+   "exit": 179.79,
+   "shares": 2,
+   "stop": 179.97,
+   "pnl": -5.87,
+   "r": -1.07,
+   "reason": "Stop hit",
+   "days": 2
   }
  ],
  "equity": [
@@ -220,9 +219,15 @@
    "equity": 2010.7,
    "cash": 1130.09,
    "positions": 3
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 2001.79,
+   "cash": 1489.67,
+   "positions": 2
   }
  ],
- "last_screen": "2026-12-30",
- "loss_streak": 1,
+ "last_screen": "2026-12-31",
+ "loss_streak": 2,
  "next_id": 8
 }

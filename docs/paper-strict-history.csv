@@ -34,3 +34,5 @@ session,type,ticker,shares,price,stop,pnl,r,reason,logged_utc
 2026-12-29,EXPIRE,DUOL,,,,,,High 172.53 never reached buy-stop 173.15,2026-12-30 01:00
 2026-12-29,ORDER,ABNB,2,182.54,179.97,,,"PULLBACK, INSIDE DAY · risk $5.14",2026-12-30 01:00
 2026-12-30,BUY,ABNB,2,182.72,179.97,,,"PULLBACK, INSIDE DAY",2026-12-31 01:00
+2026-12-31,SELL,ABNB,2,179.79,,-5.87,-1.07,Stop hit,2027-01-01 01:23
+2026-12-31,NOTE,,,,,,,Market RED: no new orders (cash),2027-01-01 01:23

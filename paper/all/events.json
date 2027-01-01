@@ -1,41 +1,47 @@
 {
  "book": "all",
  "title": "Setups only (no market filter)",
- "asof": "2026-12-30",
- "regime": "YELLOW",
+ "asof": "2026-12-31",
+ "regime": "RED",
  "events": [
   {
-   "type": "BUY",
+   "type": "SELL",
    "ticker": "ABNB",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "shares": 2,
-   "price": 182.72,
-   "stop": 179.97,
-   "reason": "PULLBACK, INSIDE DAY"
+   "price": 179.79,
+   "reason": "Stop hit",
+   "pnl": -5.87,
+   "r": -1.07
   },
   {
-   "type": "PARTIAL",
-   "ticker": "S",
-   "date": "2026-12-30",
-   "shares": 1,
-   "price": 37.71,
-   "reason": "Partial at +2R",
-   "pnl": 5.37,
-   "r": 1.99
+   "type": "SKIP",
+   "ticker": "MRNA",
+   "date": "2026-12-31",
+   "reason": "Too expensive for the account ($262.95 a share)"
+  },
+  {
+   "type": "ORDER",
+   "ticker": "U",
+   "date": "2026-12-31",
+   "shares": 5,
+   "price": 53.51,
+   "stop": 51.67,
+   "reason": "PULLBACK \u00b7 risk $9.20"
   }
  ],
  "stats": {
-  "equity": 1994.69,
-  "return_pct": -0.27,
+  "equity": 1984.26,
+  "return_pct": -0.79,
   "max_dd_pct": -4.93,
-  "trades": 8,
+  "trades": 9,
   "win_rate": 0.0,
-  "avg_r": -0.9,
+  "avg_r": -0.92,
   "best_r": -0.3,
   "worst_r": -1.08,
-  "realized": -82.11
+  "realized": -87.98
  },
- "cash": 877.04,
+ "cash": 1236.62,
  "positions": [
   {
    "id": 23,
@@ -49,7 +55,7 @@
    "risk_per_share": 2.7023,
    "shares": 2,
    "initial_shares": 3,
-   "last_bar": "2026-12-30",
+   "last_bar": "2026-12-31",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
@@ -60,9 +66,10 @@
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "last_close": 39.41,
+   "last_close": 39.29,
    "realized": 5.37,
    "fee_booked": true,
    "partial_done": true
@@ -79,7 +86,7 @@
    "risk_per_share": 7.6326,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-30",
+   "last_bar": "2026-12-31",
    "bars_seen": [
     "2026-12-16",
     "2026-12-17",
@@ -90,9 +97,10 @@
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "last_close": 212.92,
+   "last_close": 210.54,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -109,7 +117,7 @@
    "risk_per_share": 3.3829,
    "shares": 2,
    "initial_shares": 2,
-   "last_bar": "2026-12-30",
+   "last_bar": "2026-12-31",
    "bars_seen": [
     "2026-12-21",
     "2026-12-22",
@@ -117,11 +125,13 @@
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "last_close": 79.05,
+   "last_close": 78.7,
    "realized": -0.0,
-   "fee_booked": false
+   "fee_booked": false,
+   "partial_done": true
   },
   {
    "id": 32,
@@ -135,41 +145,35 @@
    "risk_per_share": 8.527,
    "shares": 1,
    "initial_shares": 1,
-   "last_bar": "2026-12-30",
+   "last_bar": "2026-12-31",
    "bars_seen": [
     "2026-12-23",
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "last_close": 304.39,
+   "last_close": 301.12,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
-  },
-  {
-   "id": 34,
-   "ticker": "ABNB",
-   "sector": "Consumer Cyclical",
-   "industry": "Travel Services",
-   "setup": "PULLBACK, INSIDE DAY",
-   "entry_date": "2026-12-30",
-   "entry": 182.7225,
-   "stop": 179.97,
-   "risk_per_share": 2.7525,
-   "shares": 2,
-   "initial_shares": 2,
-   "last_bar": "2026-12-30",
-   "bars_seen": [
-    "2026-12-30"
-   ],
-   "last_close": 181.71,
-   "realized": -0.0,
-   "fee_booked": false
   }
  ],
- "pending": [],
+ "pending": [
+  {
+   "id": 35,
+   "ticker": "U",
+   "created": "2026-12-31",
+   "buy_stop": 53.51,
+   "stop": 51.67,
+   "shares": 5,
+   "setup": "PULLBACK",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "risk": 9.2
+  }
+ ],
  "start_cash": 2000.0,
  "finished": false,
  "start_date": "2026-12-07",
