@@ -3,33 +3,7 @@
  "title": "Setups only (no market filter)",
  "asof": "2026-12-31",
  "regime": "RED",
- "events": [
-  {
-   "type": "SELL",
-   "ticker": "ABNB",
-   "date": "2026-12-31",
-   "shares": 2,
-   "price": 179.79,
-   "reason": "Stop hit",
-   "pnl": -5.87,
-   "r": -1.07
-  },
-  {
-   "type": "SKIP",
-   "ticker": "MRNA",
-   "date": "2026-12-31",
-   "reason": "Too expensive for the account ($262.95 a share)"
-  },
-  {
-   "type": "ORDER",
-   "ticker": "U",
-   "date": "2026-12-31",
-   "shares": 5,
-   "price": 53.51,
-   "stop": 51.67,
-   "reason": "PULLBACK \u00b7 risk $9.20"
-  }
- ],
+ "events": [],
  "stats": {
   "equity": 1984.26,
   "return_pct": -0.79,
@@ -69,7 +43,7 @@
     "2026-12-30",
     "2026-12-31"
    ],
-   "last_close": 39.29,
+   "last_close": 39.290000915527344,
    "realized": 5.37,
    "fee_booked": true,
    "partial_done": true
@@ -100,7 +74,7 @@
     "2026-12-30",
     "2026-12-31"
    ],
-   "last_close": 210.54,
+   "last_close": 210.5399932861328,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -128,7 +102,7 @@
     "2026-12-30",
     "2026-12-31"
    ],
-   "last_close": 78.7,
+   "last_close": 78.69999694824219,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
@@ -154,7 +128,7 @@
     "2026-12-30",
     "2026-12-31"
    ],
-   "last_close": 301.12,
+   "last_close": 301.1199951171875,
    "realized": -0.0,
    "fee_booked": false,
    "partial_done": true
